@@ -2,11 +2,12 @@ import { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { analyzeBuild, STYLES, suggestBuild, type Analysis, type Pick } from '../core/advisor';
 import type { Role } from '../core/types';
-import { Button, Card, Chip, Dim, H, perkTitle, PerkRow, Search, Segment } from '../ui/components';
-import { C } from '../ui/theme';
-import { KillerPicker, type AppState } from './shared';
+import { Button, Card, Chip, Dim, H, perkTitle, PerkRow, ScreenHeader, Search, Segment } from '../ui/components';
+import { useTheme } from '../ui/theme';
+import { KillerPicker, ThemeToggle, type AppState } from './shared';
 
 export function AdvisorScreen({ app }: { app: AppState }) {
+  const C = useTheme();
   const [mode, setMode] = useState<'suggest' | 'check'>('suggest');
   const [role, setRole] = useState<Role>('killer');
   const [killerId, setKillerId] = useState('any');
@@ -41,7 +42,8 @@ export function AdvisorScreen({ app }: { app: AppState }) {
   const toggleStyle = (id: string) => { setStyles(styles.includes(id) ? styles.filter((x) => x !== id) : [...styles, id]); reset(); };
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 12 }} keyboardShouldPersistTaps="handled">
+    <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
+      <ScreenHeader title="Советник 🧠" subtitle="Подбор и проверка сборки" right={<ThemeToggle app={app} />} />
       <Segment value={mode} onChange={(m) => { setMode(m); reset(); }} options={[{ value: 'suggest', label: 'Подобрать сборку' }, { value: 'check', label: 'Проверить свою' }]} />
       <Segment value={role} onChange={(r) => { setRole(r); setStyles([]); setSelected([]); reset(); }} options={[{ value: 'killer', label: 'Убийца' }, { value: 'survivor', label: 'Выживший' }]} />
       {role === 'killer' && (
@@ -54,15 +56,15 @@ export function AdvisorScreen({ app }: { app: AppState }) {
       {mode === 'suggest' ? (
         <>
           <Dim style={{ marginBottom: 4 }}>Как хотите играть? (можно несколько)</Dim>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: 10, marginVertical: 6 }}>
             {STYLES[role].map((st) => <Chip key={st.id} label={st.label} active={styles.includes(st.id)} onPress={() => toggleStyle(st.id)} />)}
           </View>
-          <Button title="Подобрать 4 перка" onPress={run} />
+          <Button title="Подобрать 4 перка" icon="zap" onPress={run} />
           {picks && (
             <Card>
               <H>Рекомендация</H>
               {picks.map((p) => <PerkRow key={p.perk.id} perk={p.perk} note={p.reason} />)}
-              <Button kind="ghost" title="☆ Сохранить в «Мои сборки»" onPress={saveSuggested} />
+              <Button kind="ghost" icon="bookmark" title="Сохранить в «Мои сборки»" onPress={saveSuggested} />
             </Card>
           )}
           <Dim>Подбор учитывает силу перков, ваш стиль, особенности убийцы и то, как часто перк встречается в актуальных сборках из интернета.</Dim>
@@ -84,13 +86,13 @@ export function AdvisorScreen({ app }: { app: AppState }) {
             <View style={{ marginTop: 8 }}>
               <Search placeholder="Добавить перк: начните вводить название" value={q} onChangeText={setQ} />
               {searchResults.map((p) => (
-                <Pressable key={p.id} onPress={() => { setSelected([...selected, p.id]); setQ(''); setAnalysis(null); }} style={{ paddingVertical: 8, borderBottomWidth: 1, borderColor: C.border }}>
-                  <Text style={{ color: C.text }}>{perkTitle(p)} <Text style={{ color: C.dim }}>{p.ru ? `· ${p.name}` : ''}</Text></Text>
+                <Pressable key={p.id} onPress={() => { setSelected([...selected, p.id]); setQ(''); setAnalysis(null); }} style={{ paddingVertical: 12, paddingHorizontal: 4, borderBottomWidth: 1, borderColor: C.surface2 }}>
+                  <Text style={{ color: C.text, fontSize: 15 }}>{perkTitle(p)} <Text style={{ color: C.muted }}>{p.ru ? `· ${p.name}` : ''}</Text></Text>
                 </Pressable>
               ))}
             </View>
           )}
-          <Button title="Проанализировать" disabled={!selected.length} onPress={() => setAnalysis(analyzeBuild({ perks, builds, role, selected, killer: role === 'killer' ? killer : undefined }))} />
+          <Button title="Проанализировать" icon="bar-chart-2" disabled={!selected.length} onPress={() => setAnalysis(analyzeBuild({ perks, builds, role, selected, killer: role === 'killer' ? killer : undefined }))} />
           {analysis && <AnalysisView a={analysis} />}
         </>
       )}
@@ -99,12 +101,13 @@ export function AdvisorScreen({ app }: { app: AppState }) {
 }
 
 function AnalysisView({ a }: { a: Analysis }) {
+  const C = useTheme();
   const color = a.score >= 70 ? C.good : a.score >= 45 ? C.warn : C.bad;
   return (
     <Card>
       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
         <Text style={{ color, fontSize: 34, fontWeight: '800', marginRight: 12 }}>{a.score}</Text>
-        <Text style={{ color: C.text, fontSize: 17, fontWeight: '700' }}>{a.verdict}</Text>
+        <Text style={{ color: C.textStrong, fontSize: 20, fontWeight: '600' }}>{a.verdict}</Text>
       </View>
       {a.good.map((g) => <Text key={g} style={{ color: C.good, marginBottom: 4 }}>✓ {g}</Text>)}
       {a.warnings.map((w) => <Text key={w} style={{ color: C.warn, marginBottom: 4 }}>⚠ {w}</Text>)}

@@ -1,6 +1,7 @@
+import { Feather } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import {
   loadDataset, loadLastUpdate, loadMyBuilds, loadSettings, saveMyBuilds, saveSettings,
@@ -12,18 +13,20 @@ import { BuildsScreen } from './src/screens/BuildsScreen';
 import { MoreScreen } from './src/screens/MoreScreen';
 import { PerksScreen } from './src/screens/PerksScreen';
 import type { AppState } from './src/screens/shared';
-import { C } from './src/ui/theme';
+import type { IconName } from './src/ui/components';
+import { dark, light, ThemeContext } from './src/ui/theme';
 
 type Tab = 'builds' | 'perks' | 'advisor' | 'more';
-const TABS: { id: Tab; icon: string; label: string }[] = [
-  { id: 'builds', icon: '⚔', label: 'Сборки' },
-  { id: 'perks', icon: '📖', label: 'Перки' },
-  { id: 'advisor', icon: '🧠', label: 'Советник' },
-  { id: 'more', icon: '☰', label: 'Ещё' },
+const TABS: { id: Tab; icon: IconName; label: string }[] = [
+  { id: 'builds', icon: 'home', label: 'Сборки' },
+  { id: 'perks', icon: 'book-open', label: 'Перки' },
+  { id: 'advisor', icon: 'zap', label: 'Советник' },
+  { id: 'more', icon: 'user', label: 'Профиль' },
 ];
 const DAY = 24 * 60 * 60 * 1000;
 
 export default function App() {
+  const system = useColorScheme();
   const [ready, setReady] = useState(false);
   const [tab, setTab] = useState<Tab>('builds');
   const [ds, setDs] = useState<Dataset>(seedDataset);
@@ -31,6 +34,9 @@ export default function App() {
   const [settings, setSettingsState] = useState<Settings>(DEFAULT_SETTINGS);
   const [lastUpdate, setLastUpdate] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  const isDark = settings.themeMode === 'dark' || (settings.themeMode === 'system' && system === 'dark');
+  const theme = isDark ? dark : light;
 
   const refreshLast = useCallback(() => loadLastUpdate().then(setLastUpdate), []);
 
@@ -52,43 +58,54 @@ export default function App() {
     })();
   }, [refreshLast]);
 
-  const app: AppState = useMemo(() => ({
-    ds,
-    setDs,
-    myBuilds,
-    setMyBuilds: (b) => { setMyBuildsState(b); saveMyBuilds(b); },
-    settings,
-    setSettings: (s) => { setSettingsState(s); saveSettings(s); },
-    perkMap: new Map(ds.perks.perks.map((p) => [p.id, p])),
-  }), [ds, myBuilds, settings]);
+  const app: AppState = useMemo(() => {
+    const setSettings = (s: Settings) => { setSettingsState(s); saveSettings(s); };
+    return {
+      ds,
+      setDs,
+      myBuilds,
+      setMyBuilds: (b) => { setMyBuildsState(b); saveMyBuilds(b); },
+      settings,
+      setSettings,
+      perkMap: new Map(ds.perks.perks.map((p) => [p.id, p])),
+      themeMode: settings.themeMode,
+      isDark,
+      setThemeMode: (m) => setSettings({ ...settings, themeMode: m }),
+    };
+  }, [ds, myBuilds, settings, isDark]);
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['top', 'bottom']}>
-        <StatusBar style="light" />
-        <View style={{ paddingHorizontal: 14, paddingVertical: 10, borderBottomWidth: 1, borderColor: C.border, flexDirection: 'row', alignItems: 'center' }}>
-          <Text style={{ color: C.accent, fontSize: 20, fontWeight: '900', letterSpacing: 1 }}>DBD</Text>
-          <Text style={{ color: C.text, fontSize: 18, fontWeight: '700', marginLeft: 6 }}>Помощник</Text>
-          <View style={{ flex: 1 }} />
-          {toast && <Text style={{ color: C.good, fontSize: 12 }}>{toast}</Text>}
-        </View>
-        <View style={{ flex: 1 }}>
-          {!ready ? (
-            <ActivityIndicator color={C.accent} style={{ marginTop: 40 }} />
-          ) : tab === 'builds' ? <BuildsScreen app={app} />
-            : tab === 'perks' ? <PerksScreen app={app} />
-            : tab === 'advisor' ? <AdvisorScreen app={app} />
-            : <MoreScreen app={app} lastUpdate={lastUpdate} onUpdated={refreshLast} />}
-        </View>
-        <View style={{ flexDirection: 'row', borderTopWidth: 1, borderColor: C.border, backgroundColor: C.card }}>
-          {TABS.map((t) => (
-            <Pressable key={t.id} onPress={() => setTab(t.id)} style={{ flex: 1, alignItems: 'center', paddingVertical: 8 }}>
-              <Text style={{ fontSize: 18, opacity: tab === t.id ? 1 : 0.5 }}>{t.icon}</Text>
-              <Text style={{ color: tab === t.id ? C.accent : C.dim, fontSize: 11, fontWeight: '600' }}>{t.label}</Text>
-            </Pressable>
-          ))}
-        </View>
-      </SafeAreaView>
-    </SafeAreaProvider>
+    <ThemeContext.Provider value={theme}>
+      <SafeAreaProvider>
+        <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }} edges={['top', 'bottom']}>
+          <StatusBar style={isDark ? 'light' : 'dark'} />
+          <View style={{ flex: 1 }}>
+            {!ready ? (
+              <ActivityIndicator color={theme.textStrong} style={{ marginTop: 60 }} />
+            ) : tab === 'builds' ? <BuildsScreen app={app} />
+              : tab === 'perks' ? <PerksScreen app={app} />
+              : tab === 'advisor' ? <AdvisorScreen app={app} />
+              : <MoreScreen app={app} lastUpdate={lastUpdate} onUpdated={refreshLast} />}
+          </View>
+          {toast && (
+            <View style={{ position: 'absolute', alignSelf: 'center', bottom: 90, backgroundColor: theme.primary, borderRadius: 18, paddingHorizontal: 18, paddingVertical: 10 }}>
+              <Text style={{ color: theme.onPrimary, fontWeight: '600' }}>{toast}</Text>
+            </View>
+          )}
+          {/* Нижняя панель как в макете: иконки и красная точка под активной */}
+          <View style={{ flexDirection: 'row', backgroundColor: theme.bg, paddingTop: 12, paddingBottom: 6 }}>
+            {TABS.map((t) => {
+              const active = tab === t.id;
+              return (
+                <Pressable key={t.id} onPress={() => setTab(t.id)} accessibilityLabel={t.label} style={{ flex: 1, alignItems: 'center' }}>
+                  <Feather name={t.icon} size={24} color={active ? theme.textStrong : theme.muted} />
+                  <View style={{ width: 7, height: 7, borderRadius: 4, marginTop: 7, backgroundColor: active ? theme.accent : 'transparent' }} />
+                </Pressable>
+              );
+            })}
+          </View>
+        </SafeAreaView>
+      </SafeAreaProvider>
+    </ThemeContext.Provider>
   );
 }

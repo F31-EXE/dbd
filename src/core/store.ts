@@ -17,8 +17,8 @@ const K = {
   lastUpdate: 'dbd:last-update:v1',
 };
 
-export interface Settings { dataUrl: string; apiUrl: string; autoUpdate: boolean }
-export const DEFAULT_SETTINGS: Settings = { dataUrl: DEFAULT_DATA_URL, apiUrl: DEFAULT_API_URL, autoUpdate: true };
+export interface Settings { dataUrl: string; apiUrl: string; autoUpdate: boolean; themeMode: 'system' | 'light' | 'dark' }
+export const DEFAULT_SETTINGS: Settings = { dataUrl: DEFAULT_DATA_URL, apiUrl: DEFAULT_API_URL, autoUpdate: true, themeMode: 'system' };
 
 export function seedDataset(): Dataset {
   return {
@@ -78,7 +78,7 @@ export interface UpdateReport { ok: boolean; lines: string[]; dataset: Dataset }
 
 /**
  * Обновление данных:
- *  1) свежие сборки/перки из репозитория (их еженедельно собирает Claude с веб-поиском);
+ *  1) свежие сборки/перки из репозитория (их еженедельно собирает анализ обсуждений на Reddit);
  *  2) официальные описания и новые перки напрямую из API игры.
  */
 export async function updateDataset(current: Dataset, settings: Settings): Promise<UpdateReport> {
@@ -147,4 +147,26 @@ export function sanitizeBuilds(builds: Build[], perks: Perk[]): Build[] {
 
 export async function resetCache() {
   await AsyncStorage.multiRemove([K.dataset, K.lastUpdate]);
+}
+
+/**
+ * Анализ обсуждений сборок прямо с телефона (бесплатно, без ключей).
+ * Найденные сборки заменяют прошлые «интернет»-сборки, встроенные остаются.
+ */
+export async function analyzeOnDevice(current: Dataset, onProgress: (f: number) => void, log: (l: string) => void): Promise<{ dataset: Dataset; found: number }> {
+  const { analyzeDiscussions } = await import('./discussions');
+  const fresh = await analyzeDiscussions({
+    perks: current.perks.perks,
+    killers: current.characters.killers,
+    fetch: (url, init) => fetch(url, init),
+    delayMs: 1200,
+    perKiller: true,
+    log,
+    onProgress,
+  });
+  if (fresh.length === 0) return { dataset: current, found: 0 };
+  const curated = current.builds.builds.filter((b) => !b.source?.startsWith('интернет'));
+  const dataset: Dataset = { ...current, builds: { updated: new Date().toISOString(), source: 'встроенные + анализ обсуждений', builds: [...fresh, ...curated] } };
+  await writeJson(K.dataset, dataset);
+  return { dataset, found: fresh.length };
 }

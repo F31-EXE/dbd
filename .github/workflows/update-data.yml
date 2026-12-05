@@ -3,11 +3,11 @@ name: Обновление перков и сборок
 on:
   schedule:
     - cron: '17 4 * * *'   # каждый день: перки и описания из API игры
-    - cron: '43 5 * * 1'   # по понедельникам: анализ мета-сборок в интернете
+    - cron: '43 5 * * 1'   # по понедельникам: анализ обсуждений сборок (Reddit, бесплатно)
   workflow_dispatch:
     inputs:
       analyze:
-        description: 'Запустить анализ сборок через Claude'
+        description: 'Запустить анализ обсуждений сборок'
         type: boolean
         default: true
 
@@ -17,8 +17,6 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,8 +29,8 @@ jobs:
         continue-on-error: true
         run: node scripts/update-data.ts
 
-      - name: Анализ мета-сборок (Claude + веб-поиск)
-        if: ${{ (github.event.schedule == '43 5 * * 1' || inputs.analyze) && env.ANTHROPIC_API_KEY != '' }}
+      - name: Анализ мета-сборок по обсуждениям (бесплатно)
+        if: ${{ github.event.schedule == '43 5 * * 1' || inputs.analyze }}
         continue-on-error: true
         run: node scripts/analyze-builds.ts
 

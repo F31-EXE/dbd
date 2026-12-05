@@ -4,17 +4,20 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import {
-  loadDataset, loadLastUpdate, loadMyBuilds, loadSettings, saveMyBuilds, saveSettings,
+  clearAdmin, loadAdmin, loadDataset, loadLastUpdate, loadMyBuilds, loadSettings, publishOverride, saveAdmin, saveMyBuilds, saveSettings,
   DEFAULT_SETTINGS, seedDataset, updateDataset, type Settings,
 } from './src/core/store';
+import { applyOverrides } from './src/core/overrides';
 import { setIconBase } from './src/core/perkIcons';
-import type { Build, Dataset } from './src/core/types';
+import type { Build, Dataset, Perk } from './src/core/types';
 import { AdvisorScreen } from './src/screens/AdvisorScreen';
 import { BuildsScreen } from './src/screens/BuildsScreen';
 import { MoreScreen } from './src/screens/MoreScreen';
+import { PerkEditor, type EditorResult } from './src/screens/PerkEditor';
 import { PerksScreen } from './src/screens/PerksScreen';
 import type { AppState } from './src/screens/shared';
 import type { IconName } from './src/ui/components';
+import { PerkEditContext } from './src/ui/perkEdit';
 import { dark, light, ThemeContext } from './src/ui/theme';
 
 type Tab = 'builds' | 'perks' | 'advisor' | 'more';
@@ -35,6 +38,8 @@ export default function App() {
   const [settings, setSettingsState] = useState<Settings>(DEFAULT_SETTINGS);
   const [lastUpdate, setLastUpdate] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [admin, setAdmin] = useState<{ token: string; login: string } | null>(null);
+  const [editing, setEditing] = useState<string | null>(null);
 
   const isDark = settings.themeMode === 'dark' || (settings.themeMode === 'system' && system === 'dark');
   const theme = isDark ? dark : light;
@@ -44,8 +49,8 @@ export default function App() {
 
   useEffect(() => {
     (async () => {
-      const [d, mb, st, lu] = await Promise.all([loadDataset(), loadMyBuilds(), loadSettings(), loadLastUpdate()]);
-      setDs(d); setMyBuildsState(mb); setSettingsState(st); setLastUpdate(lu);
+      const [d, mb, st, lu, ad] = await Promise.all([loadDataset(), loadMyBuilds(), loadSettings(), loadLastUpdate(), loadAdmin()]);
+      setDs(d); setMyBuildsState(mb); setSettingsState(st); setLastUpdate(lu); setAdmin(ad);
       setReady(true);
       // автообновление в фоне раз в сутки
       if (st.autoUpdate && (!lu || Date.now() - Date.parse(lu) > DAY)) {
@@ -60,24 +65,50 @@ export default function App() {
     })();
   }, [refreshLast]);
 
+  // данные с исправлениями админа поверх базы
+  const view: Dataset = useMemo(() => {
+    const perks = applyOverrides(ds.perks.perks, ds.overrides, settings.dataUrl);
+    return perks === ds.perks.perks ? ds : { ...ds, perks: { ...ds.perks, perks } };
+  }, [ds, settings.dataUrl]);
+
   const app: AppState = useMemo(() => {
     const setSettings = (s: Settings) => { setSettingsState(s); saveSettings(s); };
     return {
-      ds,
+      ds: view,
+      rawDs: ds,
       setDs,
       myBuilds,
       setMyBuilds: (b) => { setMyBuildsState(b); saveMyBuilds(b); },
       settings,
       setSettings,
-      perkMap: new Map(ds.perks.perks.map((p) => [p.id, p])),
+      perkMap: new Map(view.perks.perks.map((p) => [p.id, p])),
+      editedCount: Object.keys(ds.overrides?.perks ?? {}).length,
+      admin: admin ? { login: admin.login } : null,
+      loginAdmin: async (token, login) => { await saveAdmin(token, login); setAdmin({ token, login }); },
+      logoutAdmin: async () => { await clearAdmin(); setAdmin(null); },
       themeMode: settings.themeMode,
       isDark,
       setThemeMode: (m) => setSettings({ ...settings, themeMode: m }),
     };
-  }, [ds, myBuilds, settings, isDark]);
+  }, [ds, view, myBuilds, settings, isDark, admin]);
+
+  // админ: публикация исправления для всех игроков (ошибку покажет редактор)
+  const publish = async (id: string, r: EditorResult | null) => {
+    if (!admin) throw new Error('Нужен вход администратора');
+    const next = await publishOverride({
+      token: admin.token, login: admin.login, settings, ds, perkId: id,
+      fields: r ? r.override : {}, image: r ? r.image : null,
+    });
+    setDs(next);
+    setEditing(null);
+    setToast('Опубликовано для всех');
+    setTimeout(() => setToast(null), 2500);
+  };
+  const editingPerk: Perk | undefined = editing ? app.perkMap.get(editing) : undefined;
 
   return (
     <ThemeContext.Provider value={theme}>
+      <PerkEditContext.Provider value={admin ? (p) => setEditing(p.id) : null}>
       <SafeAreaProvider>
         <SafeAreaView style={{ flex: 1, backgroundColor: theme.bg }} edges={['top', 'bottom']}>
           <StatusBar style={isDark ? 'light' : 'dark'} />
@@ -107,7 +138,12 @@ export default function App() {
             })}
           </View>
         </SafeAreaView>
+        {editingPerk && (
+          <PerkEditor key={editingPerk.id} perk={editingPerk} onClose={() => setEditing(null)}
+            onSave={(r) => publish(editingPerk.id, r)} onReset={() => publish(editingPerk.id, null)} />
+        )}
       </SafeAreaProvider>
+      </PerkEditContext.Provider>
     </ThemeContext.Provider>
   );
 }

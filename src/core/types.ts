@@ -17,6 +17,14 @@ export interface Perk {
   aliases?: string[];
   /** Путь к иконке из API игры, напр. UI/Icons/Perks/iconPerks_adrenaline.png */
   image?: string;
+  /** Общий перк (не принадлежит персонажу) */
+  common?: boolean;
+  /** Картинка, загруженная админом (URL) */
+  customImage?: string;
+  /** Перк исправлен админом */
+  edited?: boolean;
+  /** Значения из базы до правок админа */
+  original?: { ru?: string; ruDesc?: string; desc?: string; owner?: string; common?: boolean };
 }
 
 export interface Build {
@@ -46,4 +54,6 @@ export interface Dataset {
   perks: PerksFile;
   builds: BuildsFile;
   characters: CharactersFile;
+  /** исправления перков от админа (data/overrides.json) */
+  overrides: import('./overrides').OverridesFile;
 }

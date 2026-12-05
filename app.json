@@ -30,7 +30,13 @@
       "backgroundColor": "#0d0d10"
     },
     "plugins": [
-      "expo-image"
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Нужен доступ к фото, чтобы выбрать свою картинку для перка."
+        }
+      ],
+      "expo-secure-store"
     ]
   }
 }

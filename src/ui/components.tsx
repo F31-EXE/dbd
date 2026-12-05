@@ -5,6 +5,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 import { TAG_LABELS } from '../core/advisor';
 import { iconCandidates, rememberPattern } from '../core/perkIcons';
+import { usePerkEdit } from './perkEdit';
 import type { Perk } from '../core/types';
 import { radius, softShadow, useTheme, type Theme } from './theme';
 
@@ -159,11 +160,25 @@ export function TierBadge({ tier }: { tier?: string }) {
  */
 export function PerkIcon({ perk, size = 46 }: { perk: Perk; size?: number }) {
   const t = useTheme();
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- кандидаты зависят только от имени и картинки
   const candidates = useMemo(() => iconCandidates(perk), [perk.name, perk.image]);
   const [idx, setIdx] = useState(0);
   const [ok, setOk] = useState(false);
   const cur = candidates[idx];
   const diamond = size * 0.7;
+  if (perk.customImage) {
+    return (
+      <View style={{ width: size, height: size, marginRight: 12, alignItems: 'center', justifyContent: 'center' }}>
+        <Image source={{ uri: perk.customImage }} style={{ width: size * 0.92, height: size * 0.92, borderRadius: size * 0.22 }} contentFit="cover" />
+        {perk.tier ? (
+          <View style={{ position: 'absolute', right: -2, bottom: -2, minWidth: 16, height: 16, borderRadius: 8, paddingHorizontal: 3,
+            backgroundColor: t.tier[perk.tier] ?? t.muted, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: t.dark ? t.surface : t.bg }}>
+            <Text style={{ color: '#000', fontSize: 9, fontWeight: '800' }}>{perk.tier}</Text>
+          </View>
+        ) : null}
+      </View>
+    );
+  }
   return (
     <View style={{ width: size, height: size, marginRight: 12, alignItems: 'center', justifyContent: 'center' }}>
       {!ok && <TierTile tier={perk.tier} size={Math.round(size * 0.8)} />}
@@ -204,24 +219,42 @@ function TierTile({ tier, size }: { tier?: string; size: number }) {
   );
 }
 
+/** Чей перк: «Перк: Meg Thomas», «Общий перк (выжившие)». */
+export function perkOwner(p: Perk): string {
+  if (p.owner) return `Перк: ${p.owner}`;
+  if (p.common) return p.role === 'killer' ? 'Общий перк убийц' : 'Общий перк выживших';
+  return p.role === 'killer' ? 'Убийца · персонаж не указан' : 'Выживший · персонаж не указан';
+}
+
 export function perkTitle(p: Perk) {
   return p.ru ?? p.name;
 }
 
-/** Перк: по нажатию раскрывается описание. */
+/** Перк: по нажатию раскрывается описание (RU/EN) и кнопка «Изменить». */
 export function PerkRow({ perk, note, defaultOpen, onLongPress, right }: { perk: Perk; note?: string; defaultOpen?: boolean; onLongPress?: () => void; right?: React.ReactNode }) {
   const t = useTheme();
   const s = useStyles();
+  const edit = usePerkEdit();
   const [open, setOpen] = useState(!!defaultOpen);
-  const [official, setOfficial] = useState(false);
-  const text = official ? perk.desc : perk.ruDesc ?? perk.desc;
+  const [lang, setLang] = useState<'ru' | 'en'>('ru');
+  const hasRu = !!perk.ruDesc;
+  const hasEn = !!perk.desc;
+  const shownLang = lang === 'en' && hasEn ? 'en' : hasRu ? 'ru' : 'en';
+  const text = shownLang === 'en' ? perk.desc : perk.ruDesc;
+  const who = perkOwner(perk);
   return (
-    <Pressable onPress={() => setOpen(!open)} onLongPress={onLongPress} style={s.perk}>
+    <Pressable onPress={() => setOpen(!open)} onLongPress={onLongPress ?? (edit ? () => edit(perk) : undefined)} style={s.perk}>
       <View style={s.perkHead}>
         <PerkIcon perk={perk} />
         <View style={{ flex: 1 }}>
           <Text style={s.perkName}>{perkTitle(perk)}</Text>
-          <Text style={s.perkEn} numberOfLines={1}>{[perk.ru ? perk.name : null, perk.owner].filter(Boolean).join(' · ') || (perk.role === 'killer' ? 'Убийца' : 'Выживший')}</Text>
+          {perk.ru ? <Text style={s.perkEn} numberOfLines={1}>{perk.name}</Text> : null}
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 3 }}>
+            <Feather name={perk.common ? 'globe' : perk.role === 'killer' ? 'crosshair' : 'user'} size={11} color={t.muted} />
+            <Text style={[s.perkEn, { marginTop: 0, marginLeft: 4, flexShrink: 1 }]} numberOfLines={1}>
+              {who}{perk.edited ? ' · ✎ исправлено' : ''}
+            </Text>
+          </View>
         </View>
         {right}
         <Feather name={open ? 'chevron-up' : 'chevron-down'} size={18} color={t.muted} style={{ marginLeft: 8 }} />
@@ -229,13 +262,23 @@ export function PerkRow({ perk, note, defaultOpen, onLongPress, right }: { perk:
       {note ? <Text style={s.note}>{note}</Text> : null}
       {open && (
         <View style={{ marginTop: 10 }}>
+          {hasRu && hasEn ? (
+            <View style={{ flexDirection: 'row', marginBottom: 8 }}>
+              {(['ru', 'en'] as const).map((l) => (
+                <Pressable key={l} onPress={() => setLang(l)} style={[s.tag, shownLang === l && { backgroundColor: t.primary }]}>
+                  <Text style={[s.tagText, shownLang === l && { color: t.onPrimary }]}>{l === 'ru' ? 'RU' : 'EN'}</Text>
+                </Pressable>
+              ))}
+            </View>
+          ) : null}
           <Text style={s.desc}>{text || 'Описание появится после обновления данных.'}</Text>
           <View style={s.tags}>
             {perk.tags.map((tg) => <Chip key={tg} small label={TAG_LABELS[tg] ?? tg} />)}
           </View>
-          {perk.ruDesc && perk.desc ? (
-            <Pressable onPress={() => setOfficial(!official)}>
-              <Text style={s.link}>{official ? 'Краткое описание (RU)' : 'Официальный текст из игры'}</Text>
+          {edit ? (
+            <Pressable onPress={() => edit(perk)} hitSlop={6} style={{ flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', marginTop: 4 }}>
+              <Feather name="edit-2" size={14} color={t.textStrong} />
+              <Text style={{ color: t.textStrong, fontWeight: '600', marginLeft: 6 }}>Изменить (админ): картинка, перевод, персонаж</Text>
             </Pressable>
           ) : null}
         </View>

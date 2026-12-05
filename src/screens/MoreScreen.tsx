@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Alert, ScrollView, Switch, Text, View } from 'react-native';
+import { checkAccess, repoFromDataUrl } from '../core/github';
 import { analyzeOnDevice, DEFAULT_SETTINGS, resetCache, seedDataset, updateDataset } from '../core/store';
 import type { Build } from '../core/types';
 import { Button, Card, Dim, H, ScreenHeader, Search, SectionTitle, Segment, StatTile } from '../ui/components';
@@ -24,7 +25,7 @@ export function MoreScreen({ app, lastUpdate, onUpdated }: { app: AppState; last
     setBusy(true);
     setLog(['Обновляю…']);
     try {
-      const r = await updateDataset(app.ds, app.settings);
+      const r = await updateDataset(app.rawDs, app.settings);
       setLog(r.lines);
       if (r.ok) { app.setDs(r.dataset); onUpdated(); }
     } finally {
@@ -37,7 +38,7 @@ export function MoreScreen({ app, lastUpdate, onUpdated }: { app: AppState; last
     setALog(['Ищу обсуждения сборок…']);
     const lines: string[] = [];
     try {
-      const r = await analyzeOnDevice(app.ds, setProgress, (l) => { lines.push(l); setALog([...lines].slice(-4)); });
+      const r = await analyzeOnDevice(app.rawDs, setProgress, (l) => { lines.push(l); setALog([...lines].slice(-4)); });
       app.setDs(r.dataset);
       setALog([...lines.slice(-3), r.found ? `✓ Найдено сборок: ${r.found} — смотрите вкладку «Сборки»` : '✗ Сборок не найдено, попробуйте позже']);
     } catch (e: any) {
@@ -78,6 +79,8 @@ export function MoreScreen({ app, lastUpdate, onUpdated }: { app: AppState; last
         </View>
       </Card>
 
+      <AdminCard app={app} />
+
       <Card>
         <H>Анализ обсуждений</H>
         <Dim>Приложение прочитает свежие обсуждения сборок на Reddit, найдёт упоминания перков и соберёт самые популярные сочетания для каждого убийцы и для выживших. Бесплатно, занимает 2–3 минуты.</Dim>
@@ -102,5 +105,52 @@ export function MoreScreen({ app, lastUpdate, onUpdated }: { app: AppState; last
       </Card>
       <Dim style={{ textAlign: 'center', marginVertical: 12 }}>DBD Помощник · неофициальное фан-приложение</Dim>
     </ScrollView>
+  );
+}
+
+/** Вход администратора: токен GitHub с правом записи в репозиторий с данными. */
+function AdminCard({ app }: { app: AppState }) {
+  const t = useTheme();
+  const [token, setToken] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const repo = repoFromDataUrl(app.settings.dataUrl);
+
+  const login = async () => {
+    if (!repo) return setErr('Источник сборок должен быть ссылкой raw.githubusercontent.com на ваш репозиторий');
+    setBusy(true); setErr(null);
+    try {
+      const who = await checkAccess(token.trim(), repo);
+      await app.loginAdmin(token.trim(), who);
+      setToken('');
+    } catch (e: any) {
+      setErr(String(e?.message ?? e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card>
+      <H>Администратор</H>
+      {app.admin ? (
+        <>
+          <Text style={{ color: t.good, fontSize: 15, marginBottom: 6 }}>✓ Вы вошли как {app.admin.login}</Text>
+          <Dim>Раскройте любой перк и нажмите «Изменить» (или долгое нажатие на перк): можно поправить русское название, персонажа, описания на русском и английском и загрузить картинку. Исправления публикуются в репозиторий {repo ? `${repo.owner}/${repo.repo}` : ''} и приходят всем игрокам.</Dim>
+          <Dim style={{ marginTop: 8 }}>Исправлено перков: {app.editedCount}</Dim>
+          <Button kind="ghost" title="Выйти" icon="log-out" onPress={() => { app.logoutAdmin(); }} />
+        </>
+      ) : (
+        <>
+          <Dim>Исправлять перки (перевод, персонажа, описания, картинки) может только администратор. Исправления увидят все игроки.</Dim>
+          <Dim style={{ marginTop: 8 }}>Для входа нужен токен GitHub с доступом на запись к репозиторию {repo ? `${repo.owner}/${repo.repo}` : 'с данными'}: GitHub → Settings → Developer settings → Fine-grained tokens → доступ только к этому репозиторию, Contents: Read and write.</Dim>
+          <View style={{ marginTop: 12 }}>
+            <Search value={token} onChangeText={setToken} placeholder="Токен GitHub (github_pat_…)" secureTextEntry autoCapitalize="none" autoCorrect={false} />
+          </View>
+          {err ? <Text style={{ color: t.bad, fontSize: 14 }}>✗ {err}</Text> : null}
+          <Button title={busy ? 'Проверяю…' : 'Войти как администратор'} icon="key" disabled={busy || !token.trim()} onPress={login} />
+        </>
+      )}
+    </Card>
   );
 }

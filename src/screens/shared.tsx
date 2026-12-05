@@ -4,8 +4,17 @@ import { Chip, PillRow, RoundButton } from '../ui/components';
 import type { ThemeMode } from '../ui/theme';
 
 export interface AppState {
+  /** данные с правками игрока */
   ds: Dataset;
+  /** данные без правок — для обновлений и кэша */
+  rawDs: Dataset;
   setDs: (d: Dataset) => void;
+  /** сколько перков исправлено админом */
+  editedCount: number;
+  /** вошёл ли админ (может исправлять перки для всех) */
+  admin: { login: string } | null;
+  loginAdmin: (token: string, login: string) => Promise<void>;
+  logoutAdmin: () => Promise<void>;
   myBuilds: Build[];
   setMyBuilds: (b: Build[]) => void;
   settings: Settings;

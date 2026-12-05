@@ -1,7 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as SecureStore from 'expo-secure-store';
+import { Platform } from 'react-native';
 import seedPerks from '../../data/perks.json';
 import seedBuilds from '../../data/builds.json';
 import seedCharacters from '../../data/characters.json';
+import seedOverrides from '../../data/overrides.json';
+import { readFile, repoFromDataUrl, utf8ToBase64, writeFile } from './github';
+import { emptyOverrides, normalizeOverride, type OverridesFile, type PerkOverride } from './overrides';
 import { mergePerks, normalizeApiCharacters, normalizeApiPerks, resolvePerkId } from './merge';
 import type { Build, BuildsFile, CharactersFile, Dataset, Perk, PerksFile } from './types';
 
@@ -25,6 +30,7 @@ export function seedDataset(): Dataset {
     perks: seedPerks as PerksFile,
     builds: seedBuilds as BuildsFile,
     characters: seedCharacters as CharactersFile,
+    overrides: seedOverrides as OverridesFile,
   };
 }
 
@@ -47,6 +53,7 @@ export async function loadDataset(): Promise<Dataset> {
     perks: newer(cached.perks, seed.perks),
     builds: newer(cached.builds, seed.builds),
     characters: newer(cached.characters, seed.characters),
+    overrides: newer(cached.overrides ?? emptyOverrides(), seed.overrides),
   };
 }
 
@@ -87,11 +94,11 @@ export async function updateDataset(current: Dataset, settings: Settings): Promi
   let anyOk = false;
 
   if (settings.dataUrl) {
-    for (const [file, key] of [['builds.json', 'builds'], ['perks.json', 'perks'], ['characters.json', 'characters']] as const) {
+    for (const [file, key] of [['builds.json', 'builds'], ['perks.json', 'perks'], ['characters.json', 'characters'], ['overrides.json', 'overrides']] as const) {
       try {
         const remote = (await fetchJson(join(settings.dataUrl, file) + `?t=${Date.now()}`)) as any;
         if (!remote?.updated) throw new Error('неверный формат');
-        if (Date.parse(remote.updated) > Date.parse((ds as any)[key].updated)) {
+        if (Date.parse(remote.updated) > Date.parse((ds as any)[key]?.updated ?? '1970-01-01')) {
           (ds as any)[key] = remote;
           lines.push(`✓ ${file}: загружена версия от ${new Date(remote.updated).toLocaleDateString('ru-RU')}`);
         } else {
@@ -169,4 +176,68 @@ export async function analyzeOnDevice(current: Dataset, onProgress: (f: number) 
   const dataset: Dataset = { ...current, builds: { updated: new Date().toISOString(), source: 'встроенные + анализ обсуждений', builds: [...fresh, ...curated] } };
   await writeJson(K.dataset, dataset);
   return { dataset, found: fresh.length };
+}
+
+
+// ---------- админ ----------
+const TOKEN_KEY = 'dbd.admin.token';
+const ADMIN_KEY = 'dbd:admin:v1';
+
+/** Токен GitHub хранится в защищённом хранилище телефона (в веб-версии — в localStorage). */
+export async function saveAdmin(token: string, login: string) {
+  if (Platform.OS === 'web') await AsyncStorage.setItem(TOKEN_KEY, token);
+  else await SecureStore.setItemAsync(TOKEN_KEY, token);
+  await AsyncStorage.setItem(ADMIN_KEY, login);
+}
+export async function loadAdmin(): Promise<{ token: string; login: string } | null> {
+  try {
+    const token = Platform.OS === 'web' ? await AsyncStorage.getItem(TOKEN_KEY) : await SecureStore.getItemAsync(TOKEN_KEY);
+    const login = await AsyncStorage.getItem(ADMIN_KEY);
+    return token ? { token, login: login ?? 'админ' } : null;
+  } catch {
+    return null;
+  }
+}
+export async function clearAdmin() {
+  if (Platform.OS === 'web') await AsyncStorage.removeItem(TOKEN_KEY);
+  else await SecureStore.deleteItemAsync(TOKEN_KEY);
+  await AsyncStorage.removeItem(ADMIN_KEY);
+}
+
+/**
+ * Публикует исправление перка для всех игроков:
+ * картинка → data/perk-images/<id>.png, текст → data/overrides.json (в репозитории).
+ * image: строка (data URI) — новая картинка, null — убрать, undefined — не менять.
+ */
+export async function publishOverride(opts: {
+  token: string; login: string; settings: Settings; ds: Dataset; perkId: string; fields: PerkOverride; image?: string | null;
+}): Promise<Dataset> {
+  const { token, login, settings, ds, perkId, fields, image } = opts;
+  const repo = repoFromDataUrl(settings.dataUrl);
+  if (!repo) throw new Error('Источник сборок должен быть ссылкой raw.githubusercontent.com на ваш репозиторий');
+
+  let imagePath = ds.overrides?.perks?.[perkId]?.image;
+  if (typeof image === 'string') {
+    const b64 = image.includes(',') ? image.split(',')[1] : image;
+    const name = `perk-images/${perkId}.png`;
+    await writeFile(token, repo, name, b64, `Картинка перка ${perkId} (${login})`);
+    imagePath = `${name}?v=${Date.now()}`;
+  } else if (image === null) {
+    imagePath = undefined;
+  }
+  const ov = normalizeOverride({ ...fields, image: imagePath, by: login });
+
+  // берём свежий файл из репозитория, чтобы не затереть чужие правки
+  const remote = await readFile(token, repo, 'overrides.json');
+  const file: OverridesFile = remote ? JSON.parse(remote.text) : emptyOverrides();
+  file.perks = file.perks ?? {};
+  if (ov) file.perks[perkId] = ov;
+  else delete file.perks[perkId];
+  file.updated = new Date().toISOString();
+  await writeFile(token, repo, 'overrides.json', utf8ToBase64(JSON.stringify(file, null, 1) + '\n'),
+    `${ov ? 'Исправление' : 'Сброс исправлений'} перка ${perkId} (${login})`, remote?.sha);
+
+  const next: Dataset = { ...ds, overrides: file };
+  await writeJson(K.dataset, next);
+  return next;
 }

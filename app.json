@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "DBD Помощник",
+    "name": "DBD Helper",
     "slug": "dbd-helper",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -8,7 +8,13 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.dbdhelper.app"
+      "bundleIdentifier": "com.dbdhelper.app",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "CFBundleDisplayName": "DBD Помощник"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -37,6 +43,12 @@
         }
       ],
       "expo-secure-store"
-    ]
+    ],
+    "owner": "f31",
+    "extra": {
+      "eas": {
+        "projectId": "c668ed11-cf72-42ef-9e05-84fb813ce2f5"
+      }
+    }
   }
 }

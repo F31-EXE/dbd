@@ -27,15 +27,26 @@ export function stripHtml(s: string): string {
 
 /** Подставляет значения {0}, {1}… (берём значения всех трёх уровней перка: "1/2/3"). */
 export function fillTunables(desc: string, tunables: unknown): string {
-  if (!Array.isArray(tunables)) return desc;
-  return desc.replace(/\{(\d+)\}/g, (m, i) => {
-    const t = tunables[Number(i)];
-    if (Array.isArray(t)) {
-      const uniq = [...new Set(t.map(String))];
-      return uniq.join('/');
-    }
+  const fmt = (t: unknown, m: string) => {
+    if (Array.isArray(t)) return [...new Set(t.map(String))].join('/');
     return t == null ? m : String(t);
+  };
+  // Старый формат API: {0}, {1}… — индексы в массиве tunables.
+  if (Array.isArray(tunables)) desc = desc.replace(/\{(\d+)\}/g, (m, i) => fmt(tunables[Number(i)], m));
+  // Новый формат: {Tunable.S02P03.Haste%} — ключ (последняя часть, в нижнем регистре) в объекте tunables.
+  const obj: Record<string, unknown> = {};
+  if (tunables && typeof tunables === 'object' && !Array.isArray(tunables)) {
+    for (const [k, v] of Object.entries(tunables as Record<string, unknown>)) obj[k.toLowerCase()] = v;
+  }
+  desc = desc.replace(/\{Tunable\.[^}]*?\.([^.}]+)\}/g, (m, key: string) => fmt(obj[key.toLowerCase()], '?'));
+  // {Keyword.Exhausted} → Exhausted, {Keyword.DeepWound} → Deep Wound, {Input.Interact} → Interact.
+  const INPUT: Record<string, string> = { activatablebutton1: 'Active Ability', activatablebutton2: 'Active Ability 2', useitem: 'Use Item' };
+  desc = desc.replace(/\{Input\.([^}]+)\}/g, (_m, w: string) => INPUT[w.toLowerCase()] ?? w.replace(/([a-z])([A-Z])/g, '$1 $2'));
+  desc = desc.replace(/\{Keyword\.([^}]+)\}/g, (_m, w: string) => {
+    const s = w.split('.').pop()!.replace(/([a-z])([A-Z])/g, '$1 $2');
+    return s[0].toUpperCase() + s.slice(1);
   });
+  return desc;
 }
 
 const TAG_RULES: [RegExp, string, 'survivor' | 'killer' | 'both'][] = [

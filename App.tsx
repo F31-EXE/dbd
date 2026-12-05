@@ -43,7 +43,7 @@ export default function App() {
 
   const isDark = settings.themeMode === 'dark' || (settings.themeMode === 'system' && system === 'dark');
   const theme = isDark ? dark : light;
-  setIconBase(settings.apiUrl);
+  setIconBase(settings.dataUrl);
 
   const refreshLast = useCallback(() => loadLastUpdate().then(setLastUpdate), []);
 

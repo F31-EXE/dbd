@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Alert, ScrollView, Switch, Text, View } from 'react-native';
 import { checkAccess, repoFromDataUrl } from '../core/github';
 import { analyzeOnDevice, DEFAULT_SETTINGS, resetCache, seedDataset, updateDataset } from '../core/store';
@@ -18,6 +18,14 @@ export function MoreScreen({ app, lastUpdate, onUpdated }: { app: AppState; last
   const [open, setOpen] = useState<Build | null>(null);
   const [progress, setProgress] = useState<number | null>(null);
   const [aLog, setALog] = useState<string[]>([]);
+  // Вход администратора спрятан: 7 быстрых нажатий на заголовок «Профиль».
+  const [showAdmin, setShowAdmin] = useState(false);
+  const taps = useRef<number[]>([]);
+  const titleTap = () => {
+    const now = Date.now();
+    taps.current = [...taps.current.filter((x) => now - x < 3000), now];
+    if (taps.current.length >= 7) { taps.current = []; setShowAdmin((v) => !v); }
+  };
 
   if (open) return <BuildDetail build={open} app={app} onBack={() => setOpen(null)} />;
 
@@ -51,7 +59,7 @@ export function MoreScreen({ app, lastUpdate, onUpdated }: { app: AppState; last
   const perks = app.ds.perks.perks;
   return (
     <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 24 }} keyboardShouldPersistTaps="handled">
-      <ScreenHeader title="Профиль 👋" subtitle="Мои сборки и настройки" right={<ThemeToggle app={app} />} />
+      <ScreenHeader title="Профиль 👋" subtitle="Мои сборки и настройки" right={<ThemeToggle app={app} />} onTitlePress={titleTap} />
 
       <SectionTitle title={`Мои сборки · ${app.myBuilds.length}`} />
       {app.myBuilds.length === 0 && <Dim style={{ marginVertical: 8 }}>Нажмите закладку на любой сборке или сохраните сборку из «Советника».</Dim>}
@@ -79,7 +87,7 @@ export function MoreScreen({ app, lastUpdate, onUpdated }: { app: AppState; last
         </View>
       </Card>
 
-      <AdminCard app={app} />
+      {app.admin || showAdmin ? <AdminCard app={app} /> : null}
 
       <Card>
         <H>Анализ обсуждений</H>
@@ -136,19 +144,16 @@ function AdminCard({ app }: { app: AppState }) {
       {app.admin ? (
         <>
           <Text style={{ color: t.good, fontSize: 15, marginBottom: 6 }}>✓ Вы вошли как {app.admin.login}</Text>
-          <Dim>Раскройте любой перк и нажмите «Изменить» (или долгое нажатие на перк): можно поправить русское название, персонажа, описания на русском и английском и загрузить картинку. Исправления публикуются в репозиторий {repo ? `${repo.owner}/${repo.repo}` : ''} и приходят всем игрокам.</Dim>
           <Dim style={{ marginTop: 8 }}>Исправлено перков: {app.editedCount}</Dim>
           <Button kind="ghost" title="Выйти" icon="log-out" onPress={() => { app.logoutAdmin(); }} />
         </>
       ) : (
         <>
-          <Dim>Исправлять перки (перевод, персонажа, описания, картинки) может только администратор. Исправления увидят все игроки.</Dim>
-          <Dim style={{ marginTop: 8 }}>Для входа нужен токен GitHub с доступом на запись к репозиторию {repo ? `${repo.owner}/${repo.repo}` : 'с данными'}: GitHub → Settings → Developer settings → Fine-grained tokens → доступ только к этому репозиторию, Contents: Read and write.</Dim>
-          <View style={{ marginTop: 12 }}>
-            <Search value={token} onChangeText={setToken} placeholder="Токен GitHub (github_pat_…)" secureTextEntry autoCapitalize="none" autoCorrect={false} />
+          <View style={{ marginTop: 4 }}>
+            <Search value={token} onChangeText={setToken} placeholder="Ключ" secureTextEntry autoCapitalize="none" autoCorrect={false} />
           </View>
           {err ? <Text style={{ color: t.bad, fontSize: 14 }}>✗ {err}</Text> : null}
-          <Button title={busy ? 'Проверяю…' : 'Войти как администратор'} icon="key" disabled={busy || !token.trim()} onPress={login} />
+          <Button title={busy ? 'Проверяю…' : 'Войти'} icon="key" disabled={busy || !token.trim()} onPress={login} />
         </>
       )}
     </Card>

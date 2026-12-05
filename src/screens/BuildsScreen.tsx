@@ -3,7 +3,7 @@ import { useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, ScrollView, Text, View } from 'react-native';
 import { analyzeBuild } from '../core/advisor';
 import type { Build, Role } from '../core/types';
-import { Dim, HeroCard, ScreenHeader, SearchBar, SectionTitle, Segment, useStyles } from '../ui/components';
+import { Dim, HeroCard, PerkIconSet, ScreenHeader, SearchBar, SectionTitle, Segment, useStyles } from '../ui/components';
 import { useTheme } from '../ui/theme';
 import { BuildDetail } from './BuildDetail';
 import { characterName, KillerPicker, ThemeToggle, type AppState } from './shared';
@@ -23,6 +23,9 @@ export function BuildRow({ build, app, onPress }: { build: Build; app: AppState;
         <Text style={{ color: t.text, fontSize: 13, marginTop: 5 }} numberOfLines={2}>
           {build.perks.map((id) => { const p = app.perkMap.get(id); return p?.ru ?? p?.name ?? id; }).join(' · ')}
         </Text>
+        <View style={{ marginTop: 8 }}>
+          <PerkIconSet perks={build.perks.map((id) => app.perkMap.get(id))} size={36} />
+        </View>
       </View>
       <Feather name="chevron-right" size={20} color={t.muted} />
     </Pressable>
@@ -79,6 +82,7 @@ export function BuildsScreen({ app }: { app: AppState }) {
                 {popular.map(({ b, score }) => (
                   <HeroCard key={b.id} title={b.name} subtitle={characterName(app, b)} score={String(score)} killer={b.role === 'killer'}
                     icon={b.role === 'killer' ? 'crosshair' : 'shield'} onPress={() => setOpen(b)}
+                    art={<PerkIconSet perks={b.perks.map((id) => app.perkMap.get(id))} size={70} grid />}
                     sub2={b.perks.map((id) => app.perkMap.get(id)?.ru ?? id).slice(0, 2).join(' · ') + '…'} />
                 ))}
               </ScrollView>

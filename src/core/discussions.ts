@@ -22,6 +22,8 @@ export interface AnalyzeOptions {
   onProgress?: (fraction: number) => void;
 }
 
+export class RedditUnavailable extends Error {}
+
 export async function analyzeDiscussions(opts: AnalyzeOptions): Promise<WebBuild[]> {
   const { perks, killers, onProgress } = opts;
   const fetchImpl = opts.fetch;
@@ -96,15 +98,42 @@ export async function analyzeDiscussions(opts: AnalyzeOptions): Promise<WebBuild
   // ---------- загрузка Reddit ----------
   const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
   let requests = 0;
+  // Reddit иногда не пускает запросы без входа (403) или ограничивает частоту (429).
+  // Пробуем запасные адреса; если Reddit не отвечает совсем — прекращаем анализ с понятной ошибкой.
+  const bases = [BASE, ...['https://old.reddit.com', 'https://api.reddit.com'].filter((b) => opts.base == null && b !== BASE)];
+  let baseIdx = 0;
+  let okCount = 0;
+  let failCount = 0;
+  let lastError = '';
   async function getJson(path: string): Promise<any> {
     if (requests++) await sleep(DELAY);
     for (let attempt = 0; attempt < 3; attempt++) {
-      const res = await fetchImpl(BASE + path, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
-      if (res.status === 429) { await sleep(15000 * (attempt + 1)); continue; }
-      if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
-      return res.json();
+      let res: Awaited<ReturnType<FetchLike>>;
+      try {
+        res = await fetchImpl(bases[baseIdx] + path, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+      } catch (e) {
+        lastError = `нет соединения (${(e as Error)?.message ?? e})`;
+        throw new Error(lastError);
+      }
+      if (res.status === 429) { lastError = 'слишком много запросов (429)'; await sleep(10000 * (attempt + 1)); continue; }
+      if ((res.status === 403 || res.status === 401) && baseIdx < bases.length - 1 && okCount === 0) { baseIdx++; continue; }
+      if (!res.ok) { lastError = `HTTP ${res.status}`; throw new Error(lastError); }
+      try {
+        const j = await res.json();
+        okCount++;
+        return j;
+      } catch {
+        lastError = 'Reddit вернул не данные, а страницу (вероятно, просит войти)';
+        throw new Error(lastError);
+      }
     }
-    throw new Error(`${path}: rate limited`);
+    throw new Error(lastError || 'rate limited');
+  }
+  function noteFailure() {
+    failCount++;
+    if (okCount === 0 && failCount >= 3) {
+      throw new RedditUnavailable(`Reddit не отвечает приложению: ${lastError}. Попробуйте позже или через другую сеть (Wi‑Fi/мобильный интернет). Сборки из базы продолжают обновляться автоматически.`);
+    }
   }
 
   interface Post { id: string; title: string; text: string; score: number; sub: string }
@@ -118,6 +147,7 @@ export async function analyzeDiscussions(opts: AnalyzeOptions): Promise<WebBuild
       }
     } catch (e) {
       log(`✗ поиск «${q}» в r/${sub}: ${(e as Error).message}`);
+      noteFailure();
     }
   }
 
@@ -125,14 +155,15 @@ export async function analyzeDiscussions(opts: AnalyzeOptions): Promise<WebBuild
   const mentions: Mention[] = [];
 
   function harvest(text: string, context: string, score: number) {
+    if (typeof text !== 'string' || !text) return;
     // каждая строка/абзац — отдельный кандидат; плюс весь текст целиком для коротких постов
     const chunks = text.split(/\n{2,}|\n(?=\s*[-*•\d])/).concat(text.length < 600 ? [text] : []);
     const seen = new Set<string>();
     for (const chunk of chunks) {
       const ids = findPerks(chunk);
       if (ids.length < 3 || ids.length > 6) continue; // списки из 7+ перков — это тир-листы, а не сборки
-      const kill = ids.filter((id) => perkById.get(id)!.role === 'killer');
-      const surv = ids.filter((id) => perkById.get(id)!.role === 'survivor');
+      const kill = ids.filter((id) => perkById.get(id)?.role === 'killer');
+      const surv = ids.filter((id) => perkById.get(id)?.role === 'survivor');
       const role: Role = kill.length >= surv.length ? 'killer' : 'survivor';
       const set = (role === 'killer' ? kill : surv).slice(0, 4);
       if (set.length < 3) continue;
@@ -169,6 +200,7 @@ export async function analyzeDiscussions(opts: AnalyzeOptions): Promise<WebBuild
       walk(j?.[1]?.data?.children ?? []);
     } catch (e) {
       log(`✗ комментарии ${p.id}: ${(e as Error).message}`);
+      noteFailure();
     }
   }
   log(`Упоминаний сборок: ${mentions.length} (убийцы ${mentions.filter((m) => m.role === 'killer').length}, выжившие ${mentions.filter((m) => m.role === 'survivor').length})`);

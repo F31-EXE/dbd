@@ -1,7 +1,7 @@
 // Обновляет data/perks.json и data/characters.json из публичного API игры
 // и чистит ссылки на перки в data/builds.json.
 // Запуск: node scripts/update-data.ts   (Node 22.18+; переменная DBD_API_URL — другой источник)
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { mergePerks, normalizeApiCharacters, normalizeApiPerks, resolvePerkId } from '../src/core/merge.ts';
 
 const API = (process.env.DBD_API_URL ?? 'https://dbd.tricky.lol/api/').replace(/\/+$/, '') + '/';
@@ -53,4 +53,38 @@ for (const b of buildsFile.builds) {
   if (ids.join() !== b.perks.join()) { b.perks = ids; fixed++; }
 }
 if (fixed) { buildsFile.updated = now; write('builds.json', buildsFile); changed = true; }
+// иконки: скачать с вики игры недостающие (data/perk-icons/<id>.png)
+try {
+  const dir = new URL('../data/perk-icons/', import.meta.url);
+  mkdirSync(dir, { recursive: true });
+  const missing = merged.perks.filter((p: { id: string }) => !existsSync(new URL(`${p.id}.png`, dir)));
+  if (missing.length) {
+    const WIKI = 'https://deadbydaylight.wiki.gg';
+    const html = await (await fetch(`${WIKI}/wiki/Perks`, { headers: { 'User-Agent': 'dbd-helper-updater' } })).text();
+    const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const stem = (f: string) => norm(f.split('/').pop()!.replace(/\.(png|webp)$/i, '').replace(/^(T_UI_)?icons?perks?_/i, ''));
+    const byFile = new Map<string, string>();
+    const byTitle = new Map<string, string>();
+    for (const m of html.matchAll(/href="\/wiki\/File:((?:T_UI_)?Icons?Perks?_[^"]+?\.png)"[^>]*?title="([^"]+)"/gi)) {
+      byFile.set(stem(m[1]), m[1]);
+      byTitle.set(norm(m[2].replace(/&#0?39;|&amp;/g, '')), m[1]);
+    }
+    let got = 0;
+    for (const p of missing as { id: string; name: string; image?: string; aliases?: string[] }[]) {
+      let file = p.image ? byFile.get(stem(p.image)) : undefined;
+      for (const n of [p.name, ...(p.aliases ?? [])]) file ??= byTitle.get(norm(n)) ?? byTitle.get(norm(n.replace(/^hex:\s*/i, '')));
+      if (!file) { console.warn(`icon: not found on wiki — ${p.name}`); continue; }
+      await new Promise((r) => setTimeout(r, 2500)); // вики ограничивает частоту запросов
+      const res = await fetch(`${WIKI}/images/${file}`, { headers: { 'User-Agent': 'dbd-helper-updater' } });
+      if (!res.ok) { console.warn(`icon: ${p.name} — HTTP ${res.status}`); continue; }
+      writeFileSync(new URL(`${p.id}.png`, dir), Buffer.from(await res.arrayBuffer()));
+      got++;
+    }
+    console.log(`icons: missing ${missing.length}, downloaded ${got}`);
+    if (got) changed = true;
+  }
+} catch (e) {
+  console.warn('icons: skipped —', (e as Error).message);
+}
+
 console.log(changed ? 'data updated' : 'no changes');

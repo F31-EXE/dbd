@@ -4,7 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 import { TAG_LABELS } from '../core/advisor';
-import { iconCandidates, rememberPattern } from '../core/perkIcons';
+import { iconCandidates } from '../core/perkIcons';
 import { usePerkEdit } from './perkEdit';
 import type { Perk } from '../core/types';
 import { radius, softShadow, useTheme, type Theme } from './theme';
@@ -17,12 +17,12 @@ export function useStyles() {
 }
 
 /** Крупный заголовок экрана: «Hi, David 👋 / Explore the world». */
-export function ScreenHeader({ title, subtitle, right }: { title: string; subtitle?: string; right?: React.ReactNode }) {
+export function ScreenHeader({ title, subtitle, right, onTitlePress }: { title: string; subtitle?: string; right?: React.ReactNode; onTitlePress?: () => void }) {
   const s = useStyles();
   return (
     <View style={s.header}>
       <View style={{ flex: 1 }}>
-        <Text style={s.headerTitle}>{title}</Text>
+        <Text style={s.headerTitle} onPress={onTitlePress} suppressHighlighting>{title}</Text>
         {subtitle ? <Text style={s.headerSub}>{subtitle}</Text> : null}
       </View>
       {right}
@@ -154,14 +154,24 @@ export function TierBadge({ tier }: { tier?: string }) {
   );
 }
 
+/** Иконки перков сборки: сеткой 2×2 (для карточки) или в ряд. */
+export function PerkIconSet({ perks, size = 64, grid }: { perks: (Perk | undefined)[]; size?: number; grid?: boolean }) {
+  const items = perks.filter(Boolean) as Perk[];
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', width: grid ? (size + 12) * 2 : undefined, justifyContent: grid ? 'center' : 'flex-start' }}>
+      {items.map((p) => <PerkIcon key={p.id} perk={p} size={size} />)}
+    </View>
+  );
+}
+
 /**
  * Иконка перка из игры в «ромбе», как в игре. Пока грузится или если не нашлась — плитка с тиром.
  * Тир при этом виден маленьким значком в углу иконки.
  */
 export function PerkIcon({ perk, size = 46 }: { perk: Perk; size?: number }) {
   const t = useTheme();
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- кандидаты зависят только от имени и картинки
-  const candidates = useMemo(() => iconCandidates(perk), [perk.name, perk.image]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- кандидаты зависят только от id и картинки
+  const candidates = useMemo(() => iconCandidates(perk), [perk.id, perk.image]);
   const [idx, setIdx] = useState(0);
   const [ok, setOk] = useState(false);
   const cur = candidates[idx];
@@ -194,7 +204,7 @@ export function PerkIcon({ perk, size = 46 }: { perk: Perk; size?: number }) {
             contentFit="contain"
             cachePolicy="disk"
             recyclingKey={perk.id}
-            onLoad={() => { setOk(true); rememberPattern(cur.pattern); }}
+            onLoad={() => setOk(true)}
             onError={() => { setOk(false); setIdx((i) => i + 1); }}
           />
           {perk.tier && ok ? (
@@ -288,9 +298,9 @@ export function PerkRow({ perk, note, defaultOpen, onLongPress, right }: { perk:
 }
 
 /** Большая карточка как в «Popular places»: градиент вместо фото + стеклянная плашка. */
-export function HeroCard({ title, subtitle, sub2, score, killer, icon, onPress, width = 250, height = 330, topRight }: {
+export function HeroCard({ title, subtitle, sub2, score, killer, icon, onPress, width = 250, height = 330, topRight, art }: {
   title: string; subtitle?: string; sub2?: string; score?: string; killer?: boolean; icon: IconName; onPress?: () => void;
-  width?: number | `${number}%`; height?: number; topRight?: React.ReactNode;
+  width?: number | `${number}%`; height?: number; topRight?: React.ReactNode; art?: React.ReactNode;
 }) {
   const t = useTheme();
   const s = useStyles();
@@ -298,7 +308,7 @@ export function HeroCard({ title, subtitle, sub2, score, killer, icon, onPress, 
     <Pressable onPress={onPress} style={({ pressed }) => [{ width, height, borderRadius: radius.card, ...softShadow(t, true), opacity: pressed ? 0.92 : 1 }]}>
       <LinearGradient colors={killer ? t.hero : t.heroAlt} start={{ x: 0.1, y: 0 }} end={{ x: 0.9, y: 1 }} style={[StyleSheet.absoluteFill, { borderRadius: radius.card }]} />
       <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center', paddingBottom: 70 }]}>
-        <Feather name={icon} size={Math.min(height * 0.36, 130)} color="rgba(255,255,255,0.13)" />
+        {art ?? <Feather name={icon} size={Math.min(height * 0.36, 130)} color="rgba(255,255,255,0.13)" />}
       </View>
       {topRight ? <View style={{ position: 'absolute', top: 14, right: 14 }}>{topRight}</View> : null}
       <View style={s.glass}>

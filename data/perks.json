@@ -1,0 +1,928 @@
+{
+ "updated": "2026-12-05T00:00:00Z",
+ "source": "встроенная база (краткие описания); официальный текст подтягивается обновлением",
+ "perks": [
+  {
+   "id": "sprint-burst",
+   "name": "Sprint Burst",
+   "ru": "Спринт",
+   "role": "survivor",
+   "tier": "S",
+   "tags": [
+    "chase",
+    "exhaust"
+   ],
+   "ruDesc": "Когда начинаете бежать — рывок +50% скорости на 3 с. Вызывает Изнурение."
+  },
+  {
+   "id": "lithe",
+   "name": "Lithe",
+   "ru": "Ловкость",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "chase",
+    "exhaust"
+   ],
+   "ruDesc": "После быстрого перепрыгивания (окно/паллета) — рывок +50% на 3 с. Вызывает Изнурение."
+  },
+  {
+   "id": "dead-hard",
+   "name": "Dead Hard",
+   "ru": "Последний рывок",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "chase",
+    "exhaust",
+    "second-chance"
+   ],
+   "ruDesc": "Когда ранены и бежите — по кнопке способности получаете кратковременную Стойкость (переживаете удар). Вызывает Изнурение."
+  },
+  {
+   "id": "balanced-landing",
+   "name": "Balanced Landing",
+   "ru": "Мягкое приземление",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "chase",
+    "exhaust"
+   ],
+   "ruDesc": "Меньше оглушение при падении с высоты и рывок после приземления. Вызывает Изнурение."
+  },
+  {
+   "id": "overcome",
+   "name": "Overcome",
+   "ru": "Превозмогание",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "chase",
+    "exhaust"
+   ],
+   "ruDesc": "Когда вас ранят — рывок после удара длится дольше. Вызывает Изнурение."
+  },
+  {
+   "id": "adrenaline",
+   "name": "Adrenaline",
+   "ru": "Адреналин",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "chase",
+    "heal",
+    "second-chance"
+   ],
+   "ruDesc": "Когда все генераторы запитаны — мгновенно лечит одно состояние здоровья и даёт рывок 5 с."
+  },
+  {
+   "id": "borrowed-time",
+   "name": "Borrowed Time",
+   "ru": "Взятое взаймы",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "anti-tunnel",
+    "altruism"
+   ],
+   "ruDesc": "Выживший, которого вы сняли с крюка, получает Стойкость: следующий удар не кладёт его сразу."
+  },
+  {
+   "id": "decisive-strike",
+   "name": "Decisive Strike",
+   "ru": "Решающий удар",
+   "role": "survivor",
+   "tier": "S",
+   "tags": [
+    "anti-tunnel",
+    "second-chance"
+   ],
+   "ruDesc": "После снятия с крюка некоторое время можно вырваться из захвата проверкой навыка и оглушить убийцу. Отключается, если вы чините/лечите/действуете."
+  },
+  {
+   "id": "off-the-record",
+   "name": "Off the Record",
+   "ru": "Без протокола",
+   "role": "survivor",
+   "tier": "S",
+   "tags": [
+    "anti-tunnel",
+    "stealth"
+   ],
+   "ruDesc": "После снятия с крюка ваша аура скрыта, стоны тише, а вы получаете Стойкость на время действия."
+  },
+  {
+   "id": "unbreakable",
+   "name": "Unbreakable",
+   "ru": "Несгибаемый",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "second-chance",
+    "anti-slug"
+   ],
+   "ruDesc": "Раз за матч можно полностью подняться самому из лежачего состояния."
+  },
+  {
+   "id": "windows-of-opportunity",
+   "name": "Windows of Opportunity",
+   "ru": "Окно возможностей",
+   "role": "survivor",
+   "tier": "S",
+   "tags": [
+    "chase",
+    "info"
+   ],
+   "ruDesc": "Вы видите ауры паллет, окон и проломов рядом с собой. Лучший перк для новичков в погонях."
+  },
+  {
+   "id": "kindred",
+   "name": "Kindred",
+   "ru": "Родство",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "info",
+    "solo",
+    "altruism"
+   ],
+   "ruDesc": "Когда кто-то на крюке, все выжившие видят ауры друг друга, а убийцу — если он рядом с крюком."
+  },
+  {
+   "id": "bond",
+   "name": "Bond",
+   "ru": "Связь",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "info",
+    "solo"
+   ],
+   "ruDesc": "Вы видите ауры союзников в радиусе нескольких десятков метров."
+  },
+  {
+   "id": "prove-thyself",
+   "name": "Prove Thyself",
+   "ru": "Проявить себя",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "gen"
+   ],
+   "ruDesc": "Ремонт генератора быстрее за каждого другого выжившего рядом."
+  },
+  {
+   "id": "deja-vu",
+   "name": "Deja Vu",
+   "ru": "Дежавю",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "gen",
+    "info",
+    "solo"
+   ],
+   "ruDesc": "Показывает ауры трёх генераторов, стоящих близко друг к другу, и ускоряет их ремонт."
+  },
+  {
+   "id": "resilience",
+   "name": "Resilience",
+   "ru": "Стойкость духа",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "gen",
+    "heal",
+    "chase"
+   ],
+   "ruDesc": "Когда ранены — ремонт, лечение, саботаж, обыск и перепрыгивания быстрее на 9%."
+  },
+  {
+   "id": "botany-knowledge",
+   "name": "Botany Knowledge",
+   "ru": "Ботаника",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "heal"
+   ],
+   "ruDesc": "Лечение (себя и других) заметно быстрее, но аптечки расходуются быстрее."
+  },
+  {
+   "id": "self-care",
+   "name": "Self-Care",
+   "ru": "Самолечение",
+   "role": "survivor",
+   "tier": "C",
+   "tags": [
+    "heal",
+    "solo"
+   ],
+   "ruDesc": "Можно лечить себя без аптечки на пониженной скорости."
+  },
+  {
+   "id": "we-ll-make-it",
+   "name": "We'll Make It",
+   "ru": "Мы справимся",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "heal",
+    "altruism"
+   ],
+   "ruDesc": "После снятия кого-то с крюка вы некоторое время лечите других вдвое быстрее."
+  },
+  {
+   "id": "boon-circle-of-healing",
+   "name": "Boon: Circle of Healing",
+   "ru": "Благо: Целительный круг",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "heal",
+    "totem"
+   ],
+   "ruDesc": "Благословляете тотем: в его радиусе выжившие лечатся быстрее и могут лечить себя без аптечки."
+  },
+  {
+   "id": "lucky-break",
+   "name": "Lucky Break",
+   "ru": "Удачный случай",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "stealth",
+    "solo"
+   ],
+   "ruDesc": "Пока ранены, не оставляете лужи крови (ограниченное время)."
+  },
+  {
+   "id": "iron-will",
+   "name": "Iron Will",
+   "ru": "Железная воля",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "stealth",
+    "chase"
+   ],
+   "ruDesc": "Стоны боли раненого почти беззвучны — убийце сложнее найти вас, когда вы спрятались."
+  },
+  {
+   "id": "distortion",
+   "name": "Distortion",
+   "ru": "Искажение",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "stealth"
+   ],
+   "ruDesc": "Когда убийца должен увидеть вашу ауру — она скрывается (расходуются жетоны)."
+  },
+  {
+   "id": "urban-evasion",
+   "name": "Urban Evasion",
+   "ru": "Городская маскировка",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "stealth"
+   ],
+   "ruDesc": "Перемещение в присяде намного быстрее."
+  },
+  {
+   "id": "head-on",
+   "name": "Head On",
+   "ru": "Лобовая",
+   "role": "survivor",
+   "tier": "C",
+   "tags": [
+    "chase"
+   ],
+   "ruDesc": "Посидев в шкафу, можно выскочить и оглушить убийцу, если он рядом. Вызывает Изнурение."
+  },
+  {
+   "id": "flip-flop",
+   "name": "Flip-Flop",
+   "ru": "Кувырок",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "anti-slug",
+    "second-chance"
+   ],
+   "ruDesc": "Прогресс самовосстановления в лежачем частично переходит в прогресс вырывания из рук убийцы."
+  },
+  {
+   "id": "inner-strength",
+   "name": "Inner Strength",
+   "ru": "Внутренняя сила",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "heal",
+    "totem",
+    "solo"
+   ],
+   "ruDesc": "После очищения тотема — спрятавшись в шкаф, вы полностью лечитесь."
+  },
+  {
+   "id": "detective-s-hunch",
+   "name": "Detective's Hunch",
+   "ru": "Чутьё детектива",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "info",
+    "totem",
+    "gen"
+   ],
+   "ruDesc": "Когда запитан генератор — видите ауры генераторов, сундуков и тотемов поблизости."
+  },
+  {
+   "id": "small-game",
+   "name": "Small Game",
+   "ru": "Мелкая дичь",
+   "role": "survivor",
+   "tier": "C",
+   "tags": [
+    "totem",
+    "info"
+   ],
+   "ruDesc": "Предупреждает о тотемах в направлении взгляда."
+  },
+  {
+   "id": "spine-chill",
+   "name": "Spine Chill",
+   "ru": "Холодок по спине",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "info",
+    "stealth",
+    "solo"
+   ],
+   "ruDesc": "Значок горит, когда убийца рядом и смотрит в вашу сторону; немного ускоряет действия в этот момент."
+  },
+  {
+   "id": "made-for-this",
+   "name": "Made for This",
+   "ru": "Создан для этого",
+   "role": "survivor",
+   "tier": "A",
+   "tags": [
+    "chase",
+    "altruism"
+   ],
+   "ruDesc": "Пока ранены — небольшое постоянное ускорение; после лечения другого — кратковременная Стойкость."
+  },
+  {
+   "id": "reassurance",
+   "name": "Reassurance",
+   "ru": "Утешение",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "altruism",
+    "solo"
+   ],
+   "ruDesc": "Рядом с выжившим на крюке можно приостановить его таймер на крюке."
+  },
+  {
+   "id": "empathic-connection",
+   "name": "Empathic Connection",
+   "ru": "Эмпатическая связь",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "heal",
+    "info",
+    "altruism"
+   ],
+   "ruDesc": "Раненые союзники видят вашу ауру; вы лечите их быстрее."
+  },
+  {
+   "id": "blast-mine",
+   "name": "Blast Mine",
+   "ru": "Мина-ловушка",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "gen",
+    "chase"
+   ],
+   "ruDesc": "После ремонта можно заминировать генератор: если убийца его пнёт — он ослеплён и оглушён."
+  },
+  {
+   "id": "wiretap",
+   "name": "Wiretap",
+   "ru": "Прослушка",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "info",
+    "gen"
+   ],
+   "ruDesc": "Ставите жучок на генератор: все выжившие видят ауру убийцы, когда он рядом с ним."
+  },
+  {
+   "id": "boon-exponential",
+   "name": "Boon: Exponential",
+   "ru": "Благо: Экспонента",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "anti-slug",
+    "totem"
+   ],
+   "ruDesc": "В радиусе тотема выжившие поднимаются сами из лежачего и делают это быстрее."
+  },
+  {
+   "id": "hope",
+   "name": "Hope",
+   "ru": "Надежда",
+   "role": "survivor",
+   "tier": "C",
+   "tags": [
+    "chase",
+    "endgame"
+   ],
+   "ruDesc": "Когда ворота запитаны — постоянное ускорение передвижения."
+  },
+  {
+   "id": "any-means-necessary",
+   "name": "Any Means Necessary",
+   "ru": "Любыми средствами",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "chase"
+   ],
+   "ruDesc": "Можно поднимать уже сброшенные паллеты."
+  },
+  {
+   "id": "second-wind",
+   "name": "Second Wind",
+   "ru": "Второе дыхание",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "heal",
+    "altruism",
+    "anti-tunnel"
+   ],
+   "ruDesc": "Вылечив кого-то, после следующего снятия с крюка вы автоматически вылечитесь через некоторое время."
+  },
+  {
+   "id": "background-player",
+   "name": "Background Player",
+   "ru": "Второй план",
+   "role": "survivor",
+   "tier": "B",
+   "tags": [
+    "chase",
+    "exhaust",
+    "altruism"
+   ],
+   "ruDesc": "Когда убийца поднимает кого-то — вы получаете сильный рывок. Вызывает Изнурение."
+  },
+  {
+   "id": "barbecue-chilli",
+   "name": "Barbecue & Chilli",
+   "ru": "Барбекю с перцем",
+   "role": "killer",
+   "tier": "A",
+   "tags": [
+    "info",
+    "hook"
+   ],
+   "ruDesc": "После подвешивания на несколько секунд видите ауры выживших, которые далеко от крюка."
+  },
+  {
+   "id": "scourge-hook-pain-resonance",
+   "name": "Scourge Hook: Pain Resonance",
+   "ru": "Крюк-бич: Резонанс боли",
+   "role": "killer",
+   "tier": "S",
+   "tags": [
+    "regression",
+    "scourge",
+    "hook"
+   ],
+   "ruDesc": "Подвешивание на крюк-бич взрывает генератор с наибольшим прогрессом — он теряет часть прогресса."
+  },
+  {
+   "id": "grim-embrace",
+   "name": "Grim Embrace",
+   "ru": "Мрачные объятия",
+   "role": "killer",
+   "tier": "A",
+   "tags": [
+    "regression",
+    "hook",
+    "info"
+   ],
+   "ruDesc": "При первом подвешивании каждого выжившего генераторы блокируются; после всех токенов вы видите ауру Одержимости."
+  },
+  {
+   "id": "deadlock",
+   "name": "Deadlock",
+   "ru": "Тупик",
+   "role": "killer",
+   "tier": "A",
+   "tags": [
+    "regression"
+   ],
+   "ruDesc": "Когда запитан генератор, генератор с наибольшим прогрессом блокируется на время."
+  },
+  {
+   "id": "pop-goes-the-weasel",
+   "name": "Pop Goes the Weasel",
+   "ru": "Пуф, и нету",
+   "role": "killer",
+   "tier": "A",
+   "tags": [
+    "regression",
+    "hook"
+   ],
+   "ruDesc": "После подвешивания следующий пнутый генератор мгновенно теряет значительную часть прогресса."
+  },
+  {
+   "id": "corrupt-intervention",
+   "name": "Corrupt Intervention",
+   "ru": "Порочное вмешательство",
+   "role": "killer",
+   "tier": "A",
+   "tags": [
+    "regression"
+   ],
+   "ruDesc": "В начале матча блокирует самые дальние от вас генераторы."
+  },
+  {
+   "id": "lethal-pursuer",
+   "name": "Lethal Pursuer",
+   "ru": "Смертельный преследователь",
+   "role": "killer",
+   "tier": "A",
+   "tags": [
+    "info"
+   ],
+   "ruDesc": "В начале матча вы видите ауры всех выживших; продлевает другие эффекты показа аур."
+  },
+  {
+   "id": "no-way-out",
+   "name": "No Way Out",
+   "ru": "Выхода нет",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "endgame",
+    "hook"
+   ],
+   "ruDesc": "Копит жетоны за подвешивания; после запитки ворот блокирует их на время."
+  },
+  {
+   "id": "scourge-hook-gift-of-pain",
+   "name": "Scourge Hook: Gift of Pain",
+   "ru": "Крюк-бич: Дар боли",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "regression",
+    "scourge",
+    "hook"
+   ],
+   "ruDesc": "Снятый с крюка-бича выживший ранен заражением: чинит и лечится медленнее, пока не вылечится."
+  },
+  {
+   "id": "sloppy-butcher",
+   "name": "Sloppy Butcher",
+   "ru": "Неряшливый мясник",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "regression",
+    "chase"
+   ],
+   "ruDesc": "Обычные удары вызывают Мучения: лечение медленнее, больше крови."
+  },
+  {
+   "id": "eruption",
+   "name": "Eruption",
+   "ru": "Извержение",
+   "role": "killer",
+   "tier": "A",
+   "tags": [
+    "regression"
+   ],
+   "ruDesc": "Пнутые генераторы помечаются; когда роняете выжившего — они взрываются, а чинящие их получают Недееспособность."
+  },
+  {
+   "id": "overcharge",
+   "name": "Overcharge",
+   "ru": "Перегрузка",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "regression"
+   ],
+   "ruDesc": "Пнутый генератор при следующем ремонте даёт сложную проверку навыка и быстрее регрессирует."
+  },
+  {
+   "id": "call-of-brine",
+   "name": "Call of Brine",
+   "ru": "Зов моря",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "regression",
+    "info"
+   ],
+   "ruDesc": "Пнутый генератор регрессирует быстрее; вы получаете оповещения о хороших проверках навыка на нём."
+  },
+  {
+   "id": "dead-man-s-switch",
+   "name": "Dead Man's Switch",
+   "ru": "Рука мертвеца",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "regression",
+    "hook"
+   ],
+   "ruDesc": "После подвешивания выживший, отпустивший генератор, блокирует его на время."
+  },
+  {
+   "id": "discordance",
+   "name": "Discordance",
+   "ru": "Раздор",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "info"
+   ],
+   "ruDesc": "Генераторы, которые чинят 2+ выживших, подсвечиваются жёлтым."
+  },
+  {
+   "id": "nowhere-to-hide",
+   "name": "Nowhere to Hide",
+   "ru": "Негде спрятаться",
+   "role": "killer",
+   "tier": "A",
+   "tags": [
+    "info"
+   ],
+   "ruDesc": "При пинке генератора видите ауры выживших поблизости."
+  },
+  {
+   "id": "hex-ruin",
+   "name": "Hex: Ruin",
+   "ru": "Проклятие: Разорение",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "regression",
+    "hex"
+   ],
+   "ruDesc": "Пока стоит тотем, генераторы, которые никто не чинит, сами регрессируют."
+  },
+  {
+   "id": "hex-no-one-escapes-death",
+   "name": "Hex: No One Escapes Death",
+   "ru": "Проклятие: Никто не избежит смерти (NOED)",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "endgame",
+    "hex",
+    "lethal"
+   ],
+   "ruDesc": "После запитки всех генераторов загорается тотем: выжившие беззащитны (падают с одного удара), вы ускорены."
+  },
+  {
+   "id": "hex-devour-hope",
+   "name": "Hex: Devour Hope",
+   "ru": "Проклятие: Пожиратель надежды",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "hex",
+    "lethal",
+    "hook"
+   ],
+   "ruDesc": "Копит жетоны за снятия с крюка вдали от вас; на 3 жетонах выжившие беззащитны, на 5 — можно убивать рукой."
+  },
+  {
+   "id": "hex-undying",
+   "name": "Hex: Undying",
+   "ru": "Проклятие: Бессмертие",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "hex",
+    "info"
+   ],
+   "ruDesc": "Когда очищают другой Hex-тотем, его проклятие переходит на этот тотем."
+  },
+  {
+   "id": "starstruck",
+   "name": "Starstruck",
+   "ru": "Звёздная болезнь",
+   "role": "killer",
+   "tier": "A",
+   "tags": [
+    "lethal"
+   ],
+   "ruDesc": "Пока несёте выжившего, те, кто попал в ваш радиус ужаса, становятся Беззащитными."
+  },
+  {
+   "id": "agitation",
+   "name": "Agitation",
+   "ru": "Возбуждение",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "hook"
+   ],
+   "ruDesc": "Пока несёте выжившего — двигаетесь быстрее, радиус ужаса больше."
+  },
+  {
+   "id": "mad-grit",
+   "name": "Mad Grit",
+   "ru": "Безумная стойкость",
+   "role": "killer",
+   "tier": "C",
+   "tags": [
+    "chase",
+    "lethal"
+   ],
+   "ruDesc": "Пока несёте выжившего — промахи не замедляют, можно ударить другого."
+  },
+  {
+   "id": "bamboozle",
+   "name": "Bamboozle",
+   "ru": "Обман",
+   "role": "killer",
+   "tier": "A",
+   "tags": [
+    "chase",
+    "anti-loop"
+   ],
+   "ruDesc": "Ваше перепрыгивание окон быстрее, а окно после этого блокируется для выживших."
+  },
+  {
+   "id": "brutal-strength",
+   "name": "Brutal Strength",
+   "ru": "Грубая сила",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "chase",
+    "anti-loop"
+   ],
+   "ruDesc": "Ломание паллет и стен, пинки генераторов быстрее."
+  },
+  {
+   "id": "enduring",
+   "name": "Enduring",
+   "ru": "Выносливость",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "chase",
+    "anti-loop"
+   ],
+   "ruDesc": "Оглушение паллетой короче."
+  },
+  {
+   "id": "spirit-fury",
+   "name": "Spirit Fury",
+   "ru": "Ярость духа",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "chase",
+    "anti-loop"
+   ],
+   "ruDesc": "После нескольких сломанных паллет следующая паллета, сброшенная на вас, ломается сама."
+  },
+  {
+   "id": "save-the-best-for-last",
+   "name": "Save the Best for Last",
+   "ru": "Лучшее напоследок",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "chase"
+   ],
+   "ruDesc": "Удары не по Одержимости дают жетоны, ускоряющие восстановление после удара."
+  },
+  {
+   "id": "coup-de-grace",
+   "name": "Coup de Grâce",
+   "ru": "Удар милосердия",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "chase",
+    "lethal"
+   ],
+   "ruDesc": "За запитанные генераторы копит жетоны: выпад увеличенной дальности."
+  },
+  {
+   "id": "lightborn",
+   "name": "Lightborn",
+   "ru": "Светорождённый",
+   "role": "killer",
+   "tier": "C",
+   "tags": [
+    "chase"
+   ],
+   "ruDesc": "Иммунитет к ослеплению; ослепляющий вас — подсвечивается аурой."
+  },
+  {
+   "id": "infectious-fright",
+   "name": "Infectious Fright",
+   "ru": "Заразный страх",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "info",
+    "lethal"
+   ],
+   "ruDesc": "Когда роняете выжившего, другие в радиусе ужаса кричат и выдают позицию."
+  },
+  {
+   "id": "a-nurse-s-calling",
+   "name": "A Nurse's Calling",
+   "ru": "Зов медсестры",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "info"
+   ],
+   "ruDesc": "Видите ауры лечащихся/лечащих выживших в некотором радиусе."
+  },
+  {
+   "id": "whispers",
+   "name": "Whispers",
+   "ru": "Шёпот",
+   "role": "killer",
+   "tier": "C",
+   "tags": [
+    "info"
+   ],
+   "ruDesc": "Сигнализирует, если в радиусе 32 м есть выжившие."
+  },
+  {
+   "id": "make-your-choice",
+   "name": "Make Your Choice",
+   "ru": "Сделай выбор",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "hook",
+    "lethal"
+   ],
+   "ruDesc": "Выживший, снявший другого с крюка далеко от вас, становится Беззащитным."
+  },
+  {
+   "id": "franklin-s-demise",
+   "name": "Franklin's Demise",
+   "ru": "Конец Франклина",
+   "role": "killer",
+   "tier": "C",
+   "tags": [
+    "chase"
+   ],
+   "ruDesc": "Удар выбивает предмет из рук выжившего."
+  },
+  {
+   "id": "thrilling-tremors",
+   "name": "Thrilling Tremors",
+   "ru": "Захватывающие толчки",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "regression",
+    "info"
+   ],
+   "ruDesc": "После подъёма выжившего неиспользуемые генераторы блокируются и подсвечиваются."
+  },
+  {
+   "id": "jolt",
+   "name": "Jolt",
+   "ru": "Толчок",
+   "role": "killer",
+   "tier": "B",
+   "tags": [
+    "regression"
+   ],
+   "ruDesc": "Когда роняете выжившего обычным ударом, ближние генераторы взрываются и регрессируют.",
+   "aliases": [
+    "Surge"
+   ]
+  }
+ ]
+}

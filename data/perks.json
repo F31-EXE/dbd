@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-05T00:00:00Z",
- "source": "встроенная база (краткие описания); официальный текст подтягивается обновлением",
+ "updated": "2026-12-05T17:08:27.227Z",
+ "source": "встроенная база + https://dbd.tricky.lol/api/",
  "perks": [
   {
    "id": "sprint-burst",
@@ -13,7 +13,9 @@
     "exhaust"
    ],
    "ruDesc": "Когда начинаете бежать — рывок +50% скорости на 3 с. Вызывает Изнурение.",
-   "owner": "Meg Thomas"
+   "owner": "Meg Thomas",
+   "desc": "Whenever you start running:\n• You gain {Tunable.S02P02.Haste%}% {Keyword.Haste} for {Tunable.S02P02.HasteDuration}s.\n\n• You gain {Keyword.Exhausted} for {Tunable.S02P02.ExhaustionDuration}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_sprintBurst"
   },
   {
    "id": "lithe",
@@ -26,7 +28,9 @@
     "exhaust"
    ],
    "ruDesc": "После быстрого перепрыгивания (окно/паллета) — рывок +50% на 3 с. Вызывает Изнурение.",
-   "owner": "Feng Min"
+   "owner": "Feng Min",
+   "desc": "Whenever you medium or fast-vault:\n• You gain {Tunable.S09P02.Haste%}% {Keyword.Haste} for {Tunable.S09P02.HasteDuration}s.\n\n• You gain {Keyword.Exhausted} for {Tunable.S09P02.ExhaustionDuration}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC4/iconPerks_lithe"
   },
   {
    "id": "dead-hard",
@@ -40,7 +44,9 @@
     "second-chance"
    ],
    "ruDesc": "Когда ранены и бежите — по кнопке способности получаете кратковременную Стойкость (переживаете удар). Вызывает Изнурение.",
-   "owner": "David King"
+   "owner": "David King",
+   "desc": "Whenever you are unhooked, while injured and running, use {Input.ActivatableButton1}:\n• You gain {Keyword.Endurance} for {Tunable.S10P02.EnduranceDuration}s.\n\n• You gain {Keyword.Exhausted} for {Tunable.S10P02.ExhaustedDuration}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC5/iconPerks_DeadHard"
   },
   {
    "id": "balanced-landing",
@@ -53,7 +59,9 @@
     "exhaust"
    ],
    "ruDesc": "Меньше оглушение при падении с высоты и рывок после приземления. Вызывает Изнурение.",
-   "owner": "Nea Karlsson"
+   "owner": "Nea Karlsson",
+   "desc": "Whenever you fall from at least {Tunable.S05P01.RequiredFallHeight}m:\n• You gain {Tunable.S05P01.Haste%}% {Keyword.Haste} for {Tunable.S05P01.HasteDuration}s.\n\n• You gain {Keyword.Exhausted} for {Tunable.S05P01.ExhaustionDuration}s.\n\n• Your stagger is {Tunable.S05P01.FallStaggerReduction%}% shorter.\n\n• Your Grunts from falling are {Tunable.S05P01.FallGruntReduction%}% quieter.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_balancedLanding"
   },
   {
    "id": "overcome",
@@ -66,7 +74,9 @@
     "exhaust"
    ],
    "ruDesc": "Когда вас ранят — рывок после удара длится дольше. Вызывает Изнурение.",
-   "owner": "Jonah Vasquez"
+   "owner": "Jonah Vasquez",
+   "desc": "Whenever you take damage:\n• You retain your speed boost for {Tunable.S29P01.ExtraBoostTime}s longer.\n\n• You gain {Keyword.Exhausted} for {Tunable.S29P01.ExhaustionDuration}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ion/T_iconPerks_Overcome"
   },
   {
    "id": "adrenaline",
@@ -80,7 +90,9 @@
     "second-chance"
    ],
    "ruDesc": "Когда все генераторы запитаны — мгновенно лечит одно состояние здоровья и даёт рывок 5 с.",
-   "owner": "Meg Thomas"
+   "owner": "Meg Thomas",
+   "desc": "When all Generators are completed, if you are downed or injured, heal instantly. Then, ignoring {Keyword.Exhausted}:\n• You gain {Tunable.S02P03.Haste%}% {Keyword.Haste} for {Tunable.S02P03.HasteDuration}s.\n\n• You gain {Keyword.Exhausted} for {Tunable.S02P03.ExhaustionDuration}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_adrenaline"
   },
   {
    "id": "borrowed-time",
@@ -93,7 +105,9 @@
     "altruism"
    ],
    "ruDesc": "Выживший, которого вы сняли с крюка, получает Стойкость: следующий удар не кладёт его сразу.",
-   "owner": "Bill Overbeck"
+   "owner": "William \"Bill\" Overbeck",
+   "desc": "Whenever you unhook a Survivor:\n• They retain their unhook {Keyword.Endurance} for {Tunable.S08P02.EnduranceExtraDuration}s longer.\n\n• They retain their unhook {Keyword.Haste} for {Tunable.S08P02.HasteExtraDuration}s longer.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/L4D/iconPerks_borrowedTime"
   },
   {
    "id": "decisive-strike",
@@ -106,7 +120,9 @@
     "second-chance"
    ],
    "ruDesc": "После снятия с крюка некоторое время можно вырваться из захвата проверкой навыка и оглушить убийцу. Отключается, если вы чините/лечите/действуете.",
-   "owner": "Laurie Strode"
+   "owner": "Laurie Strode",
+   "desc": "Until all Generators are completed, whenever you are unhooked, for the next {Tunable.S06P02.EffectDuration}s: when the Killer picks you up, once per trial, hit a Special Skill check:\n• Stun the Killer for {Tunable.S06P02.StunDuration}s.\n\n• Become the Obsession.\n\nThis is disabled by conspicuous actions. At the start of the trial, you are more likely to be the Obsession.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC2/iconPerks_decisiveStrike"
   },
   {
    "id": "off-the-record",
@@ -119,7 +135,9 @@
     "stealth"
    ],
    "ruDesc": "После снятия с крюка ваша аура скрыта, стоны тише, а вы получаете Стойкость на время действия.",
-   "owner": "Zarina Kassir"
+   "owner": "Zarina Kassir",
+   "desc": "Until all Generators are completed, whenever you are unhooked, for the next {Tunable.S21P01.Duration}s:\n• You gain {Keyword.Endurance}.\n\n• Your Grunts of Pain are {Tunable.S21P01.InjuredVoiceLevelReduction%}% quieter.\n\n• The Killer cannot see your Aura.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ukraine/iconPerks_offTheRecord"
   },
   {
    "id": "unbreakable",
@@ -132,7 +150,9 @@
     "anti-slug"
    ],
    "ruDesc": "Раз за матч можно полностью подняться самому из лежачего состояния.",
-   "owner": "Bill Overbeck"
+   "owner": "William \"Bill\" Overbeck",
+   "desc": "Once per trial, while downed by the Killer, you can fully recover.\n\nWhile downed, you recover {Tunable.S08P03.RecoverExtraSpeed%}% faster.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/L4D/iconPerks_unbreakable"
   },
   {
    "id": "windows-of-opportunity",
@@ -145,7 +165,9 @@
     "info"
    ],
    "ruDesc": "Вы видите ауры паллет, окон и проломов рядом с собой. Лучший перк для новичков в погонях.",
-   "owner": "Kate Denson"
+   "owner": "Kate Denson",
+   "desc": "Within {Tunable.S13P02.VaultablesRevealDistance}m of you see the Auras of Windows.\n\nYou vault Windows {Tunable.S13P02.VaultSpeed}% faster.\n\nWhenever you vault a Window, cooldown: {Tunable.S13P02.Cooldown}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kate/iconPerks_windowsOfOpportunity"
   },
   {
    "id": "kindred",
@@ -159,7 +181,9 @@
     "altruism"
    ],
    "ruDesc": "Когда кто-то на крюке, все выжившие видят ауры друг друга, а убийцу — если он рядом с крюком.",
-   "common": true
+   "common": true,
+   "desc": "While you are hooked, all Survivors see each others' Auras. While the Killer is within {Tunable.SG_Kindred.AuraRevealDistance}m, all Survivors sees the Killer's Aura.\n\nWhile another Survivor is hooked, you see the Auras of other Survivors. While the Killer is within {Tunable.SG_Kindred.AuraRevealDistance}m of the hooked Survivor, you see the Killer's Aura.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_kindred"
   },
   {
    "id": "bond",
@@ -172,7 +196,9 @@
     "solo"
    ],
    "ruDesc": "Вы видите ауры союзников в радиусе нескольких десятков метров.",
-   "owner": "Dwight Fairfield"
+   "owner": "Dwight Fairfield",
+   "desc": "Within {Tunable.S01P01.AuraRevealDistance}m, you see other Survivors' Auras.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_bond"
   },
   {
    "id": "prove-thyself",
@@ -184,7 +210,9 @@
     "gen"
    ],
    "ruDesc": "Ремонт генератора быстрее за каждого другого выжившего рядом.",
-   "owner": "Dwight Fairfield"
+   "owner": "Dwight Fairfield",
+   "desc": "For each other Survivor within {Tunable.S01P03.Range}m of you, all Survivors repair {Tunable.S01P03.RepairBonusPerSurvivor%}% faster.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_proveThyself"
   },
   {
    "id": "deja-vu",
@@ -198,7 +226,9 @@
     "solo"
    ],
    "ruDesc": "Показывает ауры трёх генераторов, стоящих близко друг к другу, и ускоряет их ремонт.",
-   "common": true
+   "common": true,
+   "desc": "You see the Auras of the {Tunable.SG_Deja_Vu.GeneratorsShown} Generators closest to each other and repair them {Tunable.SG_Deja_Vu.RepairSpeed%}% faster.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_dejaVu"
   },
   {
    "id": "resilience",
@@ -212,7 +242,9 @@
     "chase"
    ],
    "ruDesc": "Когда ранены — ремонт, лечение, саботаж, обыск и перепрыгивания быстрее на 9%.",
-   "common": true
+   "common": true,
+   "desc": "While injured:\n• You bless and cleanse Totems {Tunable.SG_Resilience.ActionSpeed%}% faster.\n\n• You heal {Tunable.SG_Resilience.ActionSpeed%}% faster.\n\n• You open Exit Gates {Tunable.SG_Resilience.ActionSpeed%}% faster.\n\n• You repair {Tunable.SG_Resilience.ActionSpeed%}% faster.\n\n• You sabotage Hooks {Tunable.SG_Resilience.ActionSpeed%}% faster.\n\n• You unhook Survivors {Tunable.SG_Resilience.ActionSpeed%}% faster.\n\n• You unlock chests {Tunable.SG_Resilience.ActionSpeed%}% faster.\n\n• You vault {Tunable.SG_Resilience.ActionSpeed%}% faster.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_resilience"
   },
   {
    "id": "botany-knowledge",
@@ -224,7 +256,9 @@
     "heal"
    ],
    "ruDesc": "Лечение (себя и других) заметно быстрее, но аптечки расходуются быстрее.",
-   "owner": "Claudette Morel"
+   "owner": "Claudette Morel",
+   "desc": "You heal {Tunable.S03P02.ActionSpeed%}% faster.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_botanyKnowledge"
   },
   {
    "id": "self-care",
@@ -237,11 +271,13 @@
     "solo"
    ],
    "ruDesc": "Можно лечить себя без аптечки на пониженной скорости.",
-   "owner": "Claudette Morel"
+   "owner": "Claudette Morel",
+   "desc": "You can heal yourself, but {Tunable.S03P03.SelfHealSpeed%}% slower.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_selfCare"
   },
   {
    "id": "we-ll-make-it",
-   "name": "We'll Make It",
+   "name": "We'll make it",
    "ru": "Мы справимся",
    "role": "survivor",
    "tier": "B",
@@ -250,7 +286,12 @@
     "altruism"
    ],
    "ruDesc": "После снятия кого-то с крюка вы некоторое время лечите других вдвое быстрее.",
-   "common": true
+   "common": true,
+   "desc": "Whenever you unhook a Survivor, for {Tunable.SG_Well_Make_It.Duration}s, you heal other Survivors {Tunable.SG_Well_Make_It.HealingSpeedIncrease%}% faster.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_wellMakeIt",
+   "aliases": [
+    "We'll Make It"
+   ]
   },
   {
    "id": "boon-circle-of-healing",
@@ -263,7 +304,9 @@
     "totem"
    ],
    "ruDesc": "Благословляете тотем: в его радиусе выжившие лечатся быстрее и могут лечить себя без аптечки.",
-   "owner": "Mikaela Reid"
+   "owner": "Mikaela Reid",
+   "desc": "While next to a Totem, use {Input.ActivatableButton1} to bless it, creating a unique Boon Totem that combines all your Boons.\n\nSurvivors within the Boon's range:\n• While healing without a Med-Kit, they heal others {Tunable.S28P02.HealingSpeedBonus%}% faster.\n\n• While injured, other Survivors see their Aura.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Hubble/iconPerks_BoonCircleOfHealing"
   },
   {
    "id": "lucky-break",
@@ -276,7 +319,9 @@
     "solo"
    ],
    "ruDesc": "Пока ранены, не оставляете лужи крови (ограниченное время).",
-   "owner": "Yui Kimura"
+   "owner": "Yui Kimura",
+   "desc": "While injured, for up to {Tunable.S20P01.MaxDuration}s:\n• You leave no Pools of Blood.\n\n• You leave no Scratch Marks.\n\nFor each second spent healing another Survivor, recharge the duration by {Tunable.S20P01.TimePerHealingSecond}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Sweden/iconPerks_luckyBreak"
   },
   {
    "id": "iron-will",
@@ -289,7 +334,9 @@
     "chase"
    ],
    "ruDesc": "Стоны боли раненого почти беззвучны — убийце сложнее найти вас, когда вы спрятались.",
-   "owner": "Jake Park"
+   "owner": "Jake Park",
+   "desc": "While injured and not {Keyword.Exhausted}, your Grunts of Pain are {Tunable.S04P01.InjuredNoiseReduction%}% quieter.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_ironWill"
   },
   {
    "id": "distortion",
@@ -301,7 +348,9 @@
     "stealth"
    ],
    "ruDesc": "Когда убийца должен увидеть вашу ауру — она скрывается (расходуются жетоны).",
-   "owner": "Jeffrey Hawk"
+   "owner": "Jeff Johansen",
+   "desc": "When the trial starts, and after being chased for {Tunable.S15P03.RegainTokenDuration}s, you earn {Tunable.S15P03.TokensRegained} Token, up to {Tunable.S15P03.MaxTokens}.\n\nWhile not downed, whenever the Killer attempts to see your Aura, spend {Tunable.S15P03.StartingTokenAmount} Token. Then, for the next {Tunable.S15P03.HiddenDuration}s:\n• The Killer cannot see your Aura.\n\n• You leave no Scratch Marks.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kenya/iconPerks_distortion"
   },
   {
    "id": "urban-evasion",
@@ -313,7 +362,9 @@
     "stealth"
    ],
    "ruDesc": "Перемещение в присяде намного быстрее.",
-   "owner": "Nea Karlsson"
+   "owner": "Nea Karlsson",
+   "desc": "While crouched, you gain {Tunable.S05P02.Haste%}% {Keyword.Haste}.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_urbanEvasion"
   },
   {
    "id": "head-on",
@@ -325,7 +376,9 @@
     "chase"
    ],
    "ruDesc": "Посидев в шкафу, можно выскочить и оглушить убийцу, если он рядом. Вызывает Изнурение.",
-   "owner": "Jane Romero"
+   "owner": "Jane Romero",
+   "desc": "After hiding in a Locker for {Tunable.S16P03.HideRequiredDuration}s, fast-exit to stun the Killer for {Tunable.S16P03.LockerStunDuration}s if they are within {Tunable.S16P03.LockerStunRange}m, then gain {Keyword.Exhausted} for {Tunable.S16P03.ExhaustedDuration}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Mali/iconPerks_headOn"
   },
   {
    "id": "flip-flop",
@@ -338,7 +391,9 @@
     "second-chance"
    ],
    "ruDesc": "Прогресс самовосстановления в лежачем частично переходит в прогресс вырывания из рук убийцы.",
-   "owner": "Ash Williams"
+   "owner": "Ashley J. Williams",
+   "desc": "While downed, whenever the Killer picks you up, {Tunable.S17P01.RecoveryRatio%}% of your recovery progress is added to your wiggle progress, up to {Tunable.S17P01.MaxWiggle%}%.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ash/iconPerks_flipFlop"
   },
   {
    "id": "inner-strength",
@@ -352,7 +407,9 @@
     "solo"
    ],
    "ruDesc": "После очищения тотема — спрятавшись в шкаф, вы полностью лечитесь.",
-   "owner": "Nancy Wheeler"
+   "owner": "Nancy Wheeler",
+   "desc": "Whenever you cleanse a Totem, while injured and not {Keyword.Broken}, after hiding in a Locker for {Tunable.S19P03.HideDuration}s, you become healthy instantly.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Qatar/iconPerks_innerStrength"
   },
   {
    "id": "detective-s-hunch",
@@ -366,7 +423,9 @@
     "gen"
    ],
    "ruDesc": "Когда запитан генератор — видите ауры генераторов, сундуков и тотемов поблизости.",
-   "owner": "Detective Tapp"
+   "owner": "Detective Tapp",
+   "desc": "Whenever a Generator is completed, for {Tunable.S12P02.RevealDuration}s, within {Tunable.S12P02.RevealDistance}m of you:\n• You see the Auras of Chests.\n\n• You see the Auras of Generators.\n\n• You see the Auras of Totems.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Finland/iconPerks_detectivesHunch"
   },
   {
    "id": "small-game",
@@ -379,7 +438,9 @@
     "info"
    ],
    "ruDesc": "Предупреждает о тотемах в направлении взгляда.",
-   "common": true
+   "common": true,
+   "desc": "Within {Tunable.SG_Small_Game.TotemAuraRevealRange}m of a Totem, you see its Aura.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_smallGame"
   },
   {
    "id": "spine-chill",
@@ -393,7 +454,9 @@
     "solo"
    ],
    "ruDesc": "Значок горит, когда убийца рядом и смотрит в вашу сторону; немного ускоряет действия в этот момент.",
-   "common": true
+   "common": true,
+   "desc": "Whenever the Killer looks at you within {Tunable.SG_Spine_Chill.KillerRange}m:\n• You are notified.\n\n• You cannot scream for {Tunable.SG_Spine_Chill.EffectDuration}s.\n\n• You vault {Tunable.SG_Spine_Chill.VaultSpeedModifier}% faster for {Tunable.SG_Spine_Chill.EffectDuration}s.\n\nCooldown: {Tunable.SG_Spine_Chill.CooldownTime}s",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_spineChill"
   },
   {
    "id": "made-for-this",
@@ -406,7 +469,9 @@
     "altruism"
    ],
    "ruDesc": "Пока ранены — небольшое постоянное ускорение; после лечения другого — кратковременная Стойкость.",
-   "owner": "Gabriel Soma"
+   "owner": "Gabriel Soma",
+   "desc": "While injured, whenever you finish healing another Survivor, you gain {Keyword.Endurance} for {Tunable.S37P02.EnduranceDuration}s.\n\nWhile you are running and have {Keyword.DeepWound}, you gain {Tunable.S37P02.Haste%}% {Keyword.Haste}.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Umbra/IconPerks_madeForThis"
   },
   {
    "id": "reassurance",
@@ -418,7 +483,10 @@
     "altruism",
     "solo"
    ],
-   "ruDesc": "Рядом с выжившим на крюке можно приостановить его таймер на крюке."
+   "ruDesc": "Рядом с выжившим на крюке можно приостановить его таймер на крюке.",
+   "desc": "Once per Hook State, while within {Tunable.S33P02.RadiusDistance}m of a hooked Survivor, use {Input.ActivatableButton2} to stop the sacrifice progress for {Tunable.S33P02.StrugglePauseDuration}s.",
+   "owner": "Rebecca Chambers",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Orion/iconPerks_Reassurance"
   },
   {
    "id": "empathic-connection",
@@ -431,7 +499,10 @@
     "info",
     "altruism"
    ],
-   "ruDesc": "Раненые союзники видят вашу ауру; вы лечите их быстрее."
+   "ruDesc": "Раненые союзники видят вашу ауру; вы лечите их быстрее.",
+   "desc": "You heal other Survivors {Tunable.S30P02.HealingBonus%}% faster.\n\nInjured Survivors see your Aura.",
+   "owner": "Yoichi Asakawa",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kepler/iconPerks_empathicConnection"
   },
   {
    "id": "blast-mine",
@@ -444,7 +515,9 @@
     "chase"
    ],
    "ruDesc": "После ремонта можно заминировать генератор: если убийца его пнёт — он ослеплён и оглушён.",
-   "owner": "Jill Valentine"
+   "owner": "Jill Valentine",
+   "desc": "After repairing {Tunable.S26P03.RequiredProgress%}% of Generators, while next to a Generator, use {Input.ActivatableButton2} to trap it for {Tunable.S26P03.TrapDuration}s. All Survivors see that Generator's Aura for that time.\n\nWhen the Killer damages that Generator, the trap explodes, then:\n• They are stunned for {Tunable.S26P03.StunBlindDuration}s.\n\n• Everyone nearby looking at the detonation is blinded.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclipse/iconPerks_BlastMine"
   },
   {
    "id": "wiretap",
@@ -457,7 +530,9 @@
     "gen"
    ],
    "ruDesc": "Ставите жучок на генератор: все выжившие видят ауру убийцы, когда он рядом с ним.",
-   "owner": "Ada Wong"
+   "owner": "Ada Wong",
+   "desc": "After repairing {Tunable.S32P01.RequiredProgress%}% of Generators, while next to a Generator, use {Input.ActivatableButton2} to trap it for {Tunable.S32P01.TrapDuration}s or until the Killer damages that Generator. All Survivors see that Generator's Aura for that time.\n\nWhile the Killer is within {Tunable.S32P01.AuraRevealRange}m of that Generator, all Survivors see the Killer's Aura.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Orion/iconPerks_Wiretap"
   },
   {
    "id": "boon-exponential",
@@ -470,7 +545,9 @@
     "totem"
    ],
    "ruDesc": "В радиусе тотема выжившие поднимаются сами из лежачего и делают это быстрее.",
-   "owner": "Jonah Vasquez"
+   "owner": "Jonah Vasquez",
+   "desc": "While next to a Totem, use {Input.ActivatableButton1} to bless it, creating a unique Boon Totem that combines all your Boons.\n\nDowned Survivors within the Boon's range:\n• Recover {Tunable.S29P03.RecoverSpeedBoost%}% faster.\n\n• Can fully recover.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ion/T_iconPerks_BoonExponential"
   },
   {
    "id": "hope",
@@ -483,7 +560,9 @@
     "endgame"
    ],
    "ruDesc": "Когда ворота запитаны — постоянное ускорение передвижения.",
-   "common": true
+   "common": true,
+   "desc": "When all Generators are completed, you gain {Tunable.SG_Hope.Haste%}% {Keyword.Haste}.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_hope"
   },
   {
    "id": "any-means-necessary",
@@ -495,7 +574,9 @@
     "chase"
    ],
    "ruDesc": "Можно поднимать уже сброшенные паллеты.",
-   "owner": "Yui Kimura"
+   "owner": "Yui Kimura",
+   "desc": "While next to a Dropped Pallet, use {Input.ActivatableButton1} for {Tunable.S20P02.ActionTimeRequired}s to reset it.\n\nYou see the Auras of Dropped Pallets.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Sweden/iconPerks_anyMeansNecessary"
   },
   {
    "id": "second-wind",
@@ -509,7 +590,9 @@
     "anti-tunnel"
    ],
    "ruDesc": "Вылечив кого-то, после следующего снятия с крюка вы автоматически вылечитесь через некоторое время.",
-   "owner": "Steve Harrington"
+   "owner": "Steve Harrington",
+   "desc": "After you heal {Tunable.S18P03.RequiredHealthState} Survivor, while not {Keyword.Broken}, when you are unhooked, you gain {Keyword.Broken}.\n\nAfter {Tunable.S18P03.DurationOfHeal}s, if you are not downed, you are instantly healed.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Qatar/iconPerks_secondWind"
   },
   {
    "id": "background-player",
@@ -523,7 +606,9 @@
     "altruism"
    ],
    "ruDesc": "Когда убийца поднимает кого-то — вы получаете сильный рывок. Вызывает Изнурение.",
-   "owner": "Renato Lyra"
+   "owner": "Renato Lyra",
+   "desc": "Whenever the Killer picks-up another Survivor, for the next {Tunable.S36P01.EffectDuration}s, when you start running:\n• Gain {Tunable.S36P01.Haste%}% {Keyword.Haste} for {Tunable.S36P01.HasteDuration}s.\n\n• Gain {Keyword.Exhausted} for {Tunable.S36P01.ExhaustedDuration}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Saturn/iconPerks_BackgroundPlayer"
   },
   {
    "id": "barbecue-chilli",
@@ -550,7 +635,9 @@
     "hook"
    ],
    "ruDesc": "Подвешивание на крюк-бич взрывает генератор с наибольшим прогрессом — он теряет часть прогресса.",
-   "owner": "The Artist"
+   "owner": "The Artist",
+   "desc": "When the trial starts:\n• 4 random Hooks become Scourge Hooks.\n\n• You earn {Tunable.K26P02.StartingTokens} Tokens.\n\nThe first time each Survivor is hooked on a Scourge Hook, spend {Tunable.K26P02.TokensSpentOnUniqueHook} Token, then the Generator with the most progress:\n• Explodes, loses {Tunable.K26P02.GeneratorRegression%}% progress and starts regressing.\n\n• Survivors repairing it scream.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ion/T_iconPerks_painResonance"
   },
   {
    "id": "grim-embrace",
@@ -564,7 +651,9 @@
     "info"
    ],
    "ruDesc": "При первом подвешивании каждого выжившего генераторы блокируются; после всех токенов вы видите ауру Одержимости.",
-   "owner": "The Artist"
+   "owner": "The Artist",
+   "desc": "Whenever you Hook a Survivor for the first time, earn {Tunable.K26P01.TokensPerUniqueHook} Token.\n\nWhen you move {Tunable.K26P01.HookedDistance}m away from the hooked Survivor, all Generators are blocked for {Tunable.K26P01.GeneratorBlockDuration}s.\n\nWhen you have {Tunable.K26P01.SurvivorsToBeHooked} Tokens, when you move {Tunable.K26P01.HookedDistance}m away from the hooked Survivor:\n• All Generators are blocked for {Tunable.K26P01.FinalGeneratorBlockDuration}s.\n\n• You see the Obsession's Aura for {Tunable.K26P01.AuraRevealDuration}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ion/T_iconPerks_grimEmbrace"
   },
   {
    "id": "deadlock",
@@ -576,7 +665,9 @@
     "regression"
    ],
    "ruDesc": "Когда запитан генератор, генератор с наибольшим прогрессом блокируется на время.",
-   "owner": "The Cenobite"
+   "owner": "The Cenobite",
+   "desc": "Whenever a Generator is completed, the Generator with the most progress is blocked for {Tunable.K25P01.GeneratorBlockDuration}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Gemini/iconPerks_Deadlock"
   },
   {
    "id": "pop-goes-the-weasel",
@@ -589,7 +680,9 @@
     "hook"
    ],
    "ruDesc": "После подвешивания следующий пнутый генератор мгновенно теряет значительную часть прогресса.",
-   "owner": "The Clown"
+   "owner": "The Clown",
+   "desc": "Whenever you hook a Survivor, for the next {Tunable.K12P03.ActiveDuration}s, when you damage a Generator, it explodes and loses {Tunable.K12P03.ExtraGeneratorDamage%}% more progress.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Guam/iconPerks_popGoesTheWeasel"
   },
   {
    "id": "corrupt-intervention",
@@ -601,7 +694,9 @@
     "regression"
    ],
    "ruDesc": "В начале матча блокирует самые дальние от вас генераторы.",
-   "owner": "The Plague"
+   "owner": "The Plague",
+   "desc": "When the trial starts, the {Tunable.K15P01.GeneratorsBlocked} farthest Generators from you are blocked for {Tunable.K15P01.GeneratorBlockDuration}s, or until you down a Survivor.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Mali/iconPerks_corruptIntervention"
   },
   {
    "id": "lethal-pursuer",
@@ -613,7 +708,9 @@
     "info"
    ],
    "ruDesc": "В начале матча вы видите ауры всех выживших; продлевает другие эффекты показа аур.",
-   "owner": "The Nemesis"
+   "owner": "The Nemesis",
+   "desc": "When the trial starts, you see the Auras of all Survivors for {Tunable.K24P01.AuraRevealDuration}s.\n\nWhenever you see a Survivor's Aura for a duration, it is {Tunable.K24P01.BonusAuraRevealDuration}s longer.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclipse/iconPerks_lethalPursuer"
   },
   {
    "id": "no-way-out",
@@ -626,7 +723,9 @@
     "hook"
    ],
    "ruDesc": "Копит жетоны за подвешивания; после запитки ворот блокирует их на время.",
-   "owner": "The Trickster"
+   "owner": "The Trickster",
+   "desc": "The first time you Hook each Survivor, you earn {Tunable.K23P03.TokensPerUniqueHook} Token.\n\nWhen all Generators are completed, when a Survivor starts opening an Exit Gate:\n• It is blocked {Tunable.K23P03.GateBlockBaseDuration}s, plus {Tunable.K23P03.GateBlockDurationPerToken}s for each Token.\n\n• You are alerted.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Comet/iconPerks_NoWayOut"
   },
   {
    "id": "scourge-hook-gift-of-pain",
@@ -640,7 +739,9 @@
     "hook"
    ],
    "ruDesc": "Снятый с крюка-бича выживший ранен заражением: чинит и лечится медленнее, пока не вылечится.",
-   "owner": "The Cenobite"
+   "owner": "The Cenobite",
+   "desc": "When the trial starts, 4 random Hooks become Scourge Hooks.\n\nWhenever a Survivor is unhooked from a Scourge Hook:\n• They gain {Keyword.Hemorrhage} for {Tunable.K25P03.MangledHemorrhageDuration}s.\n\n• They gain {Keyword.Mangled} for {Tunable.K25P03.MangledHemorrhageDuration}s.\n\n• When they are healed, until they take damage, they heal and repair {Tunable.K25P03.ActionSpeedDebuff%}% slower.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Gemini/iconPerks_ScourgeHookGiftOfPain"
   },
   {
    "id": "sloppy-butcher",
@@ -653,7 +754,9 @@
     "chase"
    ],
    "ruDesc": "Обычные удары вызывают Мучения: лечение медленнее, больше крови.",
-   "common": true
+   "common": true,
+   "desc": "Whenever you damage a Survivor with a basic-attack:\n• They gain {Keyword.Hemorrhage} for {Tunable.KG_Sloppy_Butcher.Duration}s.\n\n• They gain {Keyword.Mangled} for {Tunable.KG_Sloppy_Butcher.Duration}s.\n\nSurvivors with {Keyword.Hemorrhage} lose healing progress {Tunable.KG_Sloppy_Butcher.HemmorhageBoost%}% faster.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_sloppyButcher"
   },
   {
    "id": "eruption",
@@ -665,7 +768,9 @@
     "regression"
    ],
    "ruDesc": "Пнутые генераторы помечаются; когда роняете выжившего — они взрываются, а чинящие их получают Недееспособность.",
-   "owner": "The Nemesis"
+   "owner": "The Nemesis",
+   "desc": "Whenever you damage a Generator, when you down a Survivor, all Generators damaged this way:\n• Explode, lose {Tunable.K24P03.GeneratorRegress%}% progress and start regressing.\n\n• Survivors repairing them scream, then you see their Auras for {Tunable.K24P03.AuraRevealDuration}s.\n\nCooldown: {Tunable.K24P03.Cooldown}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclipse/iconPerks_eruption"
   },
   {
    "id": "overcharge",
@@ -677,7 +782,9 @@
     "regression"
    ],
    "ruDesc": "Пнутый генератор при следующем ремонте даёт сложную проверку навыка и быстрее регрессирует.",
-   "owner": "The Doctor"
+   "owner": "The Doctor",
+   "desc": "Whenever you damage a Generator:\n• Its regression speed will go from {Tunable.K07P03.StartingRegressionSpeed%}% to {Tunable.K07P03.MaxRegressionSpeed%}% over the next {Tunable.K07P03.RegressionRampDuration}s.\n\n• The next Survivor who starts repairing it gets a special Skill Check. If they miss it, they lose {Tunable.K07P03.GenRegressionOnFail%}% more progress.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC4/iconPerks_generatorOvercharge"
   },
   {
    "id": "call-of-brine",
@@ -690,11 +797,13 @@
     "info"
    ],
    "ruDesc": "Пнутый генератор регрессирует быстрее; вы получаете оповещения о хороших проверках навыка на нём.",
-   "owner": "The Onryō"
+   "owner": "The Onryō",
+   "desc": "Whenever you damage a Generator, it regresses {Tunable.K27P02.RegressionModifier%}% faster for {Tunable.K27P02.Duration}s.\n\nFor that time, whenever a Survivor hits a good basic Skill Check while repairing that Generator, you are alerted.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kepler/iconPerks_callOfBrine"
   },
   {
    "id": "dead-man-s-switch",
-   "name": "Dead Man's Switch",
+   "name": "Dead Man’s Switch",
    "ru": "Рука мертвеца",
    "role": "killer",
    "tier": "B",
@@ -703,7 +812,12 @@
     "hook"
    ],
    "ruDesc": "После подвешивания выживший, отпустивший генератор, блокирует его на время.",
-   "owner": "The Deathslinger"
+   "owner": "The Deathslinger",
+   "desc": "Whenever you hook a Survivor, the next time any Survivor stops repairing a Generator for more than {Tunable.K19P02.GeneratorReleaseDuration}s, it is blocked for {Tunable.K19P02.GeneratorBlockDuration}s. Cooldown: {Tunable.K19P02.Cooldown}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ukraine/iconPerks_deadManSwitch",
+   "aliases": [
+    "Dead Man's Switch"
+   ]
   },
   {
    "id": "discordance",
@@ -715,7 +829,9 @@
     "info"
    ],
    "ruDesc": "Генераторы, которые чинят 2+ выживших, подсвечиваются жёлтым.",
-   "owner": "The Legion"
+   "owner": "The Legion",
+   "desc": "Within {Tunable.K14P01.EffectRange}m of you, whenever a Generator is being repaired by at least 2 Survivors, you are alerted.\n\nWhile that Generator is being repaired by at least 2 Survivors, you see its Aura. When it is no longer being repaired by at least 2 Survivors, this ends after {Tunable.K14P01.AuraLingerDuration}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kenya/iconPerks_discordance"
   },
   {
    "id": "nowhere-to-hide",
@@ -727,7 +843,9 @@
     "info"
    ],
    "ruDesc": "При пинке генератора видите ауры выживших поблизости.",
-   "owner": "The Knight"
+   "owner": "The Knight",
+   "desc": "Whenever you damage a Generator, for {Tunable.K30P01.AuraRevealDuration}s, you see the Auras of Survivors within {Tunable.K30P01.AuraRevealDistance}m of it.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Quantum/iconPerks_NowhereToHide"
   },
   {
    "id": "hex-ruin",
@@ -740,7 +858,9 @@
     "hex"
    ],
    "ruDesc": "Пока стоит тотем, генераторы, которые никто не чинит, сами регрессируют.",
-   "owner": "The Hag"
+   "owner": "The Hag",
+   "desc": "When the trial starts, a Dull Totem ignites.\n\nWhile a Generator is not being repaired, it regresses at {Tunable.K05P02.RegressionSpeed%}% speed.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC3/iconPerks_ruin"
   },
   {
    "id": "hex-no-one-escapes-death",
@@ -754,7 +874,9 @@
     "lethal"
    ],
    "ruDesc": "После запитки всех генераторов загорается тотем: выжившие беззащитны (падают с одного удара), вы ускорены.",
-   "common": true
+   "common": true,
+   "desc": "When all Generators are completed, a Dull Totem ignites:\n• Survivors gain {Keyword.Exposed}.\n\n• You gain {Tunable.KG_No_One_Escapes_Death.Haste%}% {Keyword.Haste}.\n\nWithin {Tunable.KG_No_One_Escapes_Death.AuraRevealStartRange}m, Survivors see the Hex Totem's Aura, expanding to {Tunable.KG_No_One_Escapes_Death.AuraRevealEndRange}m over {Tunable.KG_No_One_Escapes_Death.AuraSizeIncreaseDelay}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_noOneEscapesDeath"
   },
   {
    "id": "hex-devour-hope",
@@ -768,7 +890,9 @@
     "hook"
    ],
    "ruDesc": "Копит жетоны за снятия с крюка вдали от вас; на 3 жетонах выжившие беззащитны, на 5 — можно убивать рукой.",
-   "owner": "The Hag"
+   "owner": "The Hag",
+   "desc": "When the trial starts, a Dull Totem ignites.\n\nWhenever a Survivor is unhooked while you are at least {Tunable.K05P03.DistanceFromHook}m away, earn {Tunable.K05P03.TokensPerUnhook} Token, up to {Tunable.K05P03.MaxTokens}:\n• 2 Tokens | {Tunable.K05P03.HasteDelayDuration}s after hooking a Survivor, gain {Tunable.K05P03.Haste%}% {Keyword.Haste} for {Tunable.K05P03.HasteDuration}s.\n\n• 3 Tokens | Survivors gain {Keyword.Exposed}.\n\n• 5 Tokens | You can Kill downed Survivors.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC3/iconPerks_devourHope"
   },
   {
    "id": "hex-undying",
@@ -781,7 +905,9 @@
     "info"
    ],
    "ruDesc": "Когда очищают другой Hex-тотем, его проклятие переходит на этот тотем.",
-   "owner": "The Blight"
+   "owner": "The Blight",
+   "desc": "When the trial starts, a Dull Totem ignites.\n\nWhen another Hex Totem is blessed or cleansed, it replaces this one and keeps any Tokens it had.\n\nYou see the Auras of Survivors within {Tunable.K21P02.AuraRevealDistance}m of Dull Totems.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Yemen/iconPerks_hexUndying"
   },
   {
    "id": "starstruck",
@@ -793,7 +919,9 @@
     "lethal"
    ],
    "ruDesc": "Пока несёте выжившего, те, кто попал в ваш радиус ужаса, становятся Беззащитными.",
-   "owner": "The Trickster"
+   "owner": "The Trickster",
+   "desc": "While carrying a Survivor, Survivors within your Terror Radius gain {Keyword.Exposed}. This ends {Tunable.K23P01.ExposedLingerDuration}s after:\n• They leave your Terror Radius.\n\n• You drop or Hook the carried Survivor.\n\nCooldown: {Tunable.K23P01.Cooldown}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Comet/iconPerks_Starstruck"
   },
   {
    "id": "agitation",
@@ -805,7 +933,9 @@
     "hook"
    ],
    "ruDesc": "Пока несёте выжившего — двигаетесь быстрее, радиус ужаса больше.",
-   "owner": "The Trapper"
+   "owner": "The Trapper",
+   "desc": "While carrying a Survivor:\n• You gain {Tunable.K01P03.Haste%}% {Keyword.Haste}.\n\n• Your Terror Radius is {Tunable.K01P03.TerrorRadiusIncreaseSize}m larger.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_agitation"
   },
   {
    "id": "mad-grit",
@@ -818,7 +948,9 @@
     "lethal"
    ],
    "ruDesc": "Пока несёте выжившего — промахи не замедляют, можно ударить другого.",
-   "owner": "The Legion"
+   "owner": "The Legion",
+   "desc": "While carrying a Survivor:\n• Whenever you miss a basic-attack, your cooldown is {Tunable.K14P02.AttackCooldownReduction}% shorter.\n\n• Whenever you damage a Survivor with a basic attack, the carried Survivor gains no wiggle progress for {Tunable.K14P02.WigglePauseDuration}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kenya/iconPerks_madGrit"
   },
   {
    "id": "bamboozle",
@@ -831,7 +963,9 @@
     "anti-loop"
    ],
    "ruDesc": "Ваше перепрыгивание окон быстрее, а окно после этого блокируется для выживших.",
-   "owner": "The Clown"
+   "owner": "The Clown",
+   "desc": "Whenever you vault a Window, it is blocked for Survivors for {Tunable.K12P01.WindowBlockDurations}s.\n\nYou basic-vault Windows {Tunable.K12P01.WindowVaultSpeed%}% faster.\n\nOnly 1 Window can be blocked at a time.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Guam/iconPerks_bamboozle"
   },
   {
    "id": "brutal-strength",
@@ -844,7 +978,9 @@
     "anti-loop"
    ],
    "ruDesc": "Ломание паллет и стен, пинки генераторов быстрее.",
-   "owner": "The Trapper"
+   "owner": "The Trapper",
+   "desc": "You basic-break Pallets and Breakable Walls, and damage Generators {Tunable.K01P02.ActionSpeed%}% faster.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_brutalStrength"
   },
   {
    "id": "enduring",
@@ -857,7 +993,9 @@
     "anti-loop"
    ],
    "ruDesc": "Оглушение паллетой короче.",
-   "owner": "The Hillbilly"
+   "owner": "The Hillbilly",
+   "desc": "While not carrying a Survivor, Pallet-stuns are {Tunable.K03P01.StunDurationReduction%}% shorter.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_enduring"
   },
   {
    "id": "spirit-fury",
@@ -870,11 +1008,13 @@
     "anti-loop"
    ],
    "ruDesc": "После нескольких сломанных паллет следующая паллета, сброшенная на вас, ломается сама.",
-   "owner": "The Spirit"
+   "owner": "The Spirit",
+   "desc": "After you break {Tunable.K13P01.PalletsRequired} Pallets, when you are Pallet-stunned, the Pallet is destroyed.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Haiti/iconPerks_spiritFury"
   },
   {
    "id": "save-the-best-for-last",
-   "name": "Save the Best for Last",
+   "name": "Save the best for last",
    "ru": "Лучшее напоследок",
    "role": "killer",
    "tier": "B",
@@ -882,7 +1022,12 @@
     "chase"
    ],
    "ruDesc": "Удары не по Одержимости дают жетоны, ускоряющие восстановление после удара.",
-   "owner": "The Shape"
+   "owner": "The Shape",
+   "desc": "Whenever you damage a Survivor who is not the Obsession with a basic-attack, you earn {Tunable.K06P01.TokensGainedOnHit} Token, up to {Tunable.K06P01.MaxTokens}.\n\nFor each Token, your successful basic-attack cooldown is {Tunable.K06P01.AttackReductionPerToken%}% shorter.\n\nWhenever the Obsession takes damage, lose {Tunable.K06P01.TokensLostOnHit} Tokens.\n\nWhile the Obsession is dead, you cannot earn Tokens.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC2/iconPerks_saveTheBestForLast",
+   "aliases": [
+    "Save the Best for Last"
+   ]
   },
   {
    "id": "coup-de-grace",
@@ -895,7 +1040,9 @@
     "lethal"
    ],
    "ruDesc": "За запитанные генераторы копит жетоны: выпад увеличенной дальности.",
-   "owner": "The Twins"
+   "owner": "The Twins",
+   "desc": "Whenever a Generator is completed, you earn {Tunable.K22P03.TokensGainedPerGenerator} Tokens, up to {Tunable.K22P03.MaxTokens}.\n\nWhenever you lunge-attack, spend {Tunable.K22P03.TokensSpentPerLunge} Token to make it {Tunable.K22P03.LungeExtraDuration%}% longer.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Aurora/iconPerks_coupDeGrace"
   },
   {
    "id": "lightborn",
@@ -907,7 +1054,9 @@
     "chase"
    ],
    "ruDesc": "Иммунитет к ослеплению; ослепляющий вас — подсвечивается аурой.",
-   "owner": "The Hillbilly"
+   "owner": "The Hillbilly",
+   "desc": "Whenever a Survivor attempts to blind you, you see their Aura for {Tunable.K03P02.AuraRevealDuration}s.\n\nYou cannot be blinded.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_lightborn"
   },
   {
    "id": "infectious-fright",
@@ -920,7 +1069,9 @@
     "lethal"
    ],
    "ruDesc": "Когда роняете выжившего, другие в радиусе ужаса кричат и выдают позицию.",
-   "owner": "The Plague"
+   "owner": "The Plague",
+   "desc": "Whenever a Survivor is downed, Survivors within your Terror Radius scream and you are alerted for {Tunable.K15P02.RevealDuration}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Mali/iconPerks_infectiousFright"
   },
   {
    "id": "a-nurse-s-calling",
@@ -932,7 +1083,9 @@
     "info"
    ],
    "ruDesc": "Видите ауры лечащихся/лечащих выживших в некотором радиусе.",
-   "owner": "The Nurse"
+   "owner": "The Nurse",
+   "desc": "Within {Tunable.K04P03.AuraRevealDistance}m of Survivors who are healing or being healed, you see their Auras.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_aNursesCalling"
   },
   {
    "id": "whispers",
@@ -944,11 +1097,13 @@
     "info"
    ],
    "ruDesc": "Сигнализирует, если в радиусе 32 м есть выжившие.",
-   "common": true
+   "common": true,
+   "desc": "While within {Tunable.KG_Whispers.RangeToSurvivors}m of a Survivor, you randomly hear whispers.\n\nWhile more than {Tunable.KG_Whispers.RangeToSurvivors}m away from a Survivor, gain {Tunable.KG_Whispers.HasteAmount%}% {Keyword.Haste}.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_whispers"
   },
   {
    "id": "make-your-choice",
-   "name": "Make Your Choice",
+   "name": "Make your Choice",
    "ru": "Сделай выбор",
    "role": "killer",
    "tier": "B",
@@ -957,7 +1112,12 @@
     "lethal"
    ],
    "ruDesc": "Выживший, снявший другого с крюка далеко от вас, становится Беззащитным.",
-   "owner": "The Pig"
+   "owner": "The Pig",
+   "desc": "Whenever a Survivor unhooks another or themselves while you are at least {Tunable.K11P03.MinimumDistance}m away:\n• They scream.\n\n• They gain {Keyword.Exposed} for {Tunable.K11P03.ExposedDuration}s.\n\nCooldown: {Tunable.K11P03.Cooldown}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Finland/iconPerks_makeYourChoice",
+   "aliases": [
+    "Make Your Choice"
+   ]
   },
   {
    "id": "franklin-s-demise",
@@ -969,7 +1129,9 @@
     "chase"
    ],
    "ruDesc": "Удар выбивает предмет из рук выжившего.",
-   "owner": "The Cannibal"
+   "owner": "The Cannibal",
+   "desc": "Whenever you damage a Survivor with a basic-attack, they drop their item.\n\nWithin {Tunable.K09P03.ItemsRevealDistance}m, you see the Auras of dropped items.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Cannibal/iconPerks_franklinsLoss"
   },
   {
    "id": "thrilling-tremors",
@@ -982,11 +1144,13 @@
     "info"
    ],
    "ruDesc": "После подъёма выжившего неиспользуемые генераторы блокируются и подсвечиваются.",
-   "owner": "The Ghost Face"
+   "owner": "The Ghost Face",
+   "desc": "Whenever you pick-up a Survivor, all Generators not being repaired are blocked for {Tunable.K16P02.Duration}s. Cooldown: {Tunable.K16P02.Cooldown}s.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Oman/iconPerks_thrillingTremors"
   },
   {
    "id": "jolt",
-   "name": "Jolt",
+   "name": "Surge",
    "ru": "Толчок",
    "role": "killer",
    "tier": "B",
@@ -995,9 +1159,3130 @@
    ],
    "ruDesc": "Когда роняете выжившего обычным ударом, ближние генераторы взрываются и регрессируют.",
    "aliases": [
-    "Surge"
+    "Surge",
+    "Jolt"
    ],
-   "owner": "The Demogorgon"
+   "owner": "The Demogorgon",
+   "desc": "Whenever you down a Survivor with a basic-attack, Generators within {Tunable.K17P01.AffectedDistance}m:\n• Explode, lose {Tunable.K17P01.Regression%}% progress and start regressing.\n\n• Survivor repairing them scream.",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Qatar/iconPerks_surge"
+  },
+  {
+   "id": "ace-in-the-hole",
+   "name": "Ace in the Hole",
+   "role": "survivor",
+   "desc": "Whenever you loot an item from a Chest, it will have:\n• A Visceral or lower rarity add-on.\n\n• {Tunable.S07P03.ModifyChestItemSecondAddonChance%}% chance for an Uncommon or lower rarity add-on.\n\nWhen you escape, you keep your add-ons.",
+   "owner": "Ace Visconti",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC3/iconPerks_aceInTheHole",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "aftercare",
+   "name": "Aftercare",
+   "role": "survivor",
+   "desc": "You and up to {Tunable.S15P02.MaxSurvivors} Survivors see each other's Auras whenever:\n• You unhook them, or they unhook you.\n\n• You finish healing them, or they finish healing you.\n\nThis effect lasts until you are hooked.",
+   "owner": "Jeff Johansen",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kenya/iconPerks_aftercare",
+   "tags": [
+    "heal",
+    "info",
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "alert",
+   "name": "Alert",
+   "role": "survivor",
+   "desc": "Whenever the Killer breaks a Pallet or Breakable Wall, or damages a Generator:\n• You hear a sound cue.\n\n• You see their Aura for {Tunable.S09P03.AuraRevealDuration}s.",
+   "owner": "Feng Min",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC4/iconPerks_alert",
+   "tags": [
+    "chase",
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "autodidact",
+   "name": "Autodidact",
+   "role": "survivor",
+   "desc": "You start the trial with {Tunable.S14P03.StartingTokens} Tokens, up to {Tunable.S14P03.MaxToken}, and your good basic healing Skill Checks give {Tunable.S14P03.InitialProgressionPenalty%}% less progress.\n\nWhile healing another Survivor without a Med-Kit:\n• Whenever you hit a basic Skill Check, you earn {Tunable.S14P03.TokensPerSkillCheck} token.\n\n• Whenever you hit a basic Skill Check, for each Token, you gain {Tunable.S14P03.ProgressionBonusPerToken%}% more progress.\n\n• You cannot get great basic Skill Checks.",
+   "owner": "Adam Francis",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Haiti/iconPerks_autodidact",
+   "tags": [
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "babysitter",
+   "name": "Babysitter",
+   "role": "survivor",
+   "desc": "Whenever you unhook a Survivor:\n• They gain {Tunable.S18P01.Haste%}% {Keyword.Haste} for {Tunable.S18P01.HasteDuration}s.\n\n• They leave no Pools of Blood for {Tunable.S18P01.StealthDuration}s.\n\n• They leave no Scratch Marks for {Tunable.S18P01.StealthDuration}s.\n\n• You see the Killer's Aura for {Tunable.S18P01.AuraRevealDuration}s.",
+   "owner": "Steve Harrington",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Qatar/iconPerks_babySitter",
+   "tags": [
+    "chase",
+    "info",
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "barbecue-chili",
+   "name": "Barbecue & Chili",
+   "role": "killer",
+   "desc": "Whenever you hook a Survivor, for {Tunable.K09P02.AuraRevealDuration}s, you see the Auras of all Survivors who are at least {Tunable.K09P02.MinDistanceFromHook}m away from the hooked Survivor.",
+   "owner": "The Cannibal",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Cannibal/iconPerks_BBQAndChili",
+   "tags": [
+    "info",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "beast-of-prey",
+   "name": "Beast of Prey",
+   "role": "killer",
+   "desc": "Whenever you gain Bloodlust, gain {Keyword.Undetectable} for {Tunable.K08P01.UndetectableDuration}s.",
+   "owner": "The Huntress",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC5/iconPerks_BeastOfPrey",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "better-together",
+   "name": "Better Together",
+   "role": "survivor",
+   "desc": "While you are repairing a Generator:\n• Other Survivors see that Generator's Aura.\n\n• Whenever the Killer downs a Survivor, you see the Auras of all Survivors for {Tunable.S19P01.AuraRevealDuration}s.",
+   "owner": "Nancy Wheeler",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Qatar/iconPerks_betterTogether",
+   "tags": [
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "bitter-murmur",
+   "name": "Bitter Murmur",
+   "role": "killer",
+   "desc": "Whenever a Generator is completed, you see the Auras of Survivors within {Tunable.KG_Bitter_Murmur.AuraRevealRange}m of it for {Tunable.KG_Bitter_Murmur.AuraRevealDuration}s.\n\nWhen all Generators are completed, you see the Auras of all Survivors for {Tunable.KG_Bitter_Murmur.AuraRevealEndgameDuration}s.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_bitterMurmur",
+   "tags": [
+    "info",
+    "endgame"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "blood-echo",
+   "name": "Blood Echo",
+   "role": "killer",
+   "desc": "Whenever you hook a Survivor, for {Tunable.K18P02.HemorrhageExhaustionDuration}s, all injured Survivors:\n• Gain {Keyword.Exhausted}.\n\n• Gain {Keyword.Hemorrhage}.",
+   "owner": "The Oni",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Sweden/iconPerks_bloodEcho",
+   "tags": [
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "bloodhound",
+   "name": "Bloodhound",
+   "role": "killer",
+   "desc": "Pools of Blood are brighter and last {Tunable.K02P02.ExtraTrackDuration}s longer.",
+   "owner": "The Wraith",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_bloodhound",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "blood-pact",
+   "name": "Blood Pact",
+   "role": "survivor",
+   "desc": "While you are not the Obsession:\n• While you or the Obsession are injured, you see each other's Auras.\n\n• Whenever you finish healing the Obsession, or they finish healing you, while within {Tunable.S22P02.RequiredDistance}m of each other, you both gain {Tunable.S22P02.Haste%}% {Keyword.Haste}.\n\nWhile you are the Obsession, if you are hooked, another Survivor becomes the Obsession.\n\nWhen the trial starts, you are less likely to be the Obsession.",
+   "owner": "Cheryl Mason",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Wales/iconPerks_bloodPact",
+   "tags": [
+    "chase",
+    "heal",
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "blood-warden",
+   "name": "Blood Warden",
+   "role": "killer",
+   "desc": "When an Exit Gate is opened, once per trial, when you hook a Survivor, both Exits are blocked for {Tunable.K10P03.GateBlockDuration}s.\n\nYou see the Auras of Survivors within Exit Thresholds.",
+   "owner": "The Nightmare",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/England/iconPerks_bloodWarden",
+   "tags": [
+    "info",
+    "regression",
+    "endgame",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "boil-over",
+   "name": "Boil Over",
+   "role": "survivor",
+   "desc": "While carried by the Killer:\n• Whenever the Killer falls from at least {Tunable.S13P03.RequiredFallHeight}m, you gain {Tunable.S13P03.FallExtraWiggle%}% of your current wiggle progress.\n\n• Your wiggle is {Tunable.S13P03.WiggleIntensity%}% stronger.\n\n• Within {Tunable.S13P03.HookAuraBlockRange}m, the Killer cannot see Hook Auras.",
+   "owner": "Kate Denson",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kate/iconPerks_boilOver",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "shattered-hope",
+   "name": "Shattered Hope",
+   "role": "killer",
+   "desc": "Whenever you snuff a Boon Totem, it is destroyed.\n\nWhenever a Totem is blessed, cleansed or destroyed:\n• Dull Totems are blocked for {Tunable.KG_Shattered_Hope.EffectDuration}s.\n\n• Hex Totems are blocked for {Tunable.KG_Shattered_Hope.EffectDuration}s.\n\n• See Boon Totems' Auras for {Tunable.KG_Shattered_Hope.EffectDuration}s.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Meteor/iconPerks_BoonDestroyer",
+   "tags": [
+    "info",
+    "regression",
+    "hex"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "breakdown",
+   "name": "Breakdown",
+   "role": "survivor",
+   "desc": "Whenever you are unhooked:\n• The Hook breaks, then is repaired after {Tunable.S15P01.HookRespawnTime}s.\n\n• You see the Killer's Aura for {Tunable.S15P01.AuraRevealDuration}s.",
+   "owner": "Jeff Johansen",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kenya/iconPerks_breakdown",
+   "tags": [
+    "info",
+    "gen",
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "breakout",
+   "name": "Breakout",
+   "role": "survivor",
+   "desc": "Within {Tunable.S20P03.RequiredDistance}m of a carried Survivor:\n• You gain {Tunable.S20P03.Haste%}% {Keyword.Haste}.\n\n• The carried Survivor wiggles {Tunable.S20P03.ExtraWiggle%}% faster.",
+   "owner": "Yui Kimura",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Sweden/iconPerks_breakout",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "buckle-up",
+   "name": "Buckle Up",
+   "role": "survivor",
+   "desc": "While healing a downed Survivor, you both see the Killer's Aura.\n\nWhenever you finish healing a downed Survivor or fully recover:\n• The Survivor gains {Tunable.S17P02.Haste%}% {Keyword.Haste} for {Tunable.S17P02.HasteDuration}s.\n\n• The Survivor leaves no Scratch Marks for {Tunable.S17P02.HasteDuration}s.",
+   "owner": "Ashley J. Williams",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ash/iconPerks_buckleUp",
+   "tags": [
+    "chase",
+    "heal",
+    "info",
+    "anti-slug"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "built-to-last",
+   "name": "Built to Last",
+   "role": "survivor",
+   "desc": "While holding a depleted item, after hiding in a Locker for {Tunable.S23P03.RequiredDuration}s, it is recharged to {Tunable.S23P03.InitialRefill%}%.\n\nEach time you recharge an item this way, it recharges {Tunable.S23P03.RefillDiminishing%}% fewer Charges.",
+   "owner": "Felix Richter",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Yemen/iconPerks_builtToLast",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "calm-spirit",
+   "name": "Calm Spirit",
+   "role": "survivor",
+   "desc": "You do not scare Crows or scream.\n\nYou bless and cleanse Totems, and unlock Chests silently, and {Tunable.S04P02.ActionSpeedReduction%}% faster.",
+   "owner": "Jake Park",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_calmSpirit",
+   "tags": [
+    "totem"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "camaraderie",
+   "name": "Camaraderie",
+   "role": "survivor",
+   "desc": "While you are struggling on Hook, when another Survivor gets within {Tunable.S18P02.PauseDistance}m, the timer is paused for {Tunable.S18P02.PauseTimer}s.",
+   "owner": "Steve Harrington",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Qatar/iconPerks_camaraderie",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "coulrophobia",
+   "name": "Coulrophobia",
+   "role": "killer",
+   "desc": "Survivors within your Terror Radius:\n• Heal {Tunable.K12P02.HealPenalty%}% slower.\n\n• While healing, basic Skill Checks spin {Tunable.K12P02.SkillCheckSpeedIncrease%}% faster.",
+   "owner": "The Clown",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Guam/iconPerks_coulrophobia",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "cruel-limits",
+   "name": "Cruel Limits",
+   "role": "killer",
+   "desc": "Whenever a Generator is completed:\n• You see the Auras of all Windows for {Tunable.K17P02.BlockDuration}s.\n\n• All Windows are blocked for Survivors for {Tunable.K17P02.BlockDuration}s.",
+   "owner": "The Demogorgon",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Qatar/iconPerks_cruelConfinement",
+   "tags": [
+    "chase",
+    "info",
+    "regression"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "dance-with-me",
+   "name": "Dance With Me",
+   "role": "survivor",
+   "desc": "Whenever you fast-exit a Locker, medium-vault, or fast-vault, you leave no Scratch Marks for {Tunable.S13P01.Duration}s. Cooldown: {Tunable.S13P01.Cooldown}s.",
+   "owner": "Kate Denson",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kate/iconPerks_danceWithMe",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "dark-sense",
+   "name": "Dark Sense",
+   "role": "survivor",
+   "desc": "When the trial starts, and after a Generator is completed, you earn {Tunable.SG_Dark_Sense.TokenGain} Token, up to {Tunable.SG_Dark_Sense.TokenMax}.\n\nWhen the Killer gets within {Tunable.SG_Dark_Sense.KillerRange}m of you, spend {Tunable.SG_Dark_Sense.TokenCost} Token. Then, for the next {Tunable.SG_Dark_Sense.EffectDuration}s:\n• You see the Auras of Pallets and Windows within {Tunable.SG_Dark_Sense.AuraRange}m.\n\n• You see the Auras of other Survivors.\n\n• You see the Killer's Aura.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_darkSense",
+   "tags": [
+    "chase",
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "dark-devotion",
+   "name": "Dark Devotion",
+   "role": "killer",
+   "desc": "Whenever the Obsession takes damage, for {Tunable.K15P03.TerrorRadiusTransferDuration}s:\n• Your Terror Radius is set to {Tunable.K15P03.TerrorRadiusSize}m.\n\n• The Obsession has your Terror Radius.\n\n• You gain {Keyword.Undetectable}.",
+   "owner": "The Plague",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Mali/iconPerks_darkDevotion",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "deathbound",
+   "name": "Deathbound",
+   "role": "killer",
+   "desc": "Whenever a Survivor finishes healing another, the healer screams. Then, until the healer takes damage, while they are at least {Tunable.K20P03.MaximumDistance}m away from the healed Survivor:\n• The healer gains {Keyword.Oblivious}.\n\n• The healer sees the healed Survivor's Aura.\n\nThis can only apply to one Survivor at a time.",
+   "owner": "The Executioner",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Wales/iconPerks_deathbound",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "deerstalker",
+   "name": "Deerstalker",
+   "role": "killer",
+   "desc": "Every {Tunable.KG_Deerstalker.RevealTimeIntervals}s, the Survivor with the least time in chase sees your Aura for {Tunable.KG_Deerstalker.RevealDuration}s.\n\nWhile a Survivor sees your Aura, you see their Aura.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_deerstalker",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "deliverance",
+   "name": "Deliverance",
+   "role": "survivor",
+   "desc": "Once per trial, when you safely unhook another Survivor, you can unhook yourself. When you unhook yourself this way, you gain {Keyword.Broken} for {Tunable.S14P02.BrokenDuration}s.",
+   "owner": "Adam Francis",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Haiti/iconPerks_deliverance",
+   "tags": [
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "desperate-measures",
+   "name": "Desperate Measures",
+   "role": "survivor",
+   "desc": "For each injured, downed, or hooked Survivor:\n• You heal {Tunable.S23P02.ExtraActionSpeed%}% faster.\n\n• You unhook {Tunable.S23P02.ExtraActionSpeed%}% faster.",
+   "owner": "Felix Richter",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Yemen/iconPerks_desperateMeasures",
+   "tags": [
+    "heal",
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "distressing",
+   "name": "Distressing",
+   "role": "killer",
+   "desc": "Survivors within your Terror Radius repair {Tunable.KG_Distressing.RepairSpeedPenalty}% slower.\n\nYour Terror Radius is {Tunable.KG_Distressing.TerrorRadiusIncreaseSize}% larger.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_distressing",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "diversion",
+   "name": "Diversion",
+   "role": "survivor",
+   "desc": "After hiding for {Tunable.S14P01.RequiredChargeTime}s within the Killer's Terror Radius, while crouched and idle, use {Input.ActivatableButton1} to throw a pebble {Tunable.S14P01.ThrowDistance}m away:\n• The Killer is alerted.\n\n• The pebble leaves Scratch Marks.",
+   "owner": "Adam Francis",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Haiti/iconPerks_diversion",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "dragon-s-grip",
+   "name": "Dragon’s Grip",
+   "role": "killer",
+   "desc": "Whenever you damage a Generator, for the next {Tunable.K21P01.ActiveDuration}s, the first Survivor that repairs that Generator:\n• They scream, then you are alerted to their position for {Tunable.K21P01.AuraRevealDuration}s.\n\n• They gain {Keyword.Exposed} for {Tunable.K21P01.ExposedDuration}s.\n\nCooldown: {Tunable.K21P01.Cooldown}s.",
+   "owner": "The Blight",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Yemen/iconPerks_dragonsGrip",
+   "tags": [
+    "info",
+    "lethal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "dying-light",
+   "name": "Dying Light",
+   "role": "killer",
+   "desc": "Whenever you hook a Survivor that is not the Obsession, earn {Tunable.K06P02.TokensPerHook} token.\n\nWhile the Obsession is alive, for each Token:\n• Other Survivors heal {Tunable.K06P02.ActionSpeedPenaltyPerToken%}% slower.\n\n• Other Survivors repair {Tunable.K06P02.ActionSpeedPenaltyPerToken%}% slower.\n\n• Other Survivors sabotage Hooks {Tunable.K06P02.ActionSpeedPenaltyPerToken%}% slower.\n\nThe Obsession:\n• Heals other Survivors {Tunable.K06P02.ObsessionActionSpeedBonus%}% faster.\n\n• Unhooks other Survivors {Tunable.K06P02.ObsessionActionSpeedBonus%}% faster.",
+   "owner": "The Shape",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC2/iconPerks_dyingLight",
+   "tags": [
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "empathy",
+   "name": "Empathy",
+   "role": "survivor",
+   "desc": "Within {Tunable.S03P01.AuraRevealDistance}m, you see the Auras of injured Survivors.",
+   "owner": "Claudette Morel",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_empathy",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "fire-up",
+   "name": "Fire Up",
+   "role": "killer",
+   "desc": "Whenever a Generator is completed, earn {Tunable.K10P01.TokensPerGenerator} Token, up to {Tunable.K10P01.MaxTokens}.\n\nFor each Token:\n• You basic-break Pallets and Breakable Walls {Tunable.K10P01.ActionSpeedBonus%}% faster.\n\n• You damage Generators {Tunable.K10P01.ActionSpeedBonus%}% faster.\n\n• You pick-up and drop Survivors {Tunable.K10P01.ActionSpeedBonus%}% faster.\n\n• You basic-vault Windows {Tunable.K10P01.ActionSpeedBonus%}% faster.",
+   "owner": "The Nightmare",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/England/iconPerks_fireUp",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "fixated",
+   "name": "Fixated",
+   "role": "survivor",
+   "desc": "While walking, you gain {Tunable.S19P02.Haste%}% {Keyword.Haste}.\n\nYou see your own Scratch Marks.",
+   "owner": "Nancy Wheeler",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Qatar/iconPerks_fixated",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "forced-penance",
+   "name": "Forced Penance",
+   "role": "killer",
+   "desc": "Whenever a Survivor takes a protection hit, they gain {Keyword.Broken} for {Tunable.K20P01.BrokenDuration}s.",
+   "owner": "The Executioner",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Wales/iconPerks_forcedPenance",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "for-the-people",
+   "name": "For the People",
+   "role": "survivor",
+   "desc": "While healthy and healing another Survivor without a Med-Kit, use {Input.ActivatableButton1} to heal them instantly:\n• You take damage.\n\n• You gain {Keyword.Broken} for {Tunable.S21P03.BrokenDuration}s.\n\n• You become the Obsession.\n\nWhen the trial starts, you are less likely to be the Obsession.",
+   "owner": "Zarina Kassir",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ukraine/iconPerks_forThePeople",
+   "tags": [
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "furtive-chase",
+   "name": "Furtive Chase",
+   "role": "killer",
+   "desc": "Whenever you hook the Obsession:\n• You gain {Tunable.K16P03.Haste%}% {Keyword.Haste} for {Tunable.K16P03.UndetectableHasteDuration}s.\n\n• You gain {Keyword.Undetectable} for {Tunable.K16P03.UndetectableHasteDuration}s.\n\nWhenever the Obsession is unhooked, the Survivor who unhooked them becomes the Obsession.",
+   "owner": "The Ghost Face",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Oman/iconPerks_furtiveChase",
+   "tags": [
+    "chase",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "gearhead",
+   "name": "Gearhead",
+   "role": "killer",
+   "desc": "Whenever a Survivor takes damage, for the next {Tunable.K19P01.EffectDuration}s, whenever a Survivor repairing a Generator hits a good basic Skill Check, you see their Aura for {Tunable.K19P01.AuraRevealDuration}s.",
+   "owner": "The Deathslinger",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ukraine/iconPerks_gearHead",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "scourge-hook-hangman-s-trick",
+   "name": "Scourge Hook: Hangman's Trick",
+   "role": "killer",
+   "desc": "When the trial starts, 4 random Hooks become Scourge Hooks.\n\nWhile carrying a Survivor, you see the Auras of Survivors within {Tunable.K11P01.AuraRevealDistance}m of Scourge Hooks.\n\nWhenever a Survivor starts sabotaging a Hook, you are alerted.",
+   "owner": "The Pig",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Finland/iconPerks_hangmansTrick",
+   "tags": [
+    "info",
+    "scourge",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-haunted-ground",
+   "name": "Hex: Haunted Ground",
+   "role": "killer",
+   "desc": "When the trial starts, 2 Dull Totems ignite.\n\nWhen either of those Hex Totems is blessed or cleansed:\n• All Survivors gain {Keyword.Exposed} for {Tunable.K13P02.ExposedDuration}s.\n\n• The other Totem is extinguished.",
+   "owner": "The Spirit",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Haiti/iconPerks_hauntedGround",
+   "tags": [
+    "hex",
+    "lethal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-huntress-lullaby",
+   "name": "Hex: Huntress Lullaby",
+   "role": "killer",
+   "desc": "When the trial starts, a Dull Totem ignites.\n\nWhenever you hook a Survivor, earn {Tunable.K08P03.TokensPerHook} Token. For each Token, Basic Skill Check warnings appear later and good success zones are smaller.\n\nWhile you have 5 Tokens, Basic Skill Check warnings don't appear.\n\nWhenever a Survivor misses a basic Skill Check, they lose {Tunable.K08P03.RegressionBonus%}% more progress.",
+   "owner": "The Huntress",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC5/iconPerks_HuntressLullaby",
+   "tags": [
+    "regression",
+    "hex",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-the-third-seal",
+   "name": "Hex: The Third Seal",
+   "role": "killer",
+   "desc": "When the trial starts, a Dull Totem ignites.\n\nWhenever you damage a Survivor with a basic or special-attack, they gain {Keyword.Blindness}.\n\nThis applies for up to {Tunable.K05P01.MaxAffectedSurvivors} Survivors.",
+   "owner": "The Hag",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC3/iconPerks_theThirdSeal",
+   "tags": [
+    "hex"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-thrill-of-the-hunt",
+   "name": "Hex: Thrill of the Hunt",
+   "role": "killer",
+   "desc": "The first time you hook a Survivor, a Dull Totem ignites.\n\nWhen you hook a Survivor, block all Hex Totems for {Tunable.KG_Hex_Thrill_Of_The_Hunt.BlockDurationPerToken}s for each lit Hex Totem.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC3/iconPerks_thrillOfTheHunt",
+   "tags": [
+    "hex",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-blood-favor",
+   "name": "Hex: Blood Favor",
+   "role": "killer",
+   "desc": "When the trial starts, a Dull Totem ignites.\n\nWhenever a healthy Survivor becomes injured by your basic-attack, Upright Pallets within {Tunable.K21P03.EffectRadius}m of them are blocked for {Tunable.K21P03.BlockDuration}s.",
+   "owner": "The Blight",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Yemen/iconPerks_hexBloodFavor",
+   "tags": [
+    "chase",
+    "regression",
+    "hex"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-retribution",
+   "name": "Hex: Retribution",
+   "role": "killer",
+   "desc": "When the trial starts, a Dull Totem ignites.\n\nWhenever a Survivor starts blessing or cleansing a Totem, they gain {Keyword.Oblivious} for {Tunable.K19P03.ObliviousDuration}s.\n\nWhenever a Hex Totem is blessed or cleansed, you see the Auras of all Survivors for {Tunable.K19P03.AuraRevealDuration}s.",
+   "owner": "The Deathslinger",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ukraine/iconPerks_hexRetribution",
+   "tags": [
+    "info",
+    "hex"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "i-m-all-ears",
+   "name": "I'm All Ears",
+   "role": "killer",
+   "desc": "Whenever a Survivor fast-enters or fast-exits a Locker, or medium or fast-vaults within {Tunable.K16P01.ActivationRange}m of you, you see their Aura for {Tunable.K16P01.AuraRevealDuration}s. Cooldown: {Tunable.K16P01.Cooldown}s.",
+   "owner": "The Ghost Face",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Oman/iconPerks_imAllEars",
+   "tags": [
+    "chase",
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "insidious",
+   "name": "Insidious",
+   "role": "killer",
+   "desc": "After being idle for {Tunable.KG_Insidious.TimeToActivate}s, gain {Keyword.Undetectable}. Whenever you act, this ends after {Tunable.KG_Insidious.LingerTime}s.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_insidious",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "knock-out",
+   "name": "Knock Out",
+   "role": "killer",
+   "desc": "Whenever a Survivor drops a Pallet, for the next {Tunable.K09P01.TriggerTime}s, if they move {Tunable.K09P01.DistanceThreshold}m away from it, they gain {Tunable.K09P01.Hindered%}% {Keyword.Hindered} for {Tunable.K09P01.HinderedDuration}s.\n\nThis ends early if the Pallet is broken.",
+   "owner": "The Cannibal",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Cannibal/iconPerks_knockOut",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "iron-grasp",
+   "name": "Iron Grasp",
+   "role": "killer",
+   "desc": "While carrying a Survivor:\n• They wiggle {Tunable.KG_Iron_Grasp.WiggleTimeIncrease%}% slower.\n\n• Their wiggle is {Tunable.KG_Iron_Grasp.WiggleStrengthReduction%}% weaker.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_ironGrasp",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "iron-maiden",
+   "name": "Iron Maiden",
+   "role": "killer",
+   "desc": "Whenever a Survivor exits a Locker:\n• They gain {Keyword.Exposed} for {Tunable.K14P03.ExposedDuration}s.\n\n• They scream, then you are alerted to their location for {Tunable.K14P03.RevealDuration}s.\n\nYou open Lockers {Tunable.K14P03.ActionSpeed%}% faster.",
+   "owner": "The Legion",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kenya/iconPerks_ironMaiden",
+   "tags": [
+    "info",
+    "lethal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hoarder",
+   "name": "Hoarder",
+   "role": "killer",
+   "desc": "When the trial starts, {Tunable.K22P01.ExtraChestsSpawned} more Chests appear.\n\nWhenever a Survivor picks-up an Item or starts unlocking a Chest within {Tunable.K22P01.RevealDistance}m of you, you are alerted.",
+   "owner": "The Twins",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Aurora/iconPerks_Hoarder",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "oppression",
+   "name": "Oppression",
+   "role": "killer",
+   "desc": "Whenever you damage a Generator, up to {Tunable.K22P02.AffectedGenerators} other Generators start regressing. Survivors repairing them get a special Skill Check. Cooldown: {Tunable.K22P02.Cooldown}s.",
+   "owner": "The Twins",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Aurora/iconPerks_Oppression",
+   "tags": [
+    "regression"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-crowd-control",
+   "name": "Hex: Crowd Control",
+   "role": "killer",
+   "desc": "The first time a Survivor medium or fast-vaults a Window, a Dull Totem ignites.\n\nThe last {Tunable.K23P02.MaximumVaultsBlocked} Windows Survivors medium or fast-vault are blocked.\n\nYou basic-vault blocked Windows {Tunable.K23P02.VaultSpeedIncrease%}% faster.\n\nYou see the Auras of blocked Windows within {Tunable.K23P02.AuraRevealDistance}m.",
+   "owner": "The Trickster",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Comet/iconPerks_HexCrowdControl",
+   "tags": [
+    "chase",
+    "info",
+    "regression",
+    "hex"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hysteria",
+   "name": "Hysteria",
+   "role": "killer",
+   "desc": "Whenever a healthy Survivor becomes injured, all injured Survivors gain {Keyword.Oblivious} for {Tunable.K24P02.ObliviousDuration}s. Cooldown: {Tunable.K24P02.Cooldown}s.",
+   "owner": "The Nemesis",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclipse/iconPerks_hysteria",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "hex-plaything",
+   "name": "Hex: Plaything",
+   "role": "killer",
+   "desc": "The first time you hook each Survivor, they are hexed and a Dull Totem ignites.\n\nFor {Tunable.K25P02.TotemBlockDuration}s, the Hex Totem is blocked to other Survivors.\n\nThe hexed Survivors:\n\n• Gain {Keyword.Oblivious}.\n\n• Within {Tunable.K25P02.TotemAuraRevealDistance}m of the Hex Totem, they see its Aura.",
+   "owner": "The Cenobite",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Gemini/iconPerks_HexPlaything",
+   "tags": [
+    "info",
+    "regression",
+    "hex",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-pentimento",
+   "name": "Hex: Pentimento",
+   "role": "killer",
+   "desc": "You see the Auras of cleansed Totems, and can rekindle each once.\n\nWithin {Tunable.K26P03.TotemAuraReveaDistance}m, Survivors see the Auras of Rekindled Totems.\n\nWhile a Totem is rekindled, Survivors heal and repair {Tunable.K26P03.BaseActionSpeedPenalty%}% slower, plus {Tunable.K26P03.ActionSpeedPenaltyPerTotem%}% for each additional Rekindled Totem.\n\nWhen all {Tunable.K26P03.MaxTokens} Totems are rekindled at once, they are blocked.",
+   "owner": "The Artist",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ion/T_iconPerks_hexPentimento",
+   "tags": [
+    "info",
+    "regression",
+    "hex"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "scourge-hook-floods-of-rage",
+   "name": "Scourge Hook: Floods of Rage",
+   "role": "killer",
+   "desc": "When the trial starts, 4 random Hooks become Scourge Hooks.\n\nWhenever a Survivor is unhooked from a Scourge Hook, you see the Auras of other Survivors for {Tunable.K27P01.AuraRevealDuration}s.",
+   "owner": "The Onryō",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kepler/iconPerks_floodOfRage",
+   "tags": [
+    "info",
+    "scourge",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "merciless-storm",
+   "name": "Merciless Storm",
+   "role": "killer",
+   "desc": "The first time each Generator has {Tunable.K27P03.GeneratorProgressionRequired%}% progress: Survivors repairing it get special Skill Checks. If they miss one of these or stop repairing, that Generator is blocked for {Tunable.K27P03.GeneratorBlockedDuration}s.",
+   "owner": "The Onryō",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kepler/iconPerks_mercilessStorm",
+   "tags": [
+    "regression"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "dissolution",
+   "name": "Dissolution",
+   "role": "killer",
+   "desc": "{Tunable.K28P01.TimeBeforeTrigger}s after a Survivor takes damage from a basic-attack, for {Tunable.K28P01.EffectDuration}s, the next time a Survivor fast-vaults a Pallet while within your Terror Radius, it is destroyed.",
+   "owner": "The Dredge",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Meteor/iconPerks_Dissolution",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "darkness-revealed",
+   "name": "Darkness Revealed",
+   "role": "killer",
+   "desc": "Whenever you search a Locker, you see the Auras of Survivors within {Tunable.K28P02.DetectionDistance}m of Lockers for {Tunable.K28P02.AuraRevealDuration}s. Cooldown: {Tunable.K28P02.Cooldown}s.",
+   "owner": "The Dredge",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Meteor/iconPerks_DarknessRevelated",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "septic-touch",
+   "name": "Septic Touch",
+   "role": "killer",
+   "desc": "While a Survivor within your Terror Radius is healing:\n• They gain {Keyword.Blindness}.\n\n• They gain {Keyword.Exhausted}.\n\nWhen they stop healing, this ends after {Tunable.K28P03.BlindnessExhaustionDuration}s.",
+   "owner": "The Dredge",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Meteor/iconPerks_SepticTouch",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "superior-anatomy",
+   "name": "Superior Anatomy",
+   "role": "killer",
+   "desc": "Whenever a Survivor medium or fast-vaults within {Tunable.K29P01.SurvivorVaultDistance}m of you, the next time you basic-vault a Window, you basic-vault Windows {Tunable.K29P01.VaultSpeed%}% faster for {Tunable.K29P01.VaultSpeedDuration}s. Cooldown: {Tunable.K29P01.Cooldown}s.",
+   "owner": "The Mastermind",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Orion/iconPerks_SuperiorAnatomy",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "awakened-awareness",
+   "name": "Awakened Awareness",
+   "role": "killer",
+   "desc": "While carrying a Survivor, within {Tunable.K29P02.AuraRevealDistance}m of you, you see the Auras of other Survivors.",
+   "owner": "The Mastermind",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Orion/iconPerks_AwakenedAwarenesss",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "terminus",
+   "name": "Terminus",
+   "role": "killer",
+   "desc": "When all Generators are completed: all injured, downed, and hooked Survivors gain {Keyword.Broken}.\n\nWhen an Exit Gate is opened, this ends after {Tunable.K29P03.BrokenDuration}s.",
+   "owner": "The Mastermind",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Orion/iconPerks_Terminus",
+   "tags": [
+    "endgame",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-face-the-darkness",
+   "name": "Hex: Face the Darkness",
+   "role": "killer",
+   "desc": "Whenever you damage a Survivor, they are hexed and a Dull Totem ignites.\n\nEvery {Tunable.K30P02.ScreamInterval}s, other Survivors not within your Terror Radius scream, then you see their Auras for {Tunable.K30P02.AuraRevealDuration}s.\n\nWhen the hexed Survivor is downed or becomes healthy, the Hex Totem is extinguished.",
+   "owner": "The Knight",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Quantum/iconPerks_HexFaceTheDarkness",
+   "tags": [
+    "info",
+    "hex"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hubris",
+   "name": "Hubris",
+   "role": "killer",
+   "desc": "Whenever you are stunned by a Survivor, they gain {Keyword.Exposed} for {Tunable.K30P03.ExposedDuration}s. Cooldown: {Tunable.K30P03.Cooldown}s.",
+   "owner": "The Knight",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Quantum/iconPerks_Hubris",
+   "tags": [
+    "lethal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "game-afoot",
+   "name": "Game Afoot",
+   "role": "killer",
+   "desc": "While chasing the Obsession, whenever you basic-break Pallets or Breakable Walls, or damage Generators, you gain {Tunable.K31P01.Haste%}% {Keyword.Haste} for {Tunable.K31P01.HasteDuration}s.\n\nWhenever you damage the Survivor with the most chase time with a basic-attack, they become the Obsession.",
+   "owner": "The Skull Merchant",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Saturn/iconPerks_GameAfoot",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "thwack",
+   "name": "THWACK!",
+   "role": "killer",
+   "desc": "When the trial starts, you earn {Tunable.K31P02.StartingTokens} Tokens, up to {Tunable.K31P02.MaxTokens}.\n\nWhenever you hook a Survivor, you earn {Tunable.K31P02.TokenGainOnHook} Token.\n\nWhenever you break a Pallet or Breakable Wall, spend {Tunable.K31P02.TokensSpentPerBreak} Token. Then, all Survivors within {Tunable.K31P02.Range}m scream and you see their Auras for {Tunable.K31P02.RevealDuration}s.",
+   "owner": "The Skull Merchant",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Saturn/iconPerks_Thwack",
+   "tags": [
+    "chase",
+    "info",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "leverage",
+   "name": "Leverage",
+   "role": "killer",
+   "desc": "Whenever a Survivor unhooks another or themselves, they heal {Tunable.K31P03.HealPenalty%}% slower for {Tunable.K31P03.ReduceHealingDuration}s.",
+   "owner": "The Skull Merchant",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Saturn/iconPerks_Leverage",
+   "tags": [
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "genetic-limits",
+   "name": "Genetic Limits",
+   "role": "killer",
+   "desc": "Whenever a Survivor takes damage, they gain {Keyword.Exhausted} for {Tunable.K32P01.ExhaustionDuration}s.",
+   "owner": "The Singularity",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Umbra/IconPerks_GeneticLimits",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "forced-hesitation",
+   "name": "Forced Hesitation",
+   "role": "killer",
+   "desc": "Whenever you down a Survivor, other Survivors within {Tunable.K32P02.RequiredDistance}m of the downed Survivor gain {Tunable.K32P02.Hinder%}% {Keyword.Hindered} for {Tunable.K32P02.HinderedDuration}s. Cooldown: {Tunable.K32P02.Cooldown}s.",
+   "owner": "The Singularity",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Umbra/IconPerks_ForcedHesitation",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "machine-learning",
+   "name": "Machine Learning",
+   "role": "killer",
+   "desc": "Whenever you damage a Generator, it becomes compromised.\n\nWhen any compromised Generator is completed by Survivors:\n• You gain {Tunable.K32P03.Haste%}% {Keyword.Haste} for {Tunable.K32P03.PerkDuration}s.\n\n• You gain {Keyword.Undetectable} for {Tunable.K32P03.PerkDuration}s.\n\n• Other Generators lose compromised.\n\nUp to {Tunable.K32P03.GeneratorsCompromised} Generators can be compromised at a time.",
+   "owner": "The Singularity",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Umbra/IconPerks_SelfAware",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "ultimate-weapon",
+   "name": "Ultimate Weapon",
+   "role": "killer",
+   "desc": "Whenever you search a Locker, Survivors within {Tunable.K33P01.RequiredDistance}m:\n• Gain {Keyword.Blindness} for {Tunable.K33P01.BlindnessDuration}s.\n\n• Scream.\n\nCooldown: {Tunable.K33P01.Cooldown}s.",
+   "owner": "The Xenomorph",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Wormhole/iconPerks_UltimateWeapon",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "rapid-brutality",
+   "name": "Rapid Brutality",
+   "role": "killer",
+   "desc": "Whenever you damage a Survivor with a basic-attack, you gain {Tunable.K33P02.Haste%}% {Keyword.Haste} for {Tunable.K33P02.HasteDuration}s.\n\nWhile chasing a Survivor, you cannot gain Bloodlust.",
+   "owner": "The Xenomorph",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Wormhole/iconPerks_RapidBrutality",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "alien-instinct",
+   "name": "Alien Instinct",
+   "role": "killer",
+   "desc": "Whenever you hook a Survivor, the farthest injured Survivor:\n• Gains {Keyword.Oblivious} for {Tunable.K33P03.ObliviousDuration}s.\n\n• You see their Aura for {Tunable.K33P03.AuraRevealDuration}s.",
+   "owner": "The Xenomorph",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Wormhole/iconPerks_AlienInstinct",
+   "tags": [
+    "info",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-two-can-play",
+   "name": "Hex: Two Can Play",
+   "role": "killer",
+   "desc": "While this Hex is dull, each time you are blinded or stunned by a Survivor {Tunable.K34P01.StunnedOrBlindedTimesRequired} times, a Dull Totem ignites.\n\nWhenever you are blinded or stunned by a Survivor you are not carrying, they are blinded for {Tunable.K34P01.BlindedDuration}s.",
+   "owner": "The Good Guy",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Yerkes/iconPerks_twoCanPlay",
+   "tags": [
+    "hex"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "friends-til-the-end",
+   "name": "Friends ‘Til the End",
+   "role": "killer",
+   "desc": "Whenever you Hook a Survivor that is not the Obsession:\n• The Obsession gains {Keyword.Exposed} for {Tunable.K34P02.ExposedDuration}s.\n\n• You see the Obsession's Aura for {Tunable.K34P02.AuraRevealDuration}s.\n\nWhenever you Hook the Obsession, another Survivor:\n• Screams, then you are alerted.\n\n• Becomes the Obsession.",
+   "owner": "The Good Guy",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Yerkes/iconPerks_friendsTillTheEnd",
+   "tags": [
+    "info",
+    "lethal",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "batteries-included",
+   "name": "Batteries Included",
+   "role": "killer",
+   "desc": "Within {Tunable.K34P03.RequiredDistance}m of a completed Generator, you gain {Tunable.K34P03.Haste%}% {Keyword.Haste}. When you leave the range, this ends after {Tunable.K34P03.HasteLingerDuration}s.",
+   "owner": "The Good Guy",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Yerkes/iconPerks_batteriesIncluded",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "unbound",
+   "name": "Unbound",
+   "role": "killer",
+   "desc": "Whenever a healthy Survivor becomes injured, for the next {Tunable.K35P01.EffectDuration}s, whenever you basic-vault a window, gain {Tunable.K35P01.Haste%}% {Keyword.Haste} for {Tunable.K35P01.HasteDuration}s.",
+   "owner": "The Unknown",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Applepie/iconPerks_Unbound",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "unforeseen",
+   "name": "Unforeseen",
+   "role": "killer",
+   "desc": "Whenever you damage a Generator:\n• Your Terror Radius is set to that Generator for {Tunable.K35P02.EffectDuration}s and its radius is {Tunable.K35P02.TerrorRadiusSize}m.\n\n• You gain {Keyword.Undetectable} for that time.\n\nCooldown: {Tunable.K35P02.Cooldown}s.",
+   "owner": "The Unknown",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Applepie/iconPerks_Unforeseen",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "undone",
+   "name": "Undone",
+   "role": "killer",
+   "desc": "Whenever you hook a Survivor, earn {Tunable.K35P03.TokenGain} Token, up to {Tunable.K35P03.MaxTokens}.\n\nWhenever you damage a Generator, spend all Tokens. For each Token spent:\n• The Generator loses {Tunable.K35P03.GeneratorRegressionPerToken%}% more progress.\n\n• The Generator is blocked for {Tunable.K35P03.BlockTimePerToken}s.",
+   "owner": "The Unknown",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Applepie/iconPerks_Undone",
+   "tags": [
+    "regression",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "weave-attunement",
+   "name": "Weave Attunement",
+   "role": "killer",
+   "desc": "The first time each item is depleted, it is dropped.\n\nWhile a Survivor is within {Tunable.K36P01.AuraRevealDistance}m of a dropped item:\n• You see their Aura.\n\n• They see the item's Aura.\n\nWhenever a Survivor picks-up an item, they gain {Keyword.Oblivious} for {Tunable.K36P01.ObliviousDuration}s.",
+   "owner": "The Lich",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Churros/iconPerks_WeaveAttunement",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "languid-touch",
+   "name": "Languid Touch",
+   "role": "killer",
+   "desc": "Whenever a Survivor within {Tunable.K36P02.RangeFromKiller}m of you scares a Crow, they gain {Keyword.Exhausted} for {Tunable.K36P02.ExhaustedDuration}s. Cooldown: {Tunable.K36P02.Cooldown}s.",
+   "owner": "The Lich",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Churros/iconPerks_LanguidTouch",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "dark-arrogance",
+   "name": "Dark Arrogance",
+   "role": "killer",
+   "desc": "You basic-vault Windows {Tunable.K36P03.VaultSpeedIncrease%}% faster.\n\nYour successful basic-attack cooldown is {Tunable.K36P03.AttackCooldownReduction%}% shorter.\n\nWhenever you are blinded or Pallet-stunned the duration is {Tunable.K36P03.ExtraBlindStunDuration%}% longer.",
+   "owner": "The Lich",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Churros/iconPerks_DarkArrogance",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-wretched-fate",
+   "name": "Hex: Wretched Fate",
+   "role": "killer",
+   "desc": "The first time a Generator is completed, a Dull Totem ignites.\n\nThe Obsession:\n• Repairs {Tunable.K37P01.RepairSpeedPenalty%}% slower.\n\n• Sees the Hex Totem's Aura within {Tunable.K37P01.AuraRevealDistance}m.",
+   "owner": "The Dark Lord",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclair/iconPerks_HexWretchedFate",
+   "tags": [
+    "info",
+    "hex"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "human-greed",
+   "name": "Human Greed",
+   "role": "killer",
+   "desc": "Whenever a Survivor gets within {Tunable.K37P02.AuraRevealRange}m of a locked Chest, you see their Aura for {Tunable.K37P02.AuraRevealDuration}s.\n\nYou can lock unlocked Chests. Cooldown: {Tunable.K37P02.Cooldown}s.\n\nYou see the Auras of locked Chests.",
+   "owner": "The Dark Lord",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclair/iconPerks_HumanGreed",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "dominance",
+   "name": "Dominance",
+   "role": "killer",
+   "desc": "The first time each Totem is being blessed or cleansed by a Survivor:\n• It is blocked for {Tunable.K37P03.BlockDuration}s.\n\n• They scream.\n\n• You see their Aura for {Tunable.K37P03.AuraDuration}s.",
+   "owner": "The Dark Lord",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclair/iconPerks_Dominance",
+   "tags": [
+    "info",
+    "regression"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "all-shaking-thunder",
+   "name": "All-Shaking Thunder",
+   "role": "killer",
+   "desc": "Whenever you fall from at least {Tunable.K38P01.RequiredFallHeight}m, your lunge-attacks are {Tunable.K38P01.LungeAttackExtra%}% longer for {Tunable.K38P01.EffectDuration}s. Cooldown: {Tunable.K38P01.Cooldown}s.",
+   "owner": "The Houndmaster",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Gelato/T_UI_iconPerks_AllShakingThunder",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "scourge-hook-jagged-compass",
+   "name": "Scourge Hook: Jagged Compass",
+   "role": "killer",
+   "desc": "When the trial starts, 4 random Hooks become Scourge Hooks.\n\nWhenever a Survivor is unhooked, the Hook becomes a Scourge Hook.\n\nWhenever you hook a Survivor on a Scourge Hook, for {Tunable.K38P02.GeneratorRevealDuration}s, you see the Aura of the Generator with the most progress.",
+   "owner": "The Houndmaster",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Gelato/T_UI_iconPerks_ScourgeHookJaggedCompass",
+   "tags": [
+    "info",
+    "scourge",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "no-quarter",
+   "name": "No Quarter",
+   "role": "killer",
+   "desc": "While self-healing, whenever a Survivor has {Tunable.K38P03.SelfHealTrigger%}% progress, they get special Skill Checks. If they miss one of these or stop healing, they gain {Keyword.Broken} for {Tunable.K38P03.BrokenDuration}s.",
+   "owner": "The Houndmaster",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Gelato/T_UI_iconPerks_NoQuarter",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "hex-nothing-but-misery",
+   "name": "Hex: Nothing But Misery",
+   "role": "killer",
+   "desc": "After you damage Survivors with a basic-attack {Tunable.K39P01.BasicHitsRequired} times, a Dull Totem ignites.\n\nWhenever you damage a Survivor with a basic-attack:\n• They gain {Tunable.K39P01.Hindered%}% {Keyword.Hindered} for {Tunable.K39P01.HinderedDuration}s.\n\n• They vault {Tunable.K39P01.Vault%}% slower for {Tunable.K39P01.VaultDuration}s.",
+   "owner": "The Ghoul",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Icecream/T_UI_iconPerks_NothingButMisery",
+   "tags": [
+    "chase",
+    "hex"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "forever-entwined",
+   "name": "Forever Entwined",
+   "role": "killer",
+   "desc": "Whenever a Survivor takes damage, you earn {Tunable.K39P02.TokensPerDamage} Token, up to {Tunable.K39P02.MaxTokens}.\n\nFor each Token:\n• You hook Survivors {Tunable.K39P02.BonusPerToken%}% faster.\n\n• You pick-up and drop Survivors {Tunable.K39P02.BonusPerToken%}% faster.",
+   "owner": "The Ghoul",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Icecream/T_UI_iconPerks_ForeverEntwined",
+   "tags": [
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "none-are-free",
+   "name": "None Are Free",
+   "role": "killer",
+   "desc": "The first time you hook each Survivor, earn {Tunable.K39P03.TokensPerUniqueHook} Token.\n\nWhen all Generators are completed, for each Token:\n• Upright Pallets are blocked for {Tunable.K39P03.BlockDurationPerToken}s.\n\n• Windows are blocked for {Tunable.K39P03.BlockDurationPerToken}s.",
+   "owner": "The Ghoul",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Icecream/T_UI_iconPerks_NoneAreFree",
+   "tags": [
+    "chase",
+    "regression",
+    "endgame",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "help-wanted",
+   "name": "Help Wanted",
+   "role": "killer",
+   "desc": "Whenever you damage a Generator, it is compromised.\n\nWhen any compromised Generator is completed by Survivors:\n• Your successful basic-attack cooldowns are {Tunable.K40P01.AttackCooldownReduction%}% shorter for {Tunable.K40P01.Duration}s.\n\n• Generators not being repaired regress at {Tunable.K40P01.RegressionSpeed%}% speed for {Tunable.K40P01.Duration}s.\n\n• Other Generators lose compromised.\n\nUp to {Tunable.K40P01.GeneratorsCompromised} Generators can be compromised at a time.",
+   "owner": "The Animatronic",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ketchup/T_UI_iconPerks_HelpWanted",
+   "tags": [
+    "regression"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "phantom-fear",
+   "name": "Phantom Fear",
+   "role": "killer",
+   "desc": "Whenever a Survivor within your Terror Radius looks at you, they scream, then you see their Aura for {Tunable.K40P02.AuraRevealDuration}s. Cooldown: {Tunable.K40P02.Cooldown}s.",
+   "owner": "The Animatronic",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ketchup/T_UI_iconPerks_PhantomFear",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "haywire",
+   "name": "Haywire",
+   "role": "killer",
+   "desc": "Exit Gate Switches with at least {Tunable.K40P03.RegressionThreshold%}% progress regress at {Tunable.K40P03.RegressionRate%}% speed.\n\nWhile they are regressing, Survivors see the Exit Gate Lights flicker randomly.",
+   "owner": "The Animatronic",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ketchup/T_UI_iconPerks_Haywire",
+   "tags": [
+    "info",
+    "regression",
+    "endgame"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "ravenous",
+   "name": "Ravenous",
+   "role": "killer",
+   "desc": "The first time you hook each Survivor, you earn {Tunable.K41P01.TokensPerUniqueHook} Token. For each Token:\n• Gain {Tunable.K41P01.CarryHaste%PerToken}% {Keyword.Haste} while carrying a Survivor.\n\n• Hook Survivors {Tunable.K41P01.HookFaster%PerToken}% faster.\n\nWhen you have {Tunable.K41P01.MaxTokens} Tokens, all Survivors:\n• Scream.\n\n• Gain {Keyword.Exposed} for {Tunable.K41P01.ExposedDuration}s.",
+   "owner": "The Krasue",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Maple/T_UI_iconPerks_Ravenous",
+   "tags": [
+    "chase",
+    "lethal",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "wandering-eye",
+   "name": "Wandering Eye",
+   "role": "killer",
+   "desc": "Whenever you start chasing a Survivor, for the next {Tunable.K41P02.RevealDuration}s, you see the Auras of all other injured Survivors within {Tunable.K41P02.RevealDistance}m. Cooldown: {Tunable.K41P02.Cooldown}s.",
+   "owner": "The Krasue",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Maple/T_UI_iconPerks_WanderingEye",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-overture-of-doom",
+   "name": "Hex: Overture of Doom",
+   "role": "killer",
+   "desc": "When the trial starts, a Dull Totem ignites and hexes the farthest Generator from it.\n\nAfter a Survivor repairs the hexed Generator for {Tunable.K41P03.RequiredTime} seconds:\n• You gain {Keyword.Undetectable} for {Tunable.K41P03.TerrorRadiusDisplacementDuration}s.\n\n• For that time, your Terror Radius is set to that Generator.\n\nWhen the hexed Generator is repaired, the next farthest Generator is hexed.",
+   "owner": "The Krasue",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Maple/T_UI_iconPerks_HexOvertureOfDoom",
+   "tags": [
+    "hex"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "turn-back-the-clock",
+   "name": "Turn Back The Clock",
+   "role": "killer",
+   "desc": "After hooking a Survivor, for the next {Tunable.K42P01.Duration}s, use {Input.ActivatableButton1} to make target Generator you can see within {Tunable.K42P01.Range}m explode, lose {Tunable.K42P01.GeneratorRegression%}% progress and start regressing.",
+   "owner": "The First",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Poutine/T_UI_iconsPerks_TurnBackTheClock",
+   "tags": [
+    "regression",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "secret-project",
+   "name": "Secret Project",
+   "role": "killer",
+   "desc": "Whenever a Totem is blessed or cleansed, a random unblocked Generator is blocked for {Tunable.K42P02.BlockDuration}s.\n\nWhenever 1 or more Generators are blocked, you gain {Keyword.Undetectable} for {Tunable.K42P02.UndetectableDuration}s.",
+   "owner": "The First",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Poutine/T_UI_iconsPerks_SecretProject",
+   "tags": [
+    "regression"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-hive-mind",
+   "name": "Hex: Hive Mind",
+   "role": "killer",
+   "desc": "The first time you hook a Survivor, a Dull Totem ignites.\n\nThe Auras of Generators show their progress.\n\nWhen {Tunable.K42P03.GeneratorsToActivate} Generator remains:\n• All Generators explode, lose {Tunable.K42P03.GeneratorRegression%}% progress and start regressing.\n\n• The Hex Totem is extinguished.",
+   "owner": "The First",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Poutine/T_UI_iconsPerks_HexHiveMind",
+   "tags": [
+    "info",
+    "regression",
+    "hex",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-scared-to-death",
+   "name": "Hex: Scared to Death",
+   "role": "killer",
+   "desc": "After you hook {Tunable.K43P01.UniqueSurvivorsToHook} different Survivors, a Dull Totem ignites.\n\nWhile chasing a Survivor, whenever you basic-break a Pallet, Survivors within {Tunable.K43P01.DistanceToSurvivors}m:\n• Scream.\n\n• Gain {Tunable.K43P01.HinderedValue}% {Keyword.Hindered} for {Tunable.K43P01.HinderedDuration}s.",
+   "owner": "The Slasher",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Sushi/T_UI_iconsPerks_ScaredToDeath",
+   "tags": [
+    "chase",
+    "hex",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "silent-shadow",
+   "name": "Silent Shadow",
+   "role": "killer",
+   "desc": "Whenever you hook a Survivor, you gain {Keyword.Undetectable} for {Tunable.K43P02.StartTrialUndetectableDuration}s.\n\nWhen all Generators are completed, you gain {Keyword.Undetectable}.",
+   "owner": "The Slasher",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Sushi/T_UI_iconsPerks_SilentShadow",
+   "tags": [
+    "endgame",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "rampage",
+   "name": "Rampage",
+   "role": "killer",
+   "desc": "Whenever you basic-break a Pallet or Breakable Wall, you earn {Tunable.K43P03.TokensGained} Token, up to {Tunable.K43P03.TokensMaximum}.\n\nWhenever you are blinded or Pallet-stunned, for the next {Tunable.K43P03.HasteDuration}s you gain {Tunable.K43P03.HasteValue}% {Keyword.Haste} for each Token. Cooldown: {Tunable.K43P03.Cooldown}.",
+   "owner": "The Slasher",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Sushi/T_UI_iconsPerks_Rampage",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "celestial-witness",
+   "name": "Celestial Witness",
+   "role": "killer",
+   "desc": "Every {Tunable.K044P01.Timer}s, if the Obsession is at least {Tunable.K044P01.Distance}m away from you, you see their Aura for {Tunable.K044P01.AuraDuration}s. Otherwise, the farthest Survivor becomes the Obsession.",
+   "owner": "The Judgment",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Udon/T_UI_iconsPerks_CelestialWitness",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hex-under-your-thumb",
+   "name": "Hex: Under Your Thumb",
+   "role": "killer",
+   "desc": "The first time a Survivor gains a Hook State, a Dull Totem ignites.\n\nWhenever a running Survivor gains {Keyword.Haste} within {Tunable.K044P02.HasteRange}m of you, you are alerted.\n\nRunning Survivors cannot gain more than {Tunable.K044P02.HasteCap}% {Keyword.Haste} at a time.",
+   "owner": "The Judgment",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Udon/T_UI_iconsPerks_HexUnderYourThumb",
+   "tags": [
+    "chase",
+    "hex",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "lay-waste",
+   "name": "Lay Waste",
+   "role": "killer",
+   "desc": "Whenever you damage a Generator, for each Charge it has, it regresses {Tunable.K044P03.FasterRegression}% faster. Cooldown: {Tunable.K044P03.Cooldown}s.",
+   "owner": "The Judgment",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Udon/T_UI_iconsPerks_LayWaste",
+   "tags": [
+    "regression"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "laughingstock",
+   "name": "Laughingstock",
+   "role": "killer",
+   "desc": "Survivors within {Tunable.K45P01.DistancetoGen}m of a completed Generator:\n• Gain {Keyword.Exhausted}.\n\n• Gain {Keyword.Oblivious}.\n\nWhen they leave this range, the effect ends after {Tunable.K45P01.Linger}s.\n\nYou see the Auras of completed Generators.",
+   "owner": "The Terrifier",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Waffle/T_UI_iconsPerks_Laughingstock",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "kill-spree",
+   "name": "Kill Spree",
+   "role": "killer",
+   "desc": "When all remaining Survivors have {Tunable.K45P02.HookStates} Hook States and all Generators are completed, you can kill Survivors.\n\nWhile killing a Survivor, both Exit Gate Switches are blocked. Whenever you finish killing a Survivor, this ends after {Tunable.K45P02.ExitBlockDuration}s.",
+   "owner": "The Terrifier",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Waffle/T_UI_iconsPerks_KillSpree",
+   "tags": [
+    "regression",
+    "endgame",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "funny-business",
+   "name": "Funny Business",
+   "role": "killer",
+   "desc": "Whenever you damage a Generator, you gain {Tunable.K45P03.FirstHasteValue}% {Keyword.Haste} for {Tunable.K45P03.FirstHasteDuration}s and one of the following occurs at random:\n• You retain your {Tunable.K45P03.RandomHasteValue}% {Keyword.Haste} for {Tunable.K45P03.RandomHasteDuration}s longer.\n\n• You get stunned for {Tunable.K45P03.RandomStunDuration}s.\n\n• The affected Generator is blocked for {Tunable.K45P03.RandomBlockDuration}s.\n\n• Confetti! But nothing happens.\n\nCooldown: {Tunable.K45P03.Cooldown}s.\n\nThe same effect cannot happen twice in a row.",
+   "owner": "The Terrifier",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Waffle/T_UI_iconsPerks_FunnyBusiness",
+   "tags": [
+    "chase",
+    "regression"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "leader",
+   "name": "Leader",
+   "role": "survivor",
+   "desc": "Within {Tunable.S01P02.Range}m of you, other Survivors:\n• Cleanse Totems {Tunable.S01P02.ActionSpeedModifier%}% faster.\n\n• Heal {Tunable.S01P02.ActionSpeedModifier%}% faster.\n\n• Open Exit Gates {Tunable.S01P02.ActionSpeedModifier%}% faster.\n\n• Sabotage Hooks {Tunable.S01P02.ActionSpeedModifier%}% faster.\n\n• Unhook Survivors {Tunable.S01P02.ActionSpeedModifier%}% faster.\n\n• Unlock Chests {Tunable.S01P02.ActionSpeedModifier%}% faster.\n\nAfter they leave your range, this ends after {Tunable.S01P02.LingerDuration}s.",
+   "owner": "Dwight Fairfield",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_leader",
+   "tags": [
+    "heal",
+    "anti-tunnel",
+    "totem",
+    "endgame"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "left-behind",
+   "name": "Left Behind",
+   "role": "survivor",
+   "desc": "When all other Survivors are dead, while within {Tunable.S08P01.HatchRevealDistance}m of the Hatch, you see its Aura.",
+   "owner": "William \"Bill\" Overbeck",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/L4D/iconPerks_leftBehind",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "lightweight",
+   "name": "Lightweight",
+   "role": "survivor",
+   "desc": "Your Scratch Marks disappear {Tunable.SG_Lightweight.ScratchmarksTimeReduction}s faster and appear more spread out.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_lightweight",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "mindbreaker",
+   "name": "Mindbreaker",
+   "role": "killer",
+   "desc": "While Survivors are repairing a Generator:\n• They gain {Keyword.Blindness}.\n\n• They gain {Keyword.Exhausted}.\n\nWhen they stop repairing a Generator, this ends after {Tunable.K17P03.LingerDuration}s.",
+   "owner": "The Demogorgon",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Qatar/iconPerks_mindBreaker",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "monitor-abuse",
+   "name": "Monitor & Abuse",
+   "role": "killer",
+   "desc": "While chasing a Survivor, your Terror Radius is {Tunable.K07P02.TerrorRadiusIncrease%}% bigger.\n\nWhile not chasing a Survivor, your Terror Radius is {Tunable.K07P02.TerrorRadiusDecrease%}% smaller.",
+   "owner": "The Doctor",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC4/iconPerks_monitorAndAbuse",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "scourge-hook-monstrous-shrine",
+   "name": "Scourge Hook: Monstrous Shrine",
+   "role": "killer",
+   "desc": "When the Trial starts:\n• 4 random Hooks become Scourge Hooks.\n\n• The Basement Hooks become Scourge Hooks.\n\nWhile you are at least {Tunable.KG_Monstrous_Shrine.Range}m away from a Survivor on a Scourge Hook, any Generator that isn't being repaired regresses at {Tunable.KG_Monstrous_Shrine.GeneratorRegression}% speed.\n\nWhen the Survivor is no longer hooked this effect ends in {Tunable.KG_Monstrous_Shrine.LingerDuration}s.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_monstrousShrine",
+   "tags": [
+    "regression",
+    "scourge",
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "nemesis",
+   "name": "Nemesis",
+   "role": "killer",
+   "desc": "Whenever a Survivor blinds you, Locker-stuns or Pallet-stuns you, they become the Obsession.\n\nWhenever a Survivor becomes the Obsession:\n• They gain {Keyword.Oblivious} for {Tunable.K18P03.ObliviousDuration}s.\n\n• You see their Aura for {Tunable.K18P03.AuraRevealDuration}s.",
+   "owner": "The Oni",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Sweden/iconPerks_nemesis",
+   "tags": [
+    "chase",
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "no-one-left-behind",
+   "name": "No One Left Behind",
+   "role": "survivor",
+   "desc": "When all Generators are completed:\n• You heal other Survivors {Tunable.SG_No_One_Left_Behind.ActionSpeed%}% faster.\n\n• You unhook other Survivors {Tunable.SG_No_One_Left_Behind.ActionSpeed%}% faster.\n\n• Whenever you unhook a Survivor, they gain {Tunable.SG_No_One_Left_Behind.IncreasedHaste%}% more {Keyword.Haste}.\n\n• You see the Auras of other Survivors.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_noOneLeftBehind",
+   "tags": [
+    "chase",
+    "heal",
+    "info",
+    "gen",
+    "anti-tunnel",
+    "endgame"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "no-mither",
+   "name": "No Mither",
+   "role": "survivor",
+   "desc": "When the trial starts, you become injured, then:\n• You gain {Keyword.Broken}.\n\n• Your Grunts of Pain are {Tunable.S10P03.InjuredVoiceLevelReduction%}% quieter.\n\n• You leave no Pools of Blood.\n\n• You recover {Tunable.S10P03.ExtraRecover%}% faster.\n\n• You can fully recover.",
+   "owner": "David King",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC5/iconPerks_NoMither",
+   "tags": [
+    "anti-slug"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "object-of-obsession",
+   "name": "Object of Obsession",
+   "role": "survivor",
+   "desc": "While you are the Obsession, every {Tunable.S06P03.RevealTimeIntervals}s, the Killer sees your Aura for {Tunable.S06P03.AuraRevealDuration}s.\n\nWhile the Killer sees your Aura:\n• You see their Aura.\n\n• You bless and cleanse Totems {Tunable.S06P03.ActionSpeedBonus%}% faster.\n\n• You heal {Tunable.S06P03.ActionSpeedBonus%}% faster.\n\n• You repair {Tunable.S06P03.ActionSpeedBonus%}% faster.\n\nWhen the trial starts, you are more likely to be the Obsession.",
+   "owner": "Laurie Strode",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC2/iconPerks_objectOfObsession",
+   "tags": [
+    "heal",
+    "info",
+    "gen",
+    "totem"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "open-handed",
+   "name": "Open-Handed",
+   "role": "survivor",
+   "desc": "All Survivors see Auras that have a range from {Tunable.S07P01.AuraIncreaseDistance}m farther.",
+   "owner": "Ace Visconti",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC3/iconPerks_openHanded",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "overwhelming-presence",
+   "name": "Overwhelming Presence",
+   "role": "killer",
+   "desc": "Whenever a Survivor uses an item within {Tunable.K07P01.DistanceToSurvivorDistance}m of you, they gain {Keyword.Exhausted} for {Tunable.K07P01.ExhaustionDuration}s.\n\nWhenever a Survivor within {Tunable.K07P01.DistanceToSurvivorDistance}m of you gains {Keyword.Exhausted}, you see the closest {Keyword.Exhausted} Survivor's Aura for {Tunable.K07P01.AuraRevealDuration}s. Cooldown: {Tunable.K07P01.Cooldown}s.",
+   "owner": "The Doctor",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC4/iconPerks_overwhelmingPresence",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "pharmacy",
+   "name": "Pharmacy",
+   "role": "survivor",
+   "desc": "Whenever you unlock a Chest, it will contain a rare Med-Kit.\n\nYou unlock and rummage Chests {Tunable.S11P02.SearchSpeeds%}% faster.\n\nYou can rummage each Chest 1 time.\n\nThe range at which the Killer hears you unlocking Chests is {Tunable.S11P02.NoiseReductionDistance}m shorter.",
+   "owner": "Quentin Smith",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/England/iconPerks_pharmacy",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "play-with-your-food",
+   "name": "Play With Your Food",
+   "role": "killer",
+   "desc": "Whenever you stop chasing the Obsession, you earn {Tunable.K06P03.TokensGained} Token, up to {Tunable.K06P03.MaxTokens}. Cooldown: {Tunable.K06P03.ChargeGainedCooldown}s.\n\nFor each Token, gain {Tunable.K06P03.Haste%}% {Keyword.Haste}.\n\nWhenever you attack, lose {Tunable.K06P03.TokensLostOnAction} Token.",
+   "owner": "The Shape",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC2/iconPerks_playWithYourFood",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "plunderer-s-instinct",
+   "name": "Plunderer's Instinct",
+   "role": "survivor",
+   "desc": "You see the Aura of Chests and items.\n\nYou unlock Chests {Tunable.SG_Plunderers_Instinct.ActionSpeed%}% faster.\n\nWhenever you unlock a Chest you are {Tunable.SG_Plunderers_Instinct.ModifyChestRarity}% more likely to find an Item of higher rarity.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_plunderersInstinct",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "poised",
+   "name": "Poised",
+   "role": "survivor",
+   "desc": "The first time you start repairing each Generator, you see the Killer's Aura for {Tunable.S16P02.AuraRevealDuration}s.\n\nWhenever a Generator is completed, you leave no Scratch Marks for {Tunable.S16P02.StealthDuration}s.",
+   "owner": "Jane Romero",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Mali/iconPerks_poised",
+   "tags": [
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "predator",
+   "name": "Predator",
+   "role": "killer",
+   "desc": "When you stop chasing a Survivor, you see their Aura for {Tunable.K02P01.AuraRevealDuration}s. Cooldown: {Tunable.K02P01.Cooldown}s.",
+   "owner": "The Wraith",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_predator",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "premonition",
+   "name": "Premonition",
+   "role": "survivor",
+   "desc": "While not chased by the Killer, whenever you look in the Killer’s direction within {Tunable.SG_Premonition.ActivationRange}m:\n• You are notified.\n\n• You see the Killer's Aura for {Tunable.SG_Premonition.KillerAuraRevealDuration}s.\n\nCooldown: {Tunable.SG_Premonition.Cooldown}s.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_premonition",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "quick-quiet",
+   "name": "Quick & Quiet",
+   "role": "survivor",
+   "desc": "You hide in Lockers and vault silently. The Killer is not alerted. Cooldown: {Tunable.S02P01.Cooldown}s.",
+   "owner": "Meg Thomas",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_quickAndQuiet",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "rancor",
+   "name": "Rancor",
+   "role": "killer",
+   "desc": "Whenever a Generator is completed:\n• You are alerted to the position of all Survivors for {Tunable.K13P03.SurvivorRevealDuration}s.\n\n• The Obsession sees your Aura for {Tunable.K13P03.KillerRevealDuration}s.\n\nWhen all Generators are completed:\n• The Obsession gains {Keyword.Exposed}.\n\n• You can Kill the Obsession.",
+   "owner": "The Spirit",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Haiti/iconPerks_hatred",
+   "tags": [
+    "info",
+    "lethal",
+    "endgame"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "red-herring",
+   "name": "Red Herring",
+   "role": "survivor",
+   "desc": "After you repair a Generator for at least {Tunable.S21P02.TimeToActivate}s, you see its Aura.\n\nWhen you hide in a Locker, the Killer is alerted to the Generator. Cooldown: {Tunable.S21P02.Cooldown}s.",
+   "owner": "Zarina Kassir",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ukraine/iconPerks_redHerring",
+   "tags": [
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "remember-me",
+   "name": "Remember Me",
+   "role": "killer",
+   "desc": "Whenever the Obsession takes damage, you earn 1 Token, up to {Tunable.K10P02.MaximumTokens}.\n\nFor each Token, Survivors who are not the Obsession open Exit Gates {Tunable.K10P02.ActionSpeedPenalty%}% slower.",
+   "owner": "The Nightmare",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/England/iconPerks_rememberMe",
+   "tags": [
+    "endgame"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "repressed-alliance",
+   "name": "Repressed Alliance",
+   "role": "survivor",
+   "desc": "After repairing Generators for {Tunable.S22P03.RepairTimeNeeded}s, while repairing a Generator alone, use {Input.ActivatableButton1} to block that generator for {Tunable.S22P03.GeneratorBlockDuration}s.",
+   "owner": "Cheryl Mason",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Wales/iconPerks_repressedAlliance",
+   "tags": [
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "appraisal",
+   "name": "Appraisal",
+   "role": "survivor",
+   "desc": "When the trial starts, you earn {Tunable.S24P01.StartingTokens} Tokens.\n\nSpend {Tunable.S24P01.TokensPerRummage} Token to rummage an empty Chest, up to {Tunable.S24P01.MaxRummagesPerChest} times per Chest.\n\nYou rummage Chests {Tunable.S24P01.ChestSearchSpeedBonus%}% faster.",
+   "owner": "Élodie Rakoto",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Aurora/iconPerks_appraisal",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "deception",
+   "name": "Deception",
+   "role": "survivor",
+   "desc": "Whenever you attempt to fast-enter a Locker:\n• You do not enter the Locker.\n\n• The Killer is alerted.\n\n• You leave no Pools of Blood for {Tunable.S24P02.NoScratchMarksDuration}s.\n\n• You leave no Scratch Marks for {Tunable.S24P02.NoScratchMarksDuration}s.\n\nCooldown: {Tunable.S24P02.Cooldown}s.",
+   "owner": "Élodie Rakoto",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Aurora/iconPerks_deception",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "power-struggle",
+   "name": "Power Struggle",
+   "role": "survivor",
+   "desc": "While carried by the Killer, while you have at least {Tunable.S24P03.WiggleRequired%}% wiggle and next to an Upright Pallet, you can drop it to stun the Killer.\n\nWhile downed, you see the Auras of Upright Pallets.",
+   "owner": "Élodie Rakoto",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Aurora/iconPerks_powerStruggle",
+   "tags": [
+    "chase",
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "fast-track",
+   "name": "Fast Track",
+   "role": "survivor",
+   "desc": "Whenever you unhook another Survivor, you earn {Tunable.S25P01.TokensPerHook} Token, up to {Tunable.S25P01.MaxTokens}.\n\nWhile repairing, whenever you hit a great basic Skill Check, spend all Tokens. For each Token spent, the Generator gains {Tunable.S25P01.BonusPerToken%}% permanent progress.",
+   "owner": "Lee Yun-jin",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Comet/iconPerks_FastTrack",
+   "tags": [
+    "gen",
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "smash-hit",
+   "name": "Smash Hit",
+   "role": "survivor",
+   "desc": "Whenever you Pallet-stun the Killer:\n• You gain {Tunable.S25P02.Haste%}% {Keyword.Haste} for {Tunable.S25P02.HasteDuration}s.\n\n• You gain {Keyword.Exhausted} for {Tunable.S25P02.ExhaustedDuration}s.",
+   "owner": "Lee Yun-jin",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Comet/iconPerks_SmashHit",
+   "tags": [
+    "exhaust",
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "self-preservation",
+   "name": "Self-Preservation",
+   "role": "survivor",
+   "desc": "Whenever another Survivor is hooked, you gain {Keyword.Elusive} for {Tunable.S25P03.Duration}s.",
+   "owner": "Lee Yun-jin",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Comet/iconPerks_Self-Preservation",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "counterforce",
+   "name": "Counterforce",
+   "role": "survivor",
+   "desc": "When the trial starts, you earn {Tunable.S26P01.StartingTokens} Token.\n\nWhenever you cleanse a Totem, earn {Tunable.S26P01.TokensPerCleanse} Token, then, you see the Aura of the farthest Totem for {Tunable.S26P01.AuraRevealDuration}s.\n\nFor each Token, you cleanse Totems {Tunable.S26P01.StackableCleanseSpeed%}% faster.",
+   "owner": "Jill Valentine",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclipse/iconPerks_Counterforce",
+   "tags": [
+    "info",
+    "totem"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "resurgence",
+   "name": "Resurgence",
+   "role": "survivor",
+   "desc": "Whenever you are unhooked, you gain {Tunable.S26P02.HealRegain%}% healing progress.",
+   "owner": "Jill Valentine",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclipse/iconPerks_Resurgence",
+   "tags": [
+    "heal",
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "bite-the-bullet",
+   "name": "Bite the Bullet",
+   "role": "survivor",
+   "desc": "While healing, you and the healed Survivor make no noises or Grunts of Pain. Whenever you miss a basic Skill Check:\n• You lose only {Tunable.S27P01.OverrideHealFailPenalty%}% progress.\n\n• The Killer is not alerted.",
+   "owner": "Leon S. Kennedy",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclipse/iconPerks_BiteTheBullet",
+   "tags": [
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "flashbang",
+   "name": "Flashbang",
+   "role": "survivor",
+   "desc": "After repairing {Tunable.S27P02.RequiredProgressToCraft%}% of Generators, while hiding in a Locker, use {Input.ActivatableButton1} to craft a Flashbang.\n\nWhen you use the Flashbang:\n• Everyone nearby looking at the detonation is blinded.\n\n• The Killer is alerted.",
+   "owner": "Leon S. Kennedy",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclipse/iconPerks_Flashbang",
+   "tags": [
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "rookie-spirit",
+   "name": "Rookie Spirit",
+   "role": "survivor",
+   "desc": "After you hit {Tunable.S27P03.SkillchecksRequiredAmount} basic repair Skill Checks, while a Generator is regressing, you see its Aura.",
+   "owner": "Leon S. Kennedy",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclipse/iconPerks_RookieSpirit",
+   "tags": [
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "clairvoyance",
+   "name": "Clairvoyance",
+   "role": "survivor",
+   "desc": "Whenever you bless or cleanse a Totem, while not holding an item, use {Input.UseItem} to, for up to {Tunable.S28P01.AuraRevealDuration}s and within {Tunable.S28P01.AuraRevealDistance}m:\n• See the Auras of Chests.\n\n• See the Auras of Exit Gate Switches.\n\n• See the Auras of Generators.\n\n• See the Aura of the Hatch.\n\n• See the Auras of Hooks.",
+   "owner": "Mikaela Reid",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Hubble/iconPerks_Clairvoyance",
+   "tags": [
+    "info",
+    "gen",
+    "totem",
+    "endgame"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "boon-shadow-step",
+   "name": "Boon: Shadow Step",
+   "role": "survivor",
+   "desc": "While next to a Totem, use {Input.ActivatableButton1} to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range:\n• Leave no Scratch Marks.\n\n• Their Auras cannot be seen by the Killer.\n\nWhen leaving the range, this ends after {Tunable.S28P03.LingerDuration}s.",
+   "owner": "Mikaela Reid",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Hubble/iconPerks_BoonShadowStep",
+   "tags": [
+    "info",
+    "totem"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "corrective-action",
+   "name": "Corrective Action",
+   "role": "survivor",
+   "desc": "When the trial starts, you earn {Tunable.S29P02.StartingTokens} Tokens, up to {Tunable.S29P02.MaxTokens}.\n\nWhenever you hit a great basic Skill Check, earn {Tunable.S29P02.TokensGainedPerGreat} Token.\n\nWhenever another Survivor misses a basic Skill Check, spend {Tunable.S29P02.TokensSpentPerMiss} Token:\n• The missed Skill Check becomes a good Skill Check.\n\n• You see that Survivor's Aura for {Tunable.S29P02.AuraRevealDuration}s.",
+   "owner": "Jonah Vasquez",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ion/T_iconPerks_CorrectiveAction",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "parental-guidance",
+   "name": "Parental Guidance",
+   "role": "survivor",
+   "desc": "Whenever you stun the Killer, for {Tunable.S30P01.StealthDuration}s:\n• You make no Grunts of Pain.\n\n• You leave no Pools of Blood.\n\n• You leave no Scratch Marks.",
+   "owner": "Yoichi Asakawa",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kepler/iconPerks_parentalGuidance",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "boon-dark-theory",
+   "name": "Boon: Dark Theory",
+   "role": "survivor",
+   "desc": "While next to a Totem, use {Input.ActivatableButton1} to bless it, creating a unique Boon Totem that combines all your Boons.\n\nSurvivors within the Boon's range gain {Tunable.S30P03.Haste%}% {Keyword.Haste}. When leaving the range, this ends after {Tunable.S30P03.LingerDuration}s.",
+   "owner": "Yoichi Asakawa",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Kepler/iconPerks_darkTheory",
+   "tags": [
+    "chase",
+    "totem"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "inner-focus",
+   "name": "Inner Focus",
+   "role": "survivor",
+   "desc": "Whenever the Killer damages another Survivor, you see the Killer's Aura for {Tunable.S31P01.AuraRevealDuration}s.\n\nYou see other Survivors' Scratch Marks.",
+   "owner": "Haddie Kaur",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Meteor/iconPerks_InnerFocus",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "residual-manifest",
+   "name": "Residual Manifest",
+   "role": "survivor",
+   "desc": "Whenever you blind the Killer, they gain {Keyword.Blindness} for {Tunable.S31P02.BlindnessDuration}s.\n\nYou can rummage Chests {Tunable.S31P02.MaxRummagePerChest} time. The first time you rummage a Chest, it will contain an uncommon Flashlight.",
+   "owner": "Haddie Kaur",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Meteor/iconPerks_ResidualManifest",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "overzealous",
+   "name": "Overzealous",
+   "role": "survivor",
+   "desc": "Whenever you bless or cleanse a Totem, until you take damage, you repair {Tunable.S31P03.ActionSpeedBonus%}% faster. If that Totem was a Hex Totem, the effect is doubled.",
+   "owner": "Haddie Kaur",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Meteor/iconPerks_Overzealous",
+   "tags": [
+    "gen",
+    "totem"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "reactive-healing",
+   "name": "Reactive Healing",
+   "role": "survivor",
+   "desc": "While injured, whenever another Survivor within {Tunable.S32P02.MaximumDistance}m of you takes damage, you gain {Tunable.S32P02.HealingProgressionIncrease%}% missing healing progress.",
+   "owner": "Ada Wong",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Orion/iconPerks_ReactiveHealing",
+   "tags": [
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "low-profile",
+   "name": "Low Profile",
+   "role": "survivor",
+   "desc": "When all other Survivors are downed or hooked, for {Tunable.S32P03.EffectDuration}s:\n• You make no Grunts of Pain.\n\n• You leave no Pools of Blood.\n\n• You leave no Scratch Marks.",
+   "owner": "Ada Wong",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Orion/iconPerks_LowProfile",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "better-than-new",
+   "name": "Better Than New",
+   "role": "survivor",
+   "desc": "Whenever you finish healing another Survivor, until they take damage:\n• They bless and cleanse Totems {Tunable.S33P01.ActionSpeedBonus%}% faster.\n\n• They heal {Tunable.S33P01.ActionSpeedBonus%}% faster.\n\n• They unlock Chests {Tunable.S33P01.ActionSpeedBonus%}% faster.",
+   "owner": "Rebecca Chambers",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Orion/iconPerks_BetterThanNew",
+   "tags": [
+    "heal",
+    "totem"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hyperfocus",
+   "name": "Hyperfocus",
+   "role": "survivor",
+   "desc": "Whenever you hit a great basic Skill Check, you earn {Tunable.S33P03.TokensPerGreat} Token, up to {Tunable.S33P03.MaxTokens}.\n\nFor each Token, basic Skill Checks:\n• Appear {Tunable.S33P03.SkillCheckBonusChance%}% more often.\n\n• Spin {Tunable.S33P03.SkillCheckSpeedIncrease%}% faster.\n\n• Whenever you hit a great, give {Tunable.S33P03.SkillCheckBonusPerToken%}% more progress.\n\nWhenever you miss a basic Skill Check, hit a good Skill Check, or stop healing or repairing, lose all Tokens.",
+   "owner": "Rebecca Chambers",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Orion/iconPerks_Hyperfocus",
+   "tags": [
+    "heal",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "potential-energy",
+   "name": "Potential Energy",
+   "role": "survivor",
+   "desc": "While repairing, use {Input.ActivatableButton2} to earn Tokens instead of progress, up to {Tunable.S34P01.MaxTokens} Tokens.\n\nWhile you have at least {Tunable.S34P01.TokensToActivate} Token, {Input.ActivatableButton2} to spend all Tokens and gain {Tunable.S34P01.ProgressPerToken%}% progress for each Token spent.\n\nWhenever you take damage, lose all Tokens.",
+   "owner": "Vittorio Toscano",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Quantum/iconPerks_PotentialEnergy",
+   "tags": [
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "fogwise",
+   "name": "Fogwise",
+   "role": "survivor",
+   "desc": "While repairing, whenever you hit a great basic Skill Check, you see the Killer's Aura for {Tunable.S34P02.AuraRevealDuration}s.",
+   "owner": "Vittorio Toscano",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Quantum/iconPerks_Fogwise",
+   "tags": [
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "quick-gambit",
+   "name": "Quick Gambit",
+   "role": "survivor",
+   "desc": "While chased by the Killer:\n• You see the Auras of other Survivors.\n\n• Other Survivors repair {Tunable.S34P03.RepairBoost%}% faster.\n\nWhenever you take damage, cooldown: {Tunable.S34P03.Cooldown}s.",
+   "owner": "Vittorio Toscano",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Quantum/iconPerks_VittoriosGambit",
+   "tags": [
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "cut-loose",
+   "name": "Cut Loose",
+   "role": "survivor",
+   "desc": "While chased by the Killer, whenever you medium or fast-vault:\n• For up to {Tunable.S35P01.StealthDuration}s, your medium and fast vaults are silent.\n\n• During that time, whenever you medium or fast-vault, the timer is reset.\n\nCooldown: {Tunable.S35P01.Cooldown}s.",
+   "owner": "Thalita Lyra",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Saturn/iconPerks_CutLoose",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "friendly-competition",
+   "name": "Friendly Competition",
+   "role": "survivor",
+   "desc": "Whenever you finish repairing a Generator with at least 1 other Survivor, Survivors who finished repairing it repair {Tunable.S35P02.ExtraRepairSpeed%}% faster for {Tunable.S35P02.BoostDuration}s.",
+   "owner": "Thalita Lyra",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Saturn/iconPerks_FriendlyCompetition",
+   "tags": [
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "teamwork-power-of-two",
+   "name": "Teamwork: Power of Two",
+   "role": "survivor",
+   "desc": "Whenever you finish healing another Survivor, while you stay within {Tunable.S35P03.RequiredDistance}m of each other, you both gain {Tunable.S35P03.Haste%}% {Keyword.Haste}. When either of you leaves the range, this ends after {Tunable.S35P03.LingerDuration}s.",
+   "owner": "Thalita Lyra",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Saturn/iconPerks_TeamworkPowerOfTwo",
+   "tags": [
+    "chase",
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "blood-rush",
+   "name": "Blood Rush",
+   "role": "survivor",
+   "desc": "Until all Generators are completed, whenever you are unhooked, for the next {Tunable.S36P02.EffectDuration}s, while {Keyword.Exhausted}, use {Input.ActivatableButton1} to lose {Keyword.Exhausted} instantly.\n\nThis is disabled by conspicuous actions.",
+   "owner": "Renato Lyra",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Saturn/iconPerks_BloodRush",
+   "tags": [
+    "exhaust",
+    "gen",
+    "anti-tunnel",
+    "endgame"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "teamwork-collective-stealth",
+   "name": "Teamwork: Collective Stealth",
+   "role": "survivor",
+   "desc": "Whenever another Survivor finishes healing you, while within {Tunable.S36P03.RequiredDistance}m of each other, you both leave no Scratch Marks. When either of you leaves the range, this ends after {Tunable.S36P03.LingerDuration}s.",
+   "owner": "Renato Lyra",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Saturn/iconPerks_TeamworkCollectiveStealth",
+   "tags": [
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "troubleshooter",
+   "name": "Troubleshooter",
+   "role": "survivor",
+   "desc": "While chased by the Killer:\n• You see the Aura of the Generator with the most progress.\n\n• Whenever you drop a Pallet, you see the Killer's Aura for {Tunable.S37P01.AuraRevealDuration}s.\n\nWhen the Killer stops chasing you, this ends after {Tunable.S37P01.LingeringDuration}s.",
+   "owner": "Gabriel Soma",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Umbra/IconPerks_troubleshooter",
+   "tags": [
+    "chase",
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "scavenger",
+   "name": "Scavenger",
+   "role": "survivor",
+   "desc": "While repairing and while your Toolbox is empty, whenever you hit a great basic Skill Check, you earn {Tunable.S37P03.TokensPerGreat} Token.\n\nWhen you have {Tunable.S37P03.MaxTokens} Tokens, spend them all:\n• Your Toolbox is recharged instantly.\n\n• You repair {Tunable.S37P03.RepairDebuff%}% slower for {Tunable.S37P03.RepairDebuffDuration}s.\n\nYou can rummage Chests {Tunable.S37P03.Rummages} time. The first time you rummage a Chest, it will contain an uncommon Toolbox.",
+   "owner": "Gabriel Soma",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Umbra/IconPerks_scavenger",
+   "tags": [
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "dramaturgy",
+   "name": "Dramaturgy",
+   "role": "survivor",
+   "desc": "While healthy and running, use {Input.ActivatableButton1}:\n• You gain {Tunable.S38P01.Haste%}% {Keyword.Haste} for {Tunable.S38P01.HasteDuration}s.\n\n• You gain {Keyword.Exhausted} for {Tunable.S38P01.ExhaustionDuration}s.\n\nThen, one happens at random:\n• You gain {Tunable.S38P01.Haste%}% {Keyword.Haste} for {Tunable.S38P01.HasteDuration}s.\n\n• You gain {Keyword.Exposed} for {Tunable.S38P01.ExposedDuration}s.\n\n• You gain a random rare item with random add-ons.\n\n• You scream, but nothing happens.\n\nThe same effect cannot happen twice in a row.",
+   "owner": "Nicolas Cage",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Venus/iconPerks_Dramaturgy",
+   "tags": [
+    "exhaust",
+    "chase",
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "scene-partner",
+   "name": "Scene Partner",
+   "role": "survivor",
+   "desc": "While you are within the Killer's Terror Radius, whenever you look at them:\n• Scream, then see the Killer's Aura for {Tunable.S38P02.AuraRevealDuration}s.\n\n• There is a {Tunable.S38P02.ChanceOfExtraScream%}% chance you will scream again. If you do, you see the Killer's Aura for {Tunable.S38P02.ExtraAuraRevealDuration}s more.\n\nCooldown: {Tunable.S38P02.Cooldown}s.",
+   "owner": "Nicolas Cage",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Venus/iconPerks_ScenePartner",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "plot-twist",
+   "name": "Plot Twist",
+   "role": "survivor",
+   "desc": "While injured, crouched and idle, use {Input.ActivatableButton2} to be downed silently.\n\nWhile downed this way, once per trial:\n• You make no Grunts of Pain.\n\n• You leave no Pools of Blood.\n\n• You recover {Tunable.S38P03.RecoverySpeedIncrease%}% faster.\n\n• You can fully recover.\n\nWhenever you recover this way:\n• You gain {Tunable.S38P03.Haste%}% {Keyword.Haste} for {Tunable.S38P03.HasteDuration}s.\n\n• You are healed instantly.\n\nWhen all Generators are completed, you can use this ability once again.",
+   "owner": "Nicolas Cage",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Venus/iconPerks_PlotTwist",
+   "tags": [
+    "chase",
+    "heal",
+    "gen",
+    "anti-slug",
+    "endgame"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "lucky-star",
+   "name": "Lucky Star",
+   "role": "survivor",
+   "desc": "While hiding in a Locker, you make no Grunts of Pain.\n\nWhenever you exit a Locker, for {Tunable.S39P01.EffectDuration}s:\n• You see the Aura of the closest Generator.\n\n• You see the Auras of other Survivors.\n\n• You make no Grunts of Pain.\n\n• You leave no Pools of Blood.\n\nCooldown: {Tunable.S39P01.Cooldown}s.",
+   "owner": "Ellen Ripley",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Wormhole/iconPerks_LuckyStar",
+   "tags": [
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "chemical-trap",
+   "name": "Chemical Trap",
+   "role": "survivor",
+   "desc": "After repairing {Tunable.S39P02.RequiredProgress%}% of Generators, while next to a Dropped Pallet, use {Input.ActivatableButton2} to trap it for {Tunable.S39P02.TrapDuration}s. All Survivors see that Pallet's Aura for that time.\n\nWhen the Killer breaks that Pallet, the trap explodes and they gain {Tunable.S39P02.Hinder%}% {Keyword.Hindered} for {Tunable.S39P02.HinderDuration}s.",
+   "owner": "Ellen Ripley",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Wormhole/iconPerks_ChemicalTrap",
+   "tags": [
+    "chase",
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "light-footed",
+   "name": "Light-footed",
+   "role": "survivor",
+   "desc": "While healthy and running, your footsteps are silent to the Killer.\n\nWhenever you do a fast-action, cooldown: {Tunable.S39P03.Cooldown}s.",
+   "owner": "Ellen Ripley",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Wormhole/iconPerks_LightFooted",
+   "tags": [
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "champion-of-light",
+   "name": "Champion of Light",
+   "role": "survivor",
+   "desc": "While you are using a Flashlight, you gain {Tunable.S40P01.Haste%}% {Keyword.Haste}.\n\nWhenever you blind the Killer, they gain {Tunable.S40P01.Hindered%}% {Keyword.Hindered} for {Tunable.S40P01.HinderedDuration}s. Cooldown: {Tunable.S40P01.Cooldown}s.",
+   "owner": "Alan Wake",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Zodiac/iconsPerks_ChampionOfLight",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "boon-illumination",
+   "name": "Boon: Illumination",
+   "role": "survivor",
+   "desc": "While next to a Totem, use {Input.ActivatableButton1} to bless it, creating a unique Boon Totem that combines all your Boons.\n\nSurvivors within the Boon's range:\n• See the Auras of Chests.\n\n• See the Auras of Generators.\n\nWhile you have a Boon Totem, you bless {Tunable.S40P02.ActionSpeed%}% faster.",
+   "owner": "Alan Wake",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Zodiac/iconsPerks_Illumination",
+   "tags": [
+    "info",
+    "gen",
+    "totem"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "deadline",
+   "name": "Deadline",
+   "role": "survivor",
+   "desc": "While injured, basic Skill Checks:\n• Are {Tunable.S40P03.ExtraSkillCheckChance%}% more likely to appear.\n\n• Appear in random places.\n\nWhenever you miss a basic Skill Check, you lose {Tunable.S40P03.FailureMitigation%}% less progress.",
+   "owner": "Alan Wake",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Zodiac/iconsPerks_Deadline",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "invocation-weaving-spiders",
+   "name": "Invocation: Weaving Spiders",
+   "role": "survivor",
+   "desc": "While in the Basement next to the circle, use {Input.ActivatableButton1} to invoke. While invoking, other Survivors see your Aura and can join your Invocation.\n\nWhen the Invocation is completed:\n• All Generators gain {Tunable.S41P01.GeneratorChargeReduction} permanent charges.\n\n• You become injured.\n\n• You gain {Keyword.Broken}.\n\nEach Invocation can only be completed once per trial.",
+   "owner": "Sable Ward",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Applepie/iconsPerks_InvocationWeavingSpiders",
+   "tags": [
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "strength-in-shadows",
+   "name": "Strength in Shadows",
+   "role": "survivor",
+   "desc": "While in the Basement:\n• You can heal yourself, but {Tunable.S41P02.SelfHealSpeed%}% slower.\n\n• Whenever you finish healing, you see the Killer's Aura for {Tunable.S41P02.AuraRevealDuration}s.",
+   "owner": "Sable Ward",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Applepie/iconsPerks_StrengthInShadows",
+   "tags": [
+    "heal",
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "wicked",
+   "name": "Wicked",
+   "role": "survivor",
+   "desc": "While in the Basement, you can unhook yourself.\n\nWhenever you are unhooked, you see the Killer's Aura for {Tunable.S41P03.AuraRevealDuration}s.",
+   "owner": "Sable Ward",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Applepie/iconsPerks_Wicked",
+   "tags": [
+    "info",
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "mirrored-illusion",
+   "name": "Mirrored Illusion",
+   "role": "survivor",
+   "desc": "After repairing {Tunable.S42P01.RequiredProgress%}% of Generators, while next to a Chest, Exit Gate Switch, Generator, or Totem, use {Input.ActivatableButton2} to create a static illusion for {Tunable.S42P01.HuskDuration}s.",
+   "owner": "Aestri Yazar",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Churros/iconPerks_MirroredIllusion",
+   "tags": [
+    "gen",
+    "totem",
+    "endgame"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "bardic-inspiration",
+   "name": "Bardic Inspiration",
+   "role": "survivor",
+   "desc": "While idle, use {Input.ActivatableButton1} to perform, empowering all Survivors within {Tunable.S42P02.PerformanceDistance}m for up to {Tunable.S42P02.PerformanceDuration}s. While you are performing, other Survivors will see your Aura. Roll a d20:\n• 1 | You scream, but nothing happens.\n\n• 2-10 | Basic Skill Checks give +{Tunable.S42P02.LowRollBonus%}% progress.\n\n• 11-19 | Basic Skill Checks give +{Tunable.S42P02.MidRollBonus%}% progress.\n\n• 20 | Basic Skill Checks give +{Tunable.S42P02.HighRollBonus%}% progress.\n\nIf you complete the performance, this effect ends after {Tunable.S42P02.EffectDuration}s. Cooldown: {Tunable.S42P02.Cooldown}s.",
+   "owner": "Aestri Yazar",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Churros/iconPerks_BardicInspiration",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "still-sight",
+   "name": "Still Sight",
+   "role": "survivor",
+   "desc": "After being idle for {Tunable.S42P03.RequiredActivationTime}s, within {Tunable.S42P03.RevealDistance}m, until you start moving:\n• You see the Killer's Aura.\n\n• You see the Auras of Chests.\n\n• You see the Auras of Generators.",
+   "owner": "Aestri Yazar",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Churros/iconPerks_StillSight",
+   "tags": [
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "finesse",
+   "name": "Finesse",
+   "role": "survivor",
+   "desc": "While healthy, you fast-vault {Tunable.S43P01.VaultSpeedIncrease%}% faster.\n\nWhenever you fast-vault, cooldown: {Tunable.S43P01.Cooldown}s.",
+   "owner": "Lara Croft",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Donut/iconPerks_Finesse",
+   "tags": [
+    "chase",
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "hardened",
+   "name": "Hardened",
+   "role": "survivor",
+   "desc": "When you have blessed or cleansed a Totem and unlocked a Chest, whenever you would scream, you see the Killer's Aura for {Tunable.S43P02.AuraRevealDuration}s instead.",
+   "owner": "Lara Croft",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Donut/iconPerks_Hardened",
+   "tags": [
+    "info",
+    "totem"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "specialist",
+   "name": "Specialist",
+   "role": "survivor",
+   "desc": "Whenever you rummage or unlock a Chest, you earn {Tunable.S43P03.TokensPerChest} Token, up to {Tunable.S43P03.MaxTokens}.\n\nWhile repairing a Generator, whenever you hit a great basic Skill Check, spend all Tokens. For each Token spent, the Generator gains {Tunable.S43P03.GenChargesRemoved%}% permanent progress.",
+   "owner": "Lara Croft",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Donut/iconPerks_Specialist",
+   "tags": [
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "eyes-of-belmont",
+   "name": "Eyes of Belmont",
+   "role": "survivor",
+   "desc": "Whenever a Generator is completed, you see the Killer's Aura for {Tunable.S44P01.AuraRevealDuration}s.\n\nWhenever you see the Killer's Aura for a duration, it is {Tunable.S44P01.AuraRevealBonusDuration}s longer.",
+   "owner": "Trevor Belmont",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclair/iconPerks_EyesOfBelmont",
+   "tags": [
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "exultation",
+   "name": "Exultation",
+   "role": "survivor",
+   "desc": "Whenever you Pallet-stun the Killer:\n• Your item rarity is upgraded to the next tier, if possible.\n\n• If the item was upgraded, it recharges {Tunable.S44P02.ItemRecharge%}% Charges.\n\nCooldown: {Tunable.S44P02.Cooldown}s.",
+   "owner": "Trevor Belmont",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclair/iconPerks_Exultation",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "moment-of-glory",
+   "name": "Moment of Glory",
+   "role": "survivor",
+   "desc": "After you rummage or unlock {Tunable.S44P03.ChestSearchRequired} Chest, while not {Keyword.Broken}, when you become injured, gain {Keyword.Broken}.\n\nAfter {Tunable.S44P03.TimeToHeal}s, if you are not downed, you are instantly healed.",
+   "owner": "Trevor Belmont",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Eclair/iconPerks_MomentOfGlory",
+   "tags": [
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "invocation-treacherous-crows",
+   "name": "Invocation: Treacherous Crows",
+   "role": "survivor",
+   "desc": "While in the Basement next to the circle, use {Input.ActivatableButton2} to invoke. While invoking, other Survivors see your Aura and can join your Invocation.\n\nWhen the Invocation is completed:\n• Whenever the Killer scares a Crow while a Survivor is in their Terror Radius, all Survivors see the Killer's Aura for {Tunable.S45P01.AuraRevealDuration}s.\n\n• You become injured.\n\n• You gain {Keyword.Broken}.\n\nEach Invocation can only be completed once per trial.",
+   "owner": "Taurie Cain",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Gelato/T_UI_iconsPerks_InvocationTreacherousCrows",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "clean-break",
+   "name": "Clean Break",
+   "role": "survivor",
+   "desc": "Whenever you finish healing another Survivor, while being healed by another Survivor, use {Input.ActivatableButton1} to gain {Keyword.Broken}.\n\nAfter {Tunable.S45P02.TimeOfHeal}s, if you are not downed, you are instantly healed.",
+   "owner": "Taurie Cain",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Gelato/T_UI_iconsPerks_CleanBreak",
+   "tags": [
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "shoulder-the-burden",
+   "name": "Shoulder the Burden",
+   "role": "survivor",
+   "desc": "Once per trial, if you have less than {Tunable.S45P03.MaxHooksToDeactivate} Hook States while you are next to a hooked Survivor, use {Input.ActivatableButton2} to unhook them:\n• They lose 1 Hook State.\n\n• You gain 1 Hook State.\n\n• You scream.\n\n• You become Injured.\n\n• You gain {Keyword.Broken} for {Tunable.S45P03.BrokenDuration}s.",
+   "owner": "Taurie Cain",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Gelato/T_UI_iconsPerks_ShoulderTheBurden",
+   "tags": [
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "do-no-harm",
+   "name": "Do No Harm",
+   "role": "survivor",
+   "desc": "While healing another Survivor, for each Hook State they have:\n• You heal {Tunable.S46P01.HealSpeedBonus%}% faster.\n\n• Great basic Skill Checks grant {Tunable.S46P01.GreatSkillCheckBonus%}% more progress.\n\n• Basic Skill Checks are {Tunable.S46P01.SkillCheckOdds%}% more likely to appear.",
+   "owner": "Orela Rose",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Jerky/T_UI_iconsPerks_DoNoHarm",
+   "tags": [
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "duty-of-care",
+   "name": "Duty of Care",
+   "role": "survivor",
+   "desc": "While healthy, whenever you take a protection hit, other Survivors within {Tunable.S46P02.MaxDistance}m gain {Tunable.S46P02.Haste%}% {Keyword.Haste} for {Tunable.S46P02.HasteDuration}s.",
+   "owner": "Orela Rose",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Jerky/T_UI_iconsPerks_DutyOfCare",
+   "tags": [
+    "chase",
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "rapid-response",
+   "name": "Rapid Response",
+   "role": "survivor",
+   "desc": "Whenever you fast-exit a Locker, you gain {Keyword.Exhausted} for {Tunable.S46P03.ExhaustionDuration}s.\n\nWhenever you gain {Keyword.Exhausted}, you see the Killer's Aura for {Tunable.S46P03.AuraRevealDuration}s.",
+   "owner": "Orela Rose",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Jerky/T_UI_iconsPerks_RapidResponse",
+   "tags": [
+    "exhaust",
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "apocalyptic-ingenuity",
+   "name": "Apocalyptic Ingenuity",
+   "role": "survivor",
+   "desc": "After you rummage or unlock {Tunable.S47P01.ChestsRequired} Chest, while next to a Broken Pallet, use {Input.ActivatableButton1} for {Tunable.S47P01.InteractionDuration}s to create a Fragile Pallet.\n\nWithin {Tunable.S47P01.BrokenPalletsRevealDistance}m, you see the Auras of Broken Pallets.",
+   "owner": "Rick Grimes",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Lasagna/T_UI_iconPerks_ApocalypticIngenuity",
+   "tags": [
+    "chase",
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "come-and-get-me",
+   "name": "Come and Get Me!",
+   "role": "survivor",
+   "desc": "Whenever you unhook a Survivor, while crouched and idle, use {Input.ActivatableButton1} to have injured and downed Survivors within {Tunable.S47P02.EffectDistance}m:\n• Make no Grunts of Pain for {Tunable.S47P02.EffectDuration}s.\n\n• Leave no Pools of Blood for {Tunable.S47P02.EffectDuration}s.\n\n• Leave no Scratch Marks for {Tunable.S47P02.EffectDuration}s.\n\nYou scream, then the Killer sees your Aura for {Tunable.S47P02.AuraRevealDuration}s.",
+   "owner": "Rick Grimes",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Lasagna/T_UI_iconPerks_ComeAndGetMe",
+   "tags": [
+    "info",
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "teamwork-toughen-up",
+   "name": "Teamwork: Toughen Up",
+   "role": "survivor",
+   "desc": "While injured, whenever another Survivor within {Tunable.S47P03.RequiredDistance}m of you blinds or Pallet-stuns the Killer, for {Tunable.S47P03.Duration}s:\n• You make no Grunts of Pain.\n\n• You leave no Pools of Blood.\n\n• You leave no Scratch Marks.",
+   "owner": "Rick Grimes",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Lasagna/T_UI_iconPerks_TeamworkThrowDown",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "conviction",
+   "name": "Conviction",
+   "role": "survivor",
+   "desc": "After you finish healing {Tunable.S48P01.RequiredHealthStates} other Survivor, while downed with at least {Tunable.S48P01.RecoverProgressNeeded%}% recovery, use {Input.ActivatableButton1} to recover instantly.\n\nYou gain {Keyword.Broken}, then, after {Tunable.S48P01.EffectDuration}s, you are downed instantly.",
+   "owner": "Michonne Grimes",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Lasagna/T_UI_iconPerks_Conviction",
+   "tags": [
+    "heal",
+    "anti-slug"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "last-stand",
+   "name": "Last Stand",
+   "role": "survivor",
+   "desc": "After hiding for {Tunable.S48P02.ActivationTime}s within the Killer's Terror Radius, when you fast-vault, once per trial, stun the Killer for {Tunable.S48P02.StunDuration}s if they are within {Tunable.S48P02.StunRange}m.",
+   "owner": "Michonne Grimes",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Lasagna/T_UI_iconPerks_LastStand",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "teamwork-throw-down",
+   "name": "Teamwork: Throw Down",
+   "role": "survivor",
+   "desc": "Whenever you blind or Pallet-stun the Killer, for {Tunable.S48P03.EffectDuration}s, other injured Survivors within {Tunable.S48P03.EffectDistance}m:\n• Gain {Keyword.Endurance}.\n\n• See the Killer's Aura.",
+   "owner": "Michonne Grimes",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Lasagna/T_UI_iconPerks_TeamworkToughenUp",
+   "tags": [
+    "chase",
+    "info",
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "road-life",
+   "name": "Road Life",
+   "role": "survivor",
+   "desc": "While injured and repairing a Generator:\n• Whenever you hit a great basic Skill Check, you earn {Tunable.S49P01.TokenPerSkillCheck} Token.\n\n• Whenever you miss a basic Skill Check, you lose {Tunable.S49P01.TokensLostOnSkillCheckFail} token.\n\nWhen you have {Tunable.S49P01.MaxTokens} Tokens, you can heal yourself. Spend all Tokens to heal yourself {Tunable.S49P01.HealingSpeedIncrease%}% faster. When you stop healing, this ends after {Tunable.S49P01.HealingLinger}s.",
+   "owner": "Vee Boonyasak",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Maple/T_UI_iconPerks_RoadLife",
+   "tags": [
+    "heal",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "one-two-three-four",
+   "name": "ONE-TWO-THREE-FOUR!",
+   "role": "survivor",
+   "desc": "While idle, use {Input.ActivatableButton2} to perform, empowering all Survivors within {Tunable.S49P02.PerformanceDistance}m for up to {Tunable.S49P02.PerformanceDuration}s. While you are performing, other Survivors will see your Aura. You get special Skill Checks during that time: while healing or repairing, basic Skill Checks are {Tunable.S49P02.SkillCheckIncrease%}% more likely to appear.\n\nIf you complete the performance, the effect ends after {Tunable.S49P02.EffectDuration}s. Cooldown: {Tunable.S49P02.Cooldown}s.",
+   "owner": "Vee Boonyasak",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Maple/T_UI_iconPerks_OneTwoThreeFour",
+   "tags": [
+    "heal",
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "ghost-notes",
+   "name": "Ghost Notes",
+   "role": "survivor",
+   "desc": "While you have {Keyword.Exhausted}, your Scratch Marks disappear {Tunable.S49P03.ScratchmarksTimeReduction%}% faster.\n\nYou lose {Keyword.Exhausted} {Tunable.S49P03.CooldownReduction%}% faster.",
+   "owner": "Vee Boonyasak",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Maple/T_UI_iconPerks_GhostNotes",
+   "tags": [
+    "exhaust"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "bada-bada-boom",
+   "name": "Bada Bada Boom",
+   "role": "survivor",
+   "desc": "After repairing {Tunable.S50P01.RequiredGeneratorProgress%}% of Generators, while next to a Window, use {Input.ActivatableButton2} to trap it for {Tunable.S50P01.TrapDuration}s. All Survivors see that Window's Aura for that time.\n\nWhen the Killer vaults that Window, the trap explodes and they gain {Tunable.S50P01.TrapHinder%}% {Keyword.Hindered} for {Tunable.S50P01.HinderDuration}s.",
+   "owner": "Dustin Henderson",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Poutine/T_UI_iconsPerks_BadaBadaBoom",
+   "tags": [
+    "chase",
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "change-of-plan",
+   "name": "Change of Plan",
+   "role": "survivor",
+   "desc": "When the trial starts, you earn {Tunable.S50P02.StartingTokens} Tokens.\n\nWhile hiding in a Locker and holding a non-event Toolbox, use {Input.ActivatableButton2} and spend 1 Token to transform your Toolbox and add-ons into a Med-Kit of the same rarity with {Tunable.S50P02.RecoveredCharges%}% Charges and random add-ons of the same rarity.",
+   "owner": "Dustin Henderson",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Poutine/T_UI_iconsPerks_ChangeOfPlan",
+   "tags": [
+    "anti-slug"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "teamwork-full-circuit",
+   "name": "Teamwork: Full Circuit",
+   "role": "survivor",
+   "desc": "For each other Survivor repairing a Generator with you, good basic Skill Check zones are {Tunable.S50P03.SuccessZoneIncreasePerSurvivor%}% bigger.\n\nWhile repairing with at least 1 other Survivor, you repair {Tunable.S50P03.RepairBonus%}% faster.",
+   "owner": "Dustin Henderson",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Poutine/T_UI_iconsPerks_TeamworkFullCircuit",
+   "tags": [
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "extrasensory-perception",
+   "name": "Extrasensory Perception",
+   "role": "survivor",
+   "desc": "After crouching for {Tunable.S51P01.CrouchActivationTime}s:\n• You see Auras in an expanding radius up to {Tunable.S51P01.MaxDistance}m.\n\n• You gain {Keyword.Elusive}.\n\n• You gain {Keyword.Oblivious}.\n\nWhen you stop crouching, or after {Tunable.S51P01.MaxActiveListeningUptime}s, cooldown: {Tunable.S51P01.Cooldown}s.",
+   "owner": "Eleven",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Poutine/T_UI_iconsPerks_ExtrasensoryPerception",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "we-see-you",
+   "name": "We See You",
+   "role": "survivor",
+   "desc": "Whenever the Killer sees your Aura, you earn {Tunable.S51P02.TokensPerReveal} Token. Cooldown: {Tunable.S51P02.CooldownBetweenTokens}s.\n\nWhen you have {Tunable.S51P02.MaxTokens} Tokens, spend them all. Then, all Survivors see the Killer's Aura for {Tunable.S51P02.AuraRevealDuration}s.",
+   "owner": "Eleven",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Poutine/T_UI_iconsPerks_WeSeeYou",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "teamwork-soft-spoken",
+   "name": "Teamwork: Soft-Spoken",
+   "role": "survivor",
+   "desc": "For each other Survivor repairing a Generator with you, the range of Generator repair noises is {Tunable.S51P03.NoiseReductionPerSurvivor%}% smaller.\n\nWhile repairing with at least 1 other Survivor, you repair {Tunable.S51P03.RepairBonus%}% faster.",
+   "owner": "Eleven",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Poutine/T_UI_iconsPerks_TeamworkSoftSpoken",
+   "tags": [
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "flow-state",
+   "name": "Flow State",
+   "role": "survivor",
+   "desc": "Whenever a Generator is completed, earn {Tunable.S52P01.TokensPerGenerator} Token, up to {Tunable.S52P01.MaxTokens}.\n\nFor each Token:\n• You bless and cleanse Totems {Tunable.S52P01.ActionSpeedBuff%}% faster.\n\n• You heal {Tunable.S52P01.ActionSpeedBuff%}% faster.\n\n• You unhook Survivors {Tunable.S52P01.ActionSpeedBuff%}% faster.",
+   "owner": "Kwon Tae-young",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Quiche/T_UI_iconsPerks_FlowState",
+   "tags": [
+    "heal",
+    "gen",
+    "anti-tunnel",
+    "totem"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "a-place-for-us",
+   "name": "A Place For Us",
+   "role": "survivor",
+   "desc": "While healing another Survivor, you both gain {Keyword.Elusive}.\n\nWhenever you finish healing the Obsession, you both gain {Keyword.Elusive} for {Tunable.S52P02.EffectDuration}s.\n\nWhen the trial starts, you are less likely to be the Obsession.",
+   "owner": "Kwon Tae-young",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Quiche/T_UI_iconsPerks_aPlaceForUs",
+   "tags": [
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "five-moves-ahead",
+   "name": "Five Moves Ahead",
+   "role": "survivor",
+   "desc": "While you are in the Killer's Terror Radius or chased by the Killer:\n• You see the Auras of the {Tunable.S52P03.PalletWindowAuraCount} closest Pallets.\n\n• After you drop a Pallet, you start moving {Tunable.S52P03.ActionSpeedBuff%}% earlier.\n\n• Whenever you drop a Pallet, cooldown: {Tunable.S52P03.Cooldown}s.",
+   "owner": "Kwon Tae-young",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Quiche/T_UI_iconsPerks_FiveMovesAhead",
+   "tags": [
+    "chase",
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "wide-open-throttle",
+   "name": "Wide Open Throttle",
+   "role": "survivor",
+   "desc": "Whenever you fast-vault a Pallet:\n• You gain {Tunable.S53P01.HasteValue}% {Keyword.Haste} for {Tunable.S53P01.HasteDuration}s.\n\n• The Pallet is reset, blocked for {Tunable.S53P01.PalletBlockDuration}s, and all Survivors see its Aura for that time.\n\nCooldown: {Tunable.S53P01.PalletBlockDuration}s.",
+   "owner": "Shane Wiigwaas",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Sushi/T_UI_iconsPerks_WideOpenThrottle",
+   "tags": [
+    "chase",
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "lend-a-hand",
+   "name": "Lend a Hand",
+   "role": "survivor",
+   "desc": "Whenever you bless or cleanse {Tunable.S53P02.TotemBlessCleanseRequirement} Totem, while healing another Survivor and only once per Survivor, use {Input.ActivatableButton2} to give them {Tunable.S53P02.PermanentHealingValue} permanent healing charges.",
+   "owner": "Shane Wiigwaas",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Sushi/T_UI_iconsPerks_LendaHand",
+   "tags": [
+    "heal",
+    "totem"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "cross-examination",
+   "name": "Cross-Examination",
+   "role": "survivor",
+   "desc": "While in the Killer's Terror Radius and not being chased by the Killer, they leave Light Marks that last for {Tunable.S53P03.TrailLifetime}s that you can see. While on the Killer's Light Marks, you gain {Keyword.Elusive}. This ends after {Tunable.S53P03.StatusLinger}s.",
+   "owner": "Shane Wiigwaas",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Sushi/T_UI_iconsPerks_CrossExamination",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "fruits-of-your-labor",
+   "name": "Fruits of Your Labor",
+   "role": "survivor",
+   "desc": "Whenever a Generator is completed, you earn {Tunable.S054P01.TokensGained} Token.\n\nWhenever you finish repairing a Generator, for each Token:\n• You gain {Tunable.S054P01.HasteValue}% {Keyword.Haste} for {Tunable.S054P01.HasteDuration}s.\n\n• You gain {Tunable.S054P01.HealProgress%}% healing progress.",
+   "owner": "Aurora Stardotter",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Udon/T_UI_iconsPerks_FruitsOfYourLabor",
+   "tags": [
+    "chase",
+    "heal",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "salvation-s-cry",
+   "name": "Salvation's Cry",
+   "role": "survivor",
+   "desc": "Whenever the Killer starts chasing you:\n• You see the Auras of other Survivors for {Tunable.S054P02.SurvivorAuraDuration}s.\n\n• Survivors not being chased see your Aura for {Tunable.S054P02.OtherSurvivorAuraDuration}s.\n\n• Survivors not being chased see the Killer's Aura for {Tunable.S054P02.OtherSurvivorAuraDuration}s.",
+   "owner": "Aurora Stardotter",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Udon/T_UI_iconsPerks_SalvationsCry",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "boon-steadfast",
+   "name": "Boon: Steadfast",
+   "role": "survivor",
+   "desc": "While next to a Totem, use {Input.ActivatableButton1} to bless it, creating a unique Boon Totem that combines all your Boons.\n\nGenerators within the Boon's range:\n• Regress {Tunable.S054P03.RegressionModifier}% slower.\n\n• Survivors repair them {Tunable.S054P03.RepairSpeedModifier}% faster.\n\nSurvivors within the Boon's range see the Auras of affected Generators.",
+   "owner": "Aurora Stardotter",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Udon/T_UI_iconsPerks_BoonSteadfast",
+   "tags": [
+    "info",
+    "gen",
+    "totem"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "valkyrie-s-rage",
+   "name": "Valkyrie's Rage",
+   "role": "survivor",
+   "desc": "After being chased for {Tunable.S55P01.Duration}s, the next time you Pallet-stun the Killer, they are stunned for {Tunable.S55P01.StunModifier}% longer.",
+   "owner": "Sienna Shaw",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Waffle/T_UI_iconsPerks_ValkyriesRage",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "shared-trauma",
+   "name": "Shared Trauma",
+   "role": "survivor",
+   "desc": "Whenever you take a protection hit, all Survivors within {Tunable.S55P02.Distance}m recover from {Keyword.Exhausted} while running for {Tunable.S55P02.MotivatedDuration}s.\n\nWithin {Tunable.S55P02.ExhaustedAuraDistance}m, you see the Auras of {Keyword.Exhausted} Survivors.",
+   "owner": "Sienna Shaw",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Waffle/T_UI_iconsPerks_SharedTrauma",
+   "tags": [
+    "exhaust",
+    "info",
+    "anti-slug"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "best-gift-ever",
+   "name": "Best Gift Ever",
+   "role": "survivor",
+   "desc": "At the start of the trial, you earn {Tunable.S55P03.StartTokens} Tokens.\n\nThe first time you drop an Item of each type, spend 1 Token, then the dropped item is consumed. Then, based on the item's type:\n• Flashlight: Whenever you stun the Killer, they are also blinded for {Tunable.S55P03.FlashlightModifierDuration}s.\n\n• Fog Vial: Whenever you fast-vault, for {Tunable.S55P03.FogVialModifierDuration}s, your Scratch Marks disappear {Tunable.S55P03.ScratchMarksModifier}% faster.\n\n• Key: You gain +{Tunable.S55P03.KeyModifierRummage} rummage on each chest.\n\n• Map: Auras you see for a duration last +{Tunable.S55P03.MapModifierDuration}s.\n\n• Medkit: While healing another Survivor, you also gain healing progress at {Tunable.S55P03.MedkitModifierRatio}% speed.\n\n• Toolbox: You see the Auras of the {Tunable.S55P03.ToolboxModifierAura} Generators closest to each other.",
+   "owner": "Sienna Shaw",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Waffle/T_UI_iconsPerks_BestGiftEver",
+   "tags": [
+    "chase",
+    "heal",
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "saboteur",
+   "name": "Saboteur",
+   "role": "survivor",
+   "desc": "Within {Tunable.S04P03.RevealHookDistance}m of where another Survivor was picked-up by the Killer and is being carried, you see the Auras of Hooks and Scourge Hooks.\n\nYou can sabotage Hooks. Cooldown: {Tunable.S04P03.Cooldown}s.",
+   "owner": "Jake Park",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_saboteur",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "shadowborn",
+   "name": "Shadowborn",
+   "role": "killer",
+   "desc": "Whenever you are blinded, gain {Tunable.K02P03.Haste%}% {Keyword.Haste} for {Tunable.K02P03.Duration}s.",
+   "owner": "The Wraith",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_shadowborn",
+   "tags": [
+    "chase"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "slippery-meat",
+   "name": "Slippery Meat",
+   "role": "survivor",
+   "desc": "Other Survivors unhook you {Tunable.SG_Slippery_Meat.UnhookSpeedModifier}% faster.\n\nWhenever you are unhooked, you gain {Tunable.SG_Slippery_Meat.UnhookHasteBonus}% more Haste.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_slipperyMeat",
+   "tags": [
+    "chase",
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "sole-survivor",
+   "name": "Sole Survivor",
+   "role": "survivor",
+   "desc": "Whenever you are hooked or complete a Generator, you earn {Tunable.S06P01.UnhookSurvivorToken} Token, up to {Tunable.S06P01.MaxTokens}.\n\nFor each Token, other Survivors open Exit Gates {Tunable.S06P01.ExitGateSpeedPerToken}% faster.\n\nWhen you are the last Survivor, if you have at least {Tunable.S06P01.TokenAmountTreshold} Tokens:\n• You can unlock the Hatch.\n\n• For each Token, the Killer cannot see your Aura for {Tunable.S06P01.AuraBlockingDurationPerToken}s.",
+   "owner": "Laurie Strode",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC2/iconPerks_soleSurvivor",
+   "tags": [
+    "info",
+    "gen",
+    "anti-tunnel",
+    "endgame"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "solidarity",
+   "name": "Solidarity",
+   "role": "survivor",
+   "desc": "While injured and healing another Survivor, you also gain healing progress at {Tunable.S16P01.HealRatio}% speed.",
+   "owner": "Jane Romero",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Mali/iconPerks_solidarity",
+   "tags": [
+    "heal"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "soul-guard",
+   "name": "Soul Guard",
+   "role": "survivor",
+   "desc": "While hexed, you can fully recover.\n\nWhenever you fully recover, you gain {Keyword.Endurance} for {Tunable.S22P01.EnduranceDuration}s. Cooldown: {Tunable.S22P01.Cooldown}s.",
+   "owner": "Cheryl Mason",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Wales/iconPerks_soulGuard",
+   "tags": [
+    "anti-tunnel",
+    "anti-slug"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "spies-from-the-shadows",
+   "name": "Spies from the Shadows",
+   "role": "killer",
+   "desc": "Whenever a Survivor scares a Crow within {Tunable.KG_Spies_From_The_Shadows.NotificationRange}m of you, you are alerted. Cooldown: {Tunable.KG_Spies_From_The_Shadows.Cooldown}s.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_spiesFromTheShadows",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "stake-out",
+   "name": "Stake Out",
+   "role": "survivor",
+   "desc": "After hiding for {Tunable.S12P03.TokenChargeTime}s within {Tunable.S12P03.TokenChargeRange}m of the Killer, while in their Terror Radius, you earn {Tunable.S12P03.TokensGained} Token, up to {Tunable.S12P03.MaxTokens}.\n\nWhile you have at least {Tunable.S12P03.MinimumTokensRequired} Token, basic Skill Checks are replaced by special Skill Checks. Special Skill Checks grant +{Tunable.S12P03.AdditionalProgressGained}% more progress.\n\nWhenever you hit or miss a special Skill Check, spend {Tunable.S12P03.TokensSpent} Token.",
+   "owner": "Detective Tapp",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Finland/iconPerks_stakeOut",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "streetwise",
+   "name": "Streetwise",
+   "role": "survivor",
+   "desc": "The first time you deplete an item's Charges, you see the Killer's Aura for {Tunable.S05P03.AuraRevealDuration}s.\n\nWhenever you loot an item from a Chest, it has {Tunable.S05P03.BonusMaxChargePercentages%}% more Charges.",
+   "owner": "Nea Karlsson",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_streetwise",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "stridor",
+   "name": "Stridor",
+   "role": "killer",
+   "desc": "Survivors' breathing noises are {Tunable.K04P01.HealthySoundIncrease%}% louder and their Grunts of Pain are {Tunable.K04P01.InjuredSoundIncrease%}% louder.",
+   "owner": "The Nurse",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_stridor",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "surveillance",
+   "name": "Surveillance",
+   "role": "killer",
+   "desc": "You see the Auras of regressing Generators.\n\nWhenever a Generator stops regressing, you see its Aura for {Tunable.K11P02.RevealTime}s.\n\nGenerator repair noises can be heard from {Tunable.K11P02.NoiseRangeIncreaseDistance}m farther away.",
+   "owner": "The Pig",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Finland/iconPerks_surveillance",
+   "tags": [
+    "info",
+    "regression"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "technician",
+   "name": "Technician",
+   "role": "survivor",
+   "desc": "While repairing a Generator:\n• The range of Generator repair noises is {Tunable.S09P01.RepairNoiseDistanceReduction}m shorter.\n\n• Whenever you miss a basic Skill Check, the Generator does not explode, but loses {Tunable.S09P01.ExtraProgressLost%}% more progress.",
+   "owner": "Feng Min",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC4/iconPerks_technician",
+   "tags": [
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "tenacity",
+   "name": "Tenacity",
+   "role": "survivor",
+   "desc": "While downed:\n• You gain {Tunable.S12P01.Haste%}% {Keyword.Haste}.\n\n• You can crawl and recover at the same time.\n\n• Your Grunts of Pain are {Tunable.S12P01.DyingVoiceLevelReduction%}% quieter.\n\n• The Killer cannot see your Aura.",
+   "owner": "Detective Tapp",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Finland/iconPerks_tenacity",
+   "tags": [
+    "chase",
+    "info",
+    "anti-slug"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "territorial-imperative",
+   "name": "Territorial Imperative",
+   "role": "killer",
+   "desc": "Whenever a Survivor enters the Basement while you are {Tunable.K08P02.MinimumDistance}m away from it, you see their Aura for {Tunable.K08P02.RevealTime}s. Cooldown: {Tunable.K08P02.Cooldown}s.",
+   "owner": "The Huntress",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC5/iconPerks_TerritorialImperative",
+   "tags": [
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "thanatophobia",
+   "name": "Thanatophobia",
+   "role": "killer",
+   "desc": "For each injured, downed, or hooked Survivor, all Survivors:\n• Cleanse Totems {Tunable.K04P02.ActionSpeedPenaltyPerSurvivor%}% slower.\n\n• Repair {Tunable.K04P02.ActionSpeedPenaltyPerSurvivor%}% slower.\n\n• Sabotage Hooks {Tunable.K04P02.ActionSpeedPenaltyPerSurvivor%}% slower.\n\nWhile 4 Survivors are either injured, downed or hooked, all above actions are additionally {Tunable.K04P02.ActionSpeedPenaltyBonus%}% slower.",
+   "owner": "The Nurse",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_thatanophobia",
+   "tags": [
+    "hook"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "mettle-of-man",
+   "name": "Mettle of Man",
+   "role": "survivor",
+   "desc": "After taking {Tunable.S17P03.TokensNeeded} protection hits, while injured and until you go down, the next time you would be downed by the Killer, take no damage instead.\n\nWhen you become healthy, while you are at least {Tunable.S17P03.AuraRevealDistance}m from the Killer, they see your Aura.\n\nWhen the trial starts, you are more likely to be the Obsession.",
+   "owner": "Ashley J. Williams",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Ash/iconPerks_mettleOfMan",
+   "tags": [
+    "heal",
+    "info"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "this-is-not-happening",
+   "name": "This Is Not Happening",
+   "role": "survivor",
+   "desc": "Good basic Skill Check zones are {Tunable.SG_This_Is_Not_Happening.GoodBasicZoneBonus}% bigger.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_thisIsNotHappening",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "tinkerer",
+   "name": "Tinkerer",
+   "role": "killer",
+   "desc": "The first time each Generator has {Tunable.K03P03.TriggerThreshold%}% progress:\n• You gain {Keyword.Undetectable} for {Tunable.K03P03.UndetectableDuration}s.\n\n• You are alerted.",
+   "owner": "The Hillbilly",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_tinkerer",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "trail-of-torment",
+   "name": "Trail of Torment",
+   "role": "killer",
+   "desc": "Whenever you damage a Generator, until it stops regressing:\n• You gain {Keyword.undetectable}.\n\n• Survivors see that Generator's Aura.\n\nCooldown: {Tunable.K20P02.Cooldown}s.",
+   "owner": "The Executioner",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Wales/iconPerks_trailOfTorment",
+   "tags": [
+    "info",
+    "regression"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "unnerving-presence",
+   "name": "Unnerving Presence",
+   "role": "killer",
+   "desc": "Survivors within your Terror Radius get {Tunable.K01P01.SkillcheckOddsIncrease%}% more basic Skill Checks.\n\nThe good zone of basic Skill Checks is {Tunable.K01P01.SuccessZoneSizePenalty%}% smaller.",
+   "owner": "The Trapper",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_unnervingPresence",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "unrelenting",
+   "name": "Unrelenting",
+   "role": "killer",
+   "desc": "Your missed basic-attack cooldown is {Tunable.KG_Unrelenting.AttackMissCooldownReduction}% shorter.\n\nYour successful basic-attack cooldown is {Tunable.KG_Unrelenting.AttackHitCooldownReduction}% shorter.",
+   "common": true,
+   "image": "/Game/UI/UMGAssets/Icons/Perks/iconPerks_unrelenting",
+   "tags": [],
+   "tier": "B"
+  },
+  {
+   "id": "up-the-ante",
+   "name": "Up the Ante",
+   "role": "survivor",
+   "desc": "For each other Survivor alive, all Survivors are {Tunable.S07P02.LuckIncrease%}% luckier.\n\nAll Survivors can attempt to unhook themselves.",
+   "owner": "Ace Visconti",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC3/iconPerks_upTheAnte",
+   "tags": [
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "vigil",
+   "name": "Vigil",
+   "role": "survivor",
+   "desc": "All Survivors within {Tunable.S11P03.EffectRange}m of you lose {Keyword.Exhausted} {Tunable.S11P03.RecoveryIncrease%}% faster.\n\nThis effect ends {Tunable.S11P03.LingerDuration}s after they leave your range.",
+   "owner": "Quentin Smith",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/England/iconPerks_vigil",
+   "tags": [
+    "exhaust",
+    "anti-slug"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "visionary",
+   "name": "Visionary",
+   "role": "survivor",
+   "desc": "Within {Tunable.S23P01.AuraRevealDistance}m of you, you see the Auras of Generators.\n\nWhenever a Generator is completed, cooldown: {Tunable.S23P01.Cooldown}s.",
+   "owner": "Felix Richter",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Yemen/iconPerks_visionary",
+   "tags": [
+    "info",
+    "gen"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "wake-up",
+   "name": "Wake Up!",
+   "role": "survivor",
+   "desc": "When all Generators are completed:\n• You see the Auras of Exit Gate Switches.\n\n• While opening an Exit Gate, other Survivors see your Aura.\n\n• You open Exit Gates {Tunable.S11P01.GateOpenSpeedSelf%}% faster, and an additional {Tunable.S11P01.GateOpenSpeedOther%}% faster for each other Survivor alive.",
+   "owner": "Quentin Smith",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/England/iconPerks_wakeUp",
+   "tags": [
+    "info",
+    "gen",
+    "endgame"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "we-re-gonna-live-forever",
+   "name": "We're Gonna Live Forever",
+   "role": "survivor",
+   "desc": "You heal downed Survivors {Tunable.S10P01.HealSpeedIncrease%}% faster.\n\nWhenever you finish healing a downed Survivor, they gain {Keyword.Endurance} for {Tunable.S10P01.EnduranceDuration}s. Cooldown: {Tunable.S10P01.EnduranceCooldownDuration}s.",
+   "owner": "David King",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/DLC5/iconPerks_WereGonnaLiveForever",
+   "tags": [
+    "heal",
+    "anti-tunnel"
+   ],
+   "tier": "B"
+  },
+  {
+   "id": "zanshin-tactics",
+   "name": "Zanshin Tactics",
+   "role": "killer",
+   "desc": "Within {Tunable.K18P01.VaultablesRevealDistance}m, you see the Auras of Pallets and windows.\n\nWhenever a Survivor drops a Pallet, you see their Aura for {Tunable.K18P01.AuraRevealDuration}s.",
+   "owner": "The Oni",
+   "image": "/Game/UI/UMGAssets/Icons/Perks/Sweden/iconPerks_zanshinTactics",
+   "tags": [
+    "chase",
+    "info"
+   ],
+   "tier": "B"
   }
  ]
 }

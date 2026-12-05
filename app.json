@@ -28,6 +28,9 @@
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#0d0d10"
-    }
+    },
+    "plugins": [
+      "expo-image"
+    ]
   }
 }

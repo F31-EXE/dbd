@@ -1,8 +1,10 @@
 import { Feather } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 import { TAG_LABELS } from '../core/advisor';
+import { iconCandidates, rememberPattern } from '../core/perkIcons';
 import type { Perk } from '../core/types';
 import { radius, softShadow, useTheme, type Theme } from './theme';
 
@@ -151,6 +153,57 @@ export function TierBadge({ tier }: { tier?: string }) {
   );
 }
 
+/**
+ * Иконка перка из игры в «ромбе», как в игре. Пока грузится или если не нашлась — плитка с тиром.
+ * Тир при этом виден маленьким значком в углу иконки.
+ */
+export function PerkIcon({ perk, size = 46 }: { perk: Perk; size?: number }) {
+  const t = useTheme();
+  const candidates = useMemo(() => iconCandidates(perk), [perk.name, perk.image]);
+  const [idx, setIdx] = useState(0);
+  const [ok, setOk] = useState(false);
+  const cur = candidates[idx];
+  const diamond = size * 0.7;
+  return (
+    <View style={{ width: size, height: size, marginRight: 12, alignItems: 'center', justifyContent: 'center' }}>
+      {!ok && <TierTile tier={perk.tier} size={Math.round(size * 0.8)} />}
+      {cur && (
+        <View style={[StyleSheet.absoluteFill, { alignItems: 'center', justifyContent: 'center', opacity: ok ? 1 : 0 }]}>
+          <View style={{
+            position: 'absolute', width: diamond, height: diamond, borderRadius: 4, transform: [{ rotate: '45deg' }],
+            backgroundColor: t.dark ? '#2d2838' : '#3a3346', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)',
+          }} />
+          <Image
+            source={{ uri: cur.url }}
+            style={{ width: size, height: size }}
+            contentFit="contain"
+            cachePolicy="disk"
+            recyclingKey={perk.id}
+            onLoad={() => { setOk(true); rememberPattern(cur.pattern); }}
+            onError={() => { setOk(false); setIdx((i) => i + 1); }}
+          />
+          {perk.tier && ok ? (
+            <View style={{ position: 'absolute', right: -2, bottom: -2, minWidth: 16, height: 16, borderRadius: 8, paddingHorizontal: 3,
+              backgroundColor: t.tier[perk.tier] ?? t.muted, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: t.dark ? t.surface : t.bg }}>
+              <Text style={{ color: '#000', fontSize: 9, fontWeight: '800' }}>{perk.tier}</Text>
+            </View>
+          ) : null}
+        </View>
+      )}
+    </View>
+  );
+}
+
+function TierTile({ tier, size }: { tier?: string; size: number }) {
+  const t = useTheme();
+  const s = useStyles();
+  return (
+    <View style={[s.tile, { width: size, height: size, borderRadius: 8 }]}>
+      <Text style={{ color: tier ? t.tier[tier] ?? t.muted : t.muted, fontWeight: '800', fontSize: size * 0.42 }}>{tier ?? '•'}</Text>
+    </View>
+  );
+}
+
 export function perkTitle(p: Perk) {
   return p.ru ?? p.name;
 }
@@ -165,7 +218,7 @@ export function PerkRow({ perk, note, defaultOpen, onLongPress, right }: { perk:
   return (
     <Pressable onPress={() => setOpen(!open)} onLongPress={onLongPress} style={s.perk}>
       <View style={s.perkHead}>
-        <TierBadge tier={perk.tier} />
+        <PerkIcon perk={perk} />
         <View style={{ flex: 1 }}>
           <Text style={s.perkName}>{perkTitle(perk)}</Text>
           <Text style={s.perkEn} numberOfLines={1}>{[perk.ru ? perk.name : null, perk.owner].filter(Boolean).join(' · ') || (perk.role === 'killer' ? 'Убийца' : 'Выживший')}</Text>

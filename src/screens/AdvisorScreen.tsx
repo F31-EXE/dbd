@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
 import { analyzeBuild, STYLES, suggestBuild, type Analysis, type Pick } from '../core/advisor';
 import type { Role } from '../core/types';
-import { Button, Card, Chip, Dim, H, perkTitle, PerkRow, ScreenHeader, Search, Segment } from '../ui/components';
+import { Button, Card, Chip, Dim, H, PerkIcon, perkTitle, PerkRow, ScreenHeader, Search, Segment } from '../ui/components';
 import { useTheme } from '../ui/theme';
 import { KillerPicker, ThemeToggle, type AppState } from './shared';
 
@@ -86,7 +86,8 @@ export function AdvisorScreen({ app }: { app: AppState }) {
             <View style={{ marginTop: 8 }}>
               <Search placeholder="Добавить перк: начните вводить название" value={q} onChangeText={setQ} />
               {searchResults.map((p) => (
-                <Pressable key={p.id} onPress={() => { setSelected([...selected, p.id]); setQ(''); setAnalysis(null); }} style={{ paddingVertical: 12, paddingHorizontal: 4, borderBottomWidth: 1, borderColor: C.surface2 }}>
+                <Pressable key={p.id} onPress={() => { setSelected([...selected, p.id]); setQ(''); setAnalysis(null); }} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, paddingHorizontal: 4, borderBottomWidth: 1, borderColor: C.surface2 }}>
+                  <PerkIcon perk={p} size={34} />
                   <Text style={{ color: C.text, fontSize: 15 }}>{perkTitle(p)} <Text style={{ color: C.muted }}>{p.ru ? `· ${p.name}` : ''}</Text></Text>
                 </Pressable>
               ))}

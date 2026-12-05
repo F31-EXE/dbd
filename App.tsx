@@ -7,6 +7,7 @@ import {
   loadDataset, loadLastUpdate, loadMyBuilds, loadSettings, saveMyBuilds, saveSettings,
   DEFAULT_SETTINGS, seedDataset, updateDataset, type Settings,
 } from './src/core/store';
+import { setIconBase } from './src/core/perkIcons';
 import type { Build, Dataset } from './src/core/types';
 import { AdvisorScreen } from './src/screens/AdvisorScreen';
 import { BuildsScreen } from './src/screens/BuildsScreen';
@@ -37,6 +38,7 @@ export default function App() {
 
   const isDark = settings.themeMode === 'dark' || (settings.themeMode === 'system' && system === 'dark');
   const theme = isDark ? dark : light;
+  setIconBase(settings.apiUrl);
 
   const refreshLast = useCallback(() => loadLastUpdate().then(setLastUpdate), []);
 

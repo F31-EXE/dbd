@@ -70,6 +70,7 @@ export interface NormalizedApiPerk {
   role: 'survivor' | 'killer';
   desc: string;
   owner?: string;
+  image?: string;
 }
 
 /**
@@ -87,7 +88,8 @@ export function normalizeApiPerks(raw: unknown, characterNames: Record<string, s
     const desc = stripHtml(fillTunables(descRaw, p.tunables));
     const ch = p.character;
     const owner = ch == null || ch === -1 || ch === '' ? undefined : characterNames[String(ch)] ?? (typeof ch === 'string' ? ch : undefined);
-    out.push({ id: slug(p.name), name: p.name.trim(), role, desc, owner });
+    const image = typeof p.image === 'string' && p.image ? p.image : undefined;
+    out.push({ id: slug(p.name), name: p.name.trim(), role, desc, owner, image });
   }
   return out;
 }
@@ -113,7 +115,7 @@ export function normalizeApiCharacters(raw: unknown): { names: Record<string, st
 
 interface PerkLike {
   id: string; name: string; role: 'survivor' | 'killer'; tags: string[];
-  desc?: string; owner?: string; aliases?: string[]; ru?: string; ruDesc?: string; tier?: string;
+  desc?: string; owner?: string; aliases?: string[]; ru?: string; ruDesc?: string; tier?: string; image?: string;
 }
 
 /** Сливает базу перков с данными из API: обновляет описания, добавляет новые перки. */
@@ -134,12 +136,13 @@ export function mergePerks<T extends PerkLike>(base: T[], api: NormalizedApiPerk
       const r = resultById.get(existing.id)!;
       if (a.desc && r.desc !== a.desc) { r.desc = a.desc; updated++; }
       if (a.owner) r.owner = a.owner;
+      if (a.image && r.image !== a.image) { r.image = a.image; updated++; }
       if (r.name !== a.name) {
         r.aliases = [...new Set([...(r.aliases ?? []), r.name])];
         r.name = a.name;
       }
     } else {
-      const np = { id: a.id, name: a.name, role: a.role, desc: a.desc, owner: a.owner, tags: inferTags(a.name, a.desc, a.role), tier: 'B' } as unknown as T;
+      const np = { id: a.id, name: a.name, role: a.role, desc: a.desc, owner: a.owner, image: a.image, tags: inferTags(a.name, a.desc, a.role), tier: 'B' } as unknown as T;
       result.push(np);
       resultById.set(a.id, np);
       byKey.set(a.id, np);

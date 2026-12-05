@@ -15,6 +15,8 @@ export interface Perk {
   /** Чей это перк */
   owner?: string;
   aliases?: string[];
+  /** Путь к иконке из API игры, напр. UI/Icons/Perks/iconPerks_adrenaline.png */
+  image?: string;
 }
 
 export interface Build {
